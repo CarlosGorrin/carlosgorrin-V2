@@ -4,11 +4,18 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { groups, projects } from '@/lib/content'
+import type { Project } from '@/lib/content'
 import { PIECES } from '@/lib/tetris.mjs'
 import PieceIcon from './PieceIcon'
 
-export default function WorkBoard() {
+type Props = {
+  lang: string
+  level: string
+  groups: { id: string; level: string; title: string }[]
+  projects: Pick<Project, 'slug' | 'title' | 'group' | 'piece' | 'year' | 'summary'>[]
+}
+
+export default function WorkBoard({ lang, level, groups, projects }: Props) {
   const router = useRouter()
   const [clearing, setClearing] = useState<string | null>(null)
 
@@ -26,7 +33,9 @@ export default function WorkBoard() {
       {groups.map(g => (
         <section key={g.id} aria-labelledby={`level-${g.id}`}>
           <h3 id={`level-${g.id}`} className="mb-4 flex items-baseline gap-3 font-mono text-sm text-muted">
-            <span className="text-accent">LEVEL {g.level}</span>
+            <span className="text-accent">
+              {level} {g.level}
+            </span>
             <span className="text-fg">{g.title}</span>
           </h3>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -34,7 +43,7 @@ export default function WorkBoard() {
               .filter(p => p.group === g.id)
               .map(p => {
                 const color = PIECES[p.piece].color
-                const href = `/work/${p.slug}`
+                const href = `/${lang}/work/${p.slug}`
                 return (
                   <li key={p.slug} className="reveal">
                     <Link

@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "description": "Carlos Gonzalo Gorrin: desarrollador web y analista de ciberseguridad en Buenos Aires.",
+    "storyDescription": "De Caracas a Buenos Aires: la historia hasta ahora."
+  },
+  "nav": {
+    "work": "Trabajos",
+    "story": "Historia",
+    "language": "Idioma",
+    "skip": "Ir al contenido",
+    "footerHint": "psst: presiona"
+  },
+  "home": {
+    "hello": "¡Hola! Soy desarrollador y vivo en Buenos Aires.",
+    "role": ["Desarrollador web", "Analista de ciberseguridad"],
+    "introTitle": "01 · Intro",
+    "boardTitle": "02 · El tablero",
+    "stackTitle": "03 · Stack",
+    "onlineTitle": "04 · En línea",
+    "alsoWorked": "También trabajé con"
+  },
+  "intro": [
+    "Diseño y desarrollo aplicaciones web a medida, con foco en la experiencia de usuario, la compatibilidad móvil, el rendimiento y la accesibilidad. Priorizo el código limpio y reutilizable.",
+    "Trabajo con clientes y profesionales de todo el mundo. Esa mirada global enriqueció mi forma de resolver problemas y me permitió crear soluciones seguras, innovadoras e inclusivas para proyectos muy diversos.",
+    "En los últimos años creció mi interés por la ciberseguridad, sobre todo después de completar el Google Cybersecurity Professional Certificate. Sigo ampliando mis herramientas técnicas: hoy exploro infraestructura en la nube (AWS, Azure), contenedores (Docker, Kubernetes) y frameworks de IA y machine learning (TensorFlow).",
+    "Estoy disponible para proyectos interesantes de cualquier tamaño y complejidad, ya sea crear un sitio web, lanzar una marca o mejorar tu aplicación web. Escríbeme con tus ideas."
+  ],
+  "stack": {
+    "main": "TypeScript, JavaScript, Angular, React, Java, Python, SQL, Node, RxJS, HTML, CSS, Sass, Tailwind, Material, jQuery, Bootstrap, Git, JSON, REST APIs",
+    "also": "React Native, Spring Boot, Tealium, Adobe Test & Target, Blue Triangle, Freemarker, .NET, Razor, y CMS como WordPress, Hybris, Adobe Experience Manager y Sitecore"
+  },
+  "groups": {
+    "level": "NIVEL",
+    "jobs": "Trabajos",
+    "solo": "Proyectos propios y colaboraciones",
+    "old": "Trabajos anteriores"
+  },
+  "projects": {
+    "homebanking": {
+      "year": "2020 – Actualidad",
+      "summary": "Plataforma digital del Banco Hipotecario",
+      "body": ["Planificación, desarrollo de nuevas funcionalidades, mejora del código y corrección de errores en producción."]
+    },
+    "dpo": {
+      "year": "2019 – 2020",
+      "summary": "Un marketplace de fuentes de energía renovables y alternativas",
+      "body": ["Marketplace de energía renovable.", "Desarrollo desde cero de los componentes, servicios y módulos de la aplicación web."]
+    },
+    "lenovo": {
+      "year": "2017 – 2019",
+      "summary": "Los sitios de e-commerce de Lenovo en EE. UU. y Canadá",
+      "body": [
+        "E-commerce de EE. UU. y Canadá.",
+        "Creé nuevas páginas y plantillas de producto. Mejoré el rendimiento del sitio e implementé widgets de terceros, gestión de etiquetas, pruebas A/B y diseño responsive."
+      ]
+    },
+    "ford": {
+      "year": "2016 – 2017",
+      "summary": "Aplicación web para escritorio y móvil del sitio de Ford Norteamérica",
+      "body": ["Industria automotriz.", "Aplicación web para escritorio y móvil."]
+    },
+    "lincoln": {
+      "year": "2016 – 2017",
+      "summary": "Rediseño de los sitios de Lincoln en EE. UU. y Canadá, para escritorio y móvil.",
+      "body": ["Industria automotriz.", "Aplicación web para escritorio y móvil."]
+    },
+    "sklz": {
+      "year": "2019",
+      "summary": "Equipamiento y herramientas de entrenamiento",
+      "body": ["E-commerce de equipamiento para entrenamiento y ejercicios de distintos deportes. Forma parte de las marcas de Implus Footcare."]
+    },
+    "dabliu": {
+      "year": "2016",
+      "summary": "Marca de ropa interior masculina de Buenos Aires, Argentina",
+      "body": ["Marca de ropa interior masculina de Buenos Aires, Argentina."]
+    },
+    "coolroboten": {
+      "year": "2016",
+      "summary": "Creadores de sitios web",
+      "body": [
+        "Un proyecto dedicado a mejorar la forma de hacer sitios web y ofrecer soluciones responsive y con estilo, que superen las expectativas de los clientes."
+      ]
+    },
+    "pippo": {
+      "year": "2016",
+      "summary": "Un sitio web para un Bull Terrier",
+      "body": [
+        "Un proyecto divertido para mostrarle al mundo a mi Bull Terrier y convertirlo en semental famoso, sensación de internet o embajador de una marca de alimento para perros. Nada de explotación... fue idea suya."
+      ]
+    },
+    "kft": {
+      "year": "2015",
+      "summary": "Entrenadores personales que querían mejorar su presencia en línea, y lo lograron",
+      "body": [
+        "Un grupo de entrenadores personales quería mejorar su presencia en línea con un sitio web que incluyera testimonios, fotos y una breve descripción de sus métodos, sedes y servicios."
+      ]
+    },
+    "dumau": {
+      "year": "2012 – 2014",
+      "summary": "Heladería y café",
+      "body": ["Lamentablemente, no me pagaron en helado."]
+    },
+    "kinema": {
+      "year": "2012 – 2014",
+      "summary": "Diseño gráfico, web, fotografía, rodaje y edición de video",
+      "body": [
+        "Un colectivo creativo que nació de la idea de combinar las especialidades e intereses de cada integrante para divertirse trabajando en proyectos multimedia."
+      ]
+    }
+  },
+  "work": {
+    "scene": "Escena",
+    "credits": "Créditos",
+    "platform": "Plataforma",
+    "stack": "Stack",
+    "website": "Sitio web",
+    "screenshots": "Capturas",
+    "frame": "Cuadro",
+    "onMobile": "en móvil",
+    "screenshot": "captura",
+    "moreScenes": "Más escenas",
+    "prev": "◀ Escena anterior",
+    "next": "Escena siguiente ▶"
+  },
+  "story": {
+    "title": "La historia hasta ahora",
+    "kicker": "Una película en {n} capítulos",
+    "chapter": "Capítulo",
+    "interestsTitle": "Intereses",
+    "creditsLabel": "Créditos",
+    "credits": {
+      "directed": "Escrita y dirigida por",
+      "location": "Filmada en",
+      "starring": "Protagonizada por",
+      "featuring": "Con la participación de",
+      "findMe": "Encuéntrame en"
+    },
+    "fin": "Fin"
+  },
+  "chapters": [
+    { "title": "Caracas", "text": "Nací en Caracas, Venezuela." },
+    { "title": "Tinta", "text": "Empecé mi carrera haciendo diseño gráfico y editorial." },
+    { "title": "Títulos", "text": "Me gradué en Diseño Gráfico y en Administración de Empresas." },
+    { "title": "Buenos Aires", "text": "Me mudé a Buenos Aires, Argentina, para estudiar cine." },
+    { "title": "Kinema", "text": "Fundé Kinema Studio, dedicado al diseño gráfico, la web, la fotografía y el rodaje y edición de video." },
+    { "title": "Cool Roboten", "text": "Creé Cool Roboten, especializado en sitios web a medida para clientes muy diversos." },
+    { "title": "Wunderman", "text": "Entré a Wunderman para desarrollar los sitios de Ford y Lincoln en EE. UU. y Canadá." },
+    { "title": "Lenovo", "text": "Trabajé en el e-commerce de Lenovo para EE. UU. y Canadá." },
+    { "title": "DPO", "text": "Participé en el proyecto DPO de Asap, un marketplace de recursos naturales." },
+    { "title": "Seguridad", "text": "Obtuve el Google Cybersecurity Professional Certificate." },
+    {
+      "title": "Banco Hipotecario",
+      "text": "Hoy trabajo en el Banco Hipotecario, donde lidero y acompaño a equipos en distintos proyectos y funcionalidades del Homebanking, con foco en inversiones personales."
+    }
+  ],
+  "interests": [
+    { "label": "Tecnología" },
+    { "label": "Ciberseguridad" },
+    { "label": "Fotografía", "href": "https://www.flickr.com/photos/cgorrin/albums" },
+    { "label": "Cine" },
+    { "label": "Música" },
+    { "label": "Arte" },
+    { "label": "Diseño gráfico", "href": "https://www.deviantart.com/usingtheforce/gallery" },
+    { "label": "Tatuajes" },
+    { "label": "Relojes" },
+    { "label": "MMA" },
+    { "label": "Fórmula 1" }
+  ],
+  "play": {
+    "title": "Inserta una moneda",
+    "heading": "Supera el puntaje de Carlos",
+    "board": "Tablero de Tetris. Puntaje {score}, nivel {level}.",
+    "gameOver": "GAME OVER",
+    "paused": "EN PAUSA",
+    "playAgain": "Jugar de nuevo",
+    "resume": "Continuar",
+    "pause": "Pausa",
+    "score": "Puntaje",
+    "best": "Récord",
+    "lines": "Líneas",
+    "level": "Nivel",
+    "next": "Siguiente",
+    "keys": ["← → mover · ↑ rotar · ↓ bajar", "espacio soltar · P pausa"],
+    "moveLeft": "Mover a la izquierda",
+    "rotate": "Rotar",
+    "softDrop": "Bajar",
+    "moveRight": "Mover a la derecha",
+    "hardDrop": "Soltar"
+  },
+  "notFound": {
+    "text": "Esta página no existe. Seguramente completó una línea y desapareció.",
+    "continue": "¿Continuar?",
+    "insertCoin": "Inserta una moneda"
+  },
+  "terminal": {
+    "welcome": "terminal de carlosgorrin.com. escribe \"help\" para empezar.",
+    "help": "comandos:\n  whoami          quién es\n  ls              lista los proyectos\n  open <nombre>   abre un proyecto, o: home, story, play\n  stack           tecnologías que uso\n  contact         dónde encontrarme\n  play            inserta una moneda\n  clear           limpia la pantalla\n  exit            cierra (o presiona Esc)",
+    "whoami": "Carlos Gonzalo Gorrin. Desarrollador web / Analista de ciberseguridad. Buenos Aires, AR.",
+    "noProject": "no existe el proyecto: {arg}. prueba con \"ls\".",
+    "none": "(ninguno)",
+    "also": "también",
+    "sudo": "buen intento. este incidente será reportado.",
+    "notFound": "comando no encontrado: {cmd}. escribe \"help\".",
+    "open": "Abrir terminal",
+    "close": "Cerrar terminal",
+    "label": "Terminal",
+    "command": "Comando"
+  }
+}

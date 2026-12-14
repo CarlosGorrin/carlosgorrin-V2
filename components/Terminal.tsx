@@ -2,24 +2,23 @@
 
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { groups, links, projects, stack } from '@/lib/content'
+import type { Dict, Locale, Project } from '@/lib/content'
+import { fill } from '@/lib/fill'
 
-const HELP = `commands:
-  whoami          who is this
-  ls              list projects
-  open <name>     open a project, or: home, story, play
-  stack           tech I work with
-  contact         where to find me
-  play            insert coin
-  clear           clear the screen
-  exit            close (or press Esc)`
+type Props = {
+  lang: Locale
+  t: Dict['terminal']
+  groups: { id: string; title: string }[]
+  projects: Pick<Project, 'slug' | 'group'>[]
+  stack: Dict['stack']
+  links: { label: string; href: string }[]
+}
 
-const PAGES: Record<string, string> = { home: '/', story: '/story', play: '/play' }
-
-export default function Terminal() {
+export default function Terminal({ lang, t, groups, projects, stack, links }: Props) {
+  const PAGES: Record<string, string> = { home: `/${lang}`, story: `/${lang}/story`, play: `/${lang}/play` }
   const router = useRouter()
   const [open, setOpen] = useState(false)
-  const [lines, setLines] = useState<string[]>(['carlosgorrin.com shell. type "help" to start.'])
+  const [lines, setLines] = useState<string[]>([t.welcome])
   const [input, setInput] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
   const endRef = useRef<HTMLDivElement>(null)
@@ -41,7 +40,10 @@ export default function Terminal() {
     if (open) inputRef.current?.focus()
   }, [open])
 
-  useEffect(() => endRef.current?.scrollIntoView({ block: 'end' }), [lines])
+  // Braces matter: newer browsers return a Promise from scrollIntoView, which React would treat as a cleanup.
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ block: 'end' })
+  }, [lines])
 
   const go = (href: string) => {
     setOpen(false)
@@ -56,9 +58,9 @@ export default function Terminal() {
       case '':
         return
       case 'help':
-        return out(HELP)
+        return out(t.help)
       case 'whoami':
-        return out('Carlos Gonzalo Gorrin. Web Developer / Cybersecurity Analyst. Buenos Aires, AR.')
+        return out(t.whoami)
       case 'ls':
         return out(
           groups
@@ -68,23 +70,23 @@ export default function Terminal() {
       case 'open':
       case 'cd': {
         if (PAGES[arg]) return go(PAGES[arg])
-        if (projects.some(p => p.slug === arg)) return go(`/work/${arg}`)
-        return out(`no such project: ${arg || '(none)'}. try "ls".`)
+        if (projects.some(p => p.slug === arg)) return go(`/${lang}/work/${arg}`)
+        return out(fill(t.noProject, { arg: arg || t.none }))
       }
       case 'stack':
-        return out(`${stack.main}\n\nalso: ${stack.also}`)
+        return out(`${stack.main}\n\n${t.also}: ${stack.also}`)
       case 'contact':
         return out(links.map(l => `${l.label.padEnd(10)}${l.href}`).join('\n'))
       case 'play':
-        return go('/play')
+        return go(PAGES.play)
       case 'sudo':
-        return out('nice try. this incident will be reported.')
+        return out(t.sudo)
       case 'clear':
         return setLines([])
       case 'exit':
         return setOpen(false)
       default:
-        return out(`command not found: ${cmd}. type "help".`)
+        return out(fill(t.notFound, { cmd }))
     }
   }
 
@@ -93,7 +95,7 @@ export default function Terminal() {
       <button
         onClick={() => setOpen(true)}
         className="fixed right-4 bottom-4 z-40 rounded border border-line bg-panel px-2.5 py-1 font-mono text-sm text-muted hover:text-accent"
-        aria-label="Open terminal"
+        aria-label={t.open}
       >
         ~
       </button>
@@ -102,7 +104,7 @@ export default function Terminal() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Terminal"
+          aria-label={t.label}
           className="fixed inset-0 z-[60] flex items-end bg-black/60 p-4 backdrop-blur-sm sm:items-center sm:justify-center"
           onClick={() => setOpen(false)}
         >
@@ -112,7 +114,7 @@ export default function Terminal() {
           >
             <div className="flex items-center justify-between border-b border-line px-3 py-2 text-xs text-muted">
               <span>guest@carlosgorrin: ~</span>
-              <button onClick={() => setOpen(false)} aria-label="Close terminal" className="hover:text-fg">
+              <button onClick={() => setOpen(false)} aria-label={t.close} className="hover:text-fg">
                 esc
               </button>
             </div>
@@ -139,7 +141,7 @@ export default function Terminal() {
                 ref={inputRef}
                 value={input}
                 onChange={e => setInput(e.target.value.replace(/[`~]/g, ''))}
-                aria-label="Command"
+                aria-label={t.command}
                 autoCapitalize="off"
                 autoComplete="off"
                 spellCheck={false}

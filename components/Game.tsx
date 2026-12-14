@@ -3,7 +3,8 @@
 import { useEffect, useReducer, useSyncExternalStore } from 'react'
 import { PIECES, W, initialState, levelOf, randomType, reducer, speedOf } from '@/lib/tetris.mjs'
 import PieceIcon from './PieceIcon'
-import type { Piece } from '@/lib/content'
+import type { Dict, Piece } from '@/lib/content'
+import { fill } from '@/lib/fill'
 
 // shortcut: best score lives in this browser only; a global leaderboard needs a backend (e.g. a DB + API route).
 const BEST_KEY = 'cg-tetris-best'
@@ -33,7 +34,7 @@ const KEYS: Record<string, string> = {
   P: 'pause'
 }
 
-export default function Game() {
+export default function Game({ t }: { t: Dict['play'] }) {
   // Fixed opening pieces so the server render matches the client; later pieces are random.
   const [state, dispatch] = useReducer(reducer, null, () => initialState('T', 'I'))
   const saved = useSyncExternalStore(subscribe, readBest, () => 0)
@@ -77,7 +78,7 @@ export default function Game() {
           className="grid gap-px rounded border-2 border-line bg-line/40 p-px"
           style={{ gridTemplateColumns: `repeat(${W}, var(--sq))`, '--sq': 'min(6vw, 3.4vh, 26px)' } as React.CSSProperties}
           role="img"
-          aria-label={`Tetris board. Score ${state.score}, level ${level}.`}
+          aria-label={fill(t.board, { score: state.score, level })}
         >
           {cells.flat().map((t, i) => (
             <span
@@ -89,12 +90,12 @@ export default function Game() {
         </div>
         {(state.over || state.paused) && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/75 text-center font-mono">
-            <p className="text-2xl font-bold">{state.over ? 'GAME OVER' : 'PAUSED'}</p>
+            <p className="text-2xl font-bold">{state.over ? t.gameOver : t.paused}</p>
             <button
               onClick={() => act(state.over ? 'restart' : 'pause')}
               className="rounded border border-accent px-3 py-1 text-accent hover:bg-accent hover:text-black"
             >
-              {state.over ? 'Play again' : 'Resume'}
+              {state.over ? t.playAgain : t.resume}
             </button>
           </div>
         )}
@@ -102,31 +103,31 @@ export default function Game() {
 
       <div className="flex w-full max-w-xs flex-col gap-4 font-mono text-sm">
         <dl className="grid grid-cols-2 gap-2 rounded border border-line bg-panel p-4">
-          <dt className="text-muted">Score</dt>
+          <dt className="text-muted">{t.score}</dt>
           <dd className="text-right">{state.score}</dd>
-          <dt className="text-muted">Best</dt>
+          <dt className="text-muted">{t.best}</dt>
           <dd className="text-right text-accent">{best}</dd>
-          <dt className="text-muted">Lines</dt>
+          <dt className="text-muted">{t.lines}</dt>
           <dd className="text-right">{state.lines}</dd>
-          <dt className="text-muted">Level</dt>
+          <dt className="text-muted">{t.level}</dt>
           <dd className="text-right">{level}</dd>
-          <dt className="text-muted">Next</dt>
+          <dt className="text-muted">{t.next}</dt>
           <dd className="text-right">
             <PieceIcon piece={state.next as Piece} size={10} />
           </dd>
         </dl>
         <p className="hidden text-muted sm:block">
-          ← → move · ↑ rotate · ↓ soft drop
+          {t.keys[0]}
           <br />
-          space hard drop · P pause
+          {t.keys[1]}
         </p>
         <div className="grid grid-cols-5 gap-2 sm:hidden">
           {[
-            ['left', '◀', 'Move left'],
-            ['rotate', '⟳', 'Rotate'],
-            ['down', '▼', 'Soft drop'],
-            ['right', '▶', 'Move right'],
-            ['drop', '⤓', 'Hard drop']
+            ['left', '◀', t.moveLeft],
+            ['rotate', '⟳', t.rotate],
+            ['down', '▼', t.softDrop],
+            ['right', '▶', t.moveRight],
+            ['drop', '⤓', t.hardDrop]
           ].map(([type, label, name]) => (
             <button
               key={type}
@@ -139,7 +140,7 @@ export default function Game() {
           ))}
         </div>
         <button onClick={() => act('pause')} className="text-muted underline-offset-4 hover:underline sm:hidden">
-          Pause
+          {t.pause}
         </button>
       </div>
     </div>

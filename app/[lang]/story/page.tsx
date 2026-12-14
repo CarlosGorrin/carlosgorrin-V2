@@ -1,26 +1,35 @@
 import type { Metadata } from 'next'
-import { chapters, interests, links, stack } from '@/lib/content'
+import { notFound } from 'next/navigation'
+import { getDict, hasLocale, links } from '@/lib/content'
+import { fill } from '@/lib/fill'
 import { PIECES, TYPES } from '@/lib/tetris.mjs'
 
-export const metadata: Metadata = { title: 'Story', description: 'From Caracas to Buenos Aires: the story so far.' }
+export async function generateMetadata({ params }: PageProps<'/[lang]/story'>): Promise<Metadata> {
+  const { lang } = await params
+  if (!hasLocale(lang)) return {}
+  const t = getDict(lang)
+  return { title: t.nav.story, description: t.meta.storyDescription }
+}
 
 const colors = TYPES.map(t => PIECES[t as keyof typeof PIECES].color)
 
-const credits = [
-  ['Written & Directed by', 'Carlos Gonzalo Gorrin'],
-  ['Filmed on location in', 'Caracas · Buenos Aires'],
-  ['Starring', stack.main],
-  ['Featuring', stack.also],
-  ['Find me at', links.map(l => l.handle).join(' · ')]
-]
-
-export default function Story() {
+export default async function Story({ params }: PageProps<'/[lang]/story'>) {
+  const { lang } = await params
+  if (!hasLocale(lang)) notFound()
+  const { chapters, interests, stack, story: t } = getDict(lang)
+  const credits = [
+    [t.credits.directed, 'Carlos Gonzalo Gorrin'],
+    [t.credits.location, 'Caracas · Buenos Aires'],
+    [t.credits.starring, stack.main],
+    [t.credits.featuring, stack.also],
+    [t.credits.findMe, links.map(l => l.handle).join(' · ')]
+  ]
   return (
     <div className="grain">
       <header className="letterbox relative -mt-16 flex min-h-[60dvh] items-center overflow-hidden bg-black">
         <div className="mx-auto w-full max-w-5xl px-4 py-24">
-          <p className="mb-6 font-mono text-xs tracking-[0.3em] text-muted uppercase">A film in {chapters.length} chapters</p>
-          <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">The Story So Far</h1>
+          <p className="mb-6 font-mono text-xs tracking-[0.3em] text-muted uppercase">{fill(t.kicker, { n: chapters.length })}</p>
+          <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">{t.title}</h1>
         </div>
       </header>
 
@@ -32,7 +41,9 @@ export default function Story() {
             style={{ borderColor: colors[i % colors.length] }}
           >
             <div>
-              <p className="font-mono text-xs tracking-widest text-muted uppercase">Chapter {String(i + 1).padStart(2, '0')}</p>
+              <p className="font-mono text-xs tracking-widest text-muted uppercase">
+                {t.chapter} {String(i + 1).padStart(2, '0')}
+              </p>
               <h2 className="text-2xl font-semibold">{c.title}</h2>
             </div>
             <p className="text-lg leading-relaxed text-fg/90 sm:pt-5">{c.text}</p>
@@ -42,7 +53,7 @@ export default function Story() {
 
       <section aria-labelledby="interests" className="reveal mx-auto max-w-5xl px-4 pb-16">
         <h2 id="interests" className="mb-4 font-mono text-sm text-muted">
-          Interests
+          {t.interestsTitle}
         </h2>
         <ul className="flex flex-wrap gap-2">
           {interests.map(t => (
@@ -64,7 +75,7 @@ export default function Story() {
         </ul>
       </section>
 
-      <section aria-label="Credits" className="relative h-96 overflow-hidden bg-black">
+      <section aria-label={t.creditsLabel} className="relative h-96 overflow-hidden bg-black">
         <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-black" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-black" />
         <dl className="credits mx-auto max-w-xl space-y-10 px-4 pb-24 text-center">
@@ -75,7 +86,7 @@ export default function Story() {
             </div>
           ))}
           <div>
-            <dt className="font-mono text-xs tracking-[0.3em] text-muted uppercase">Fin</dt>
+            <dt className="font-mono text-xs tracking-[0.3em] text-muted uppercase">{t.fin}</dt>
           </div>
         </dl>
       </section>

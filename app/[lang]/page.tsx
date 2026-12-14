@@ -1,13 +1,19 @@
 import Image from 'next/image'
+import { notFound } from 'next/navigation'
 import BlockName from '@/components/BlockName'
 import WorkBoard from '@/components/WorkBoard'
-import { intro, links, stack } from '@/lib/content'
+import { getDict, getProjects, groups, hasLocale, links } from '@/lib/content'
 
-export default function Home() {
+export default async function Home({ params }: PageProps<'/[lang]'>) {
+  const { lang } = await params
+  if (!hasLocale(lang)) notFound()
+  const t = getDict(lang)
+  const board = getProjects(lang).map(({ slug, title, group, piece, year, summary }) => ({ slug, title, group, piece, year, summary }))
+
   return (
     <div className="mx-auto max-w-5xl space-y-24 px-4">
       <section className="flex min-h-[80dvh] flex-col justify-center gap-8 py-12">
-        <p className="font-mono text-sm text-accent">Hello, I&apos;m a developer based in Buenos Aires!</p>
+        <p className="font-mono text-sm text-accent">{t.home.hello}</p>
         <BlockName />
         <div className="flex items-center gap-4">
           <Image
@@ -18,17 +24,17 @@ export default function Home() {
             className="rounded-md border-2 border-line"
           />
           <p className="text-lg text-muted sm:text-xl">
-            Web Developer <span className="text-line">/</span> Cybersecurity Analyst
+            {t.home.role[0]} <span className="text-line">/</span> {t.home.role[1]}
           </p>
         </div>
       </section>
 
       <section aria-labelledby="intro" className="reveal grid gap-6 md:grid-cols-[12rem_1fr]">
         <h2 id="intro" className="font-mono text-sm text-muted">
-          01 · Intro
+          {t.home.introTitle}
         </h2>
         <div className="space-y-4 text-lg leading-relaxed">
-          {intro.map(p => (
+          {t.intro.map(p => (
             <p key={p.slice(0, 20)}>{p}</p>
           ))}
         </div>
@@ -36,24 +42,31 @@ export default function Home() {
 
       <section id="work" aria-labelledby="work-title" className="scroll-mt-20">
         <h2 id="work-title" className="mb-8 font-mono text-sm text-muted">
-          02 · The Board
+          {t.home.boardTitle}
         </h2>
-        <WorkBoard />
+        <WorkBoard
+          lang={lang}
+          level={t.groups.level}
+          groups={groups.map(g => ({ ...g, title: t.groups[g.id] }))}
+          projects={board}
+        />
       </section>
 
       <section aria-labelledby="stack" className="reveal grid gap-6 md:grid-cols-[12rem_1fr]">
         <h2 id="stack" className="font-mono text-sm text-muted">
-          03 · Stack
+          {t.home.stackTitle}
         </h2>
         <div className="space-y-4 leading-relaxed">
-          <p className="text-lg">{stack.main}.</p>
-          <p className="text-muted">Also worked with {stack.also}.</p>
+          <p className="text-lg">{t.stack.main}.</p>
+          <p className="text-muted">
+            {t.home.alsoWorked} {t.stack.also}.
+          </p>
         </div>
       </section>
 
       <section aria-labelledby="online" className="reveal grid gap-6 md:grid-cols-[12rem_1fr]">
         <h2 id="online" className="font-mono text-sm text-muted">
-          04 · Online
+          {t.home.onlineTitle}
         </h2>
         <ul className="flex flex-wrap gap-3">
           {links.map(l => (

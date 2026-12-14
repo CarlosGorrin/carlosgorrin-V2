@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "description": "Carlos Gonzalo Gorrin: web developer and cybersecurity analyst based in Buenos Aires.",
+    "storyDescription": "From Caracas to Buenos Aires: the story so far."
+  },
+  "nav": {
+    "work": "Work",
+    "story": "Story",
+    "language": "Language",
+    "skip": "Skip to content",
+    "footerHint": "psst: press"
+  },
+  "home": {
+    "hello": "Hello, I'm a developer based in Buenos Aires!",
+    "role": ["Web Developer", "Cybersecurity Analyst"],
+    "introTitle": "01 · Intro",
+    "boardTitle": "02 · The Board",
+    "stackTitle": "03 · Stack",
+    "onlineTitle": "04 · Online",
+    "alsoWorked": "Also worked with"
+  },
+  "intro": [
+    "I design and develop custom web apps with a focus on user experience, mobile compatibility, performance optimization, and accessibility. I prioritize clean and reusable code.",
+    "My work involves collaborating with clients and professionals worldwide. This global outlook has enriched my problem-solving skills and allowed me to create secure, innovative, and inclusive solutions for various projects.",
+    "In recent years, my interest in cybersecurity has grown, which expanded further following the successful completion of the Google Cybersecurity Professional Certificate. I continuously expand my technical toolkit, currently exploring cloud infrastructure (AWS, Azure), containerization (Docker, Kubernetes), and AI & machine learning frameworks (TensorFlow).",
+    "I am available for exciting projects of any size and complexity, whether you want to create a website, launch a brand, or improve your web app. Please feel free to contact me with your ideas."
+  ],
+  "stack": {
+    "main": "TypeScript, JavaScript, Angular, React, Java, Python, SQL, Node, RxJS, HTML, CSS, Sass, Tailwind, Material, jQuery, Bootstrap, Git, JSON, REST APIs",
+    "also": "React Native, Spring Boot, Tealium, Adobe Test & Target, Blue Triangle, Freemarker, .NET, Razor, and CMSs like WordPress, Hybris, Adobe Experience Manager and Sitecore"
+  },
+  "groups": {
+    "level": "LEVEL",
+    "jobs": "Jobs",
+    "solo": "Solo & Collabs",
+    "old": "Old work"
+  },
+  "projects": {
+    "homebanking": {
+      "year": "2020 – Present",
+      "summary": "Digital platform for Banco Hipotecario (Mortgage Bank)",
+      "body": ["Planning, building new features, improving code and hot fixing."]
+    },
+    "dpo": {
+      "year": "2019 – 2020",
+      "summary": "A marketplace for renewable and alternative sources of energy",
+      "body": ["Marketplace for renewable energy.", "Creating the web app's components, services and modules from scratch."]
+    },
+    "lenovo": {
+      "year": "2017 – 2019",
+      "summary": "Lenovo's USA & Canada e-commerce sites",
+      "body": [
+        "USA & Canada e-commerce.",
+        "Created new product pages and templates. Improved site performance, implemented third party widgets, tag management, A/B testing and responsive design."
+      ]
+    },
+    "ford": {
+      "year": "2016 – 2017",
+      "summary": "Desktop and mobile web app for the Ford North America site",
+      "body": ["Automotive industry.", "Desktop and mobile web app."]
+    },
+    "lincoln": {
+      "year": "2016 – 2017",
+      "summary": "Redesign of the Lincoln USA and Canada sites. Desktop and mobile.",
+      "body": ["Automotive industry.", "Desktop and mobile web app."]
+    },
+    "sklz": {
+      "year": "2019",
+      "summary": "Training tools and equipment",
+      "body": ["E-commerce dedicated to training and drills equipment for different sports. Part of the Implus Footcare brands."]
+    },
+    "dabliu": {
+      "year": "2016",
+      "summary": "Men underwear brand based in Buenos Aires, Argentina",
+      "body": ["Men underwear brand based in Buenos Aires, Argentina."]
+    },
+    "coolroboten": {
+      "year": "2016",
+      "summary": "Website makers",
+      "body": [
+        "Project focuses on improving web making and providing stylish, responsive web solutions that exceed clients' expectations."
+      ]
+    },
+    "pippo": {
+      "year": "2016",
+      "summary": "A Bull Terrier website",
+      "body": [
+        "A little fun project I did to showcase my Bull Terrier to the world and catapult him into a famous stud, an internet sensation or a brand ambassador for dog food. No exploitation... it was his idea."
+      ]
+    },
+    "kft": {
+      "year": "2015",
+      "summary": "Personal trainers that wanted to improve their online presence, and so they did",
+      "body": [
+        "A group of personal trainers wanted to improve their online presence by creating a website that includes testimonials, photos, and a brief description of their methods, locations, and services."
+      ]
+    },
+    "dumau": {
+      "year": "2012 – 2014",
+      "summary": "Ice cream shop & cafe",
+      "body": ["Unfortunately, I wasn't paid in ice cream."]
+    },
+    "kinema": {
+      "year": "2012 – 2014",
+      "summary": "Graphic design, web, photography, shooting and editing video",
+      "body": [
+        "A creative collective that was born from the idea of combining the areas of expertise and interests of each member, to have fun while working on mixed media projects."
+      ]
+    }
+  },
+  "work": {
+    "scene": "Scene",
+    "credits": "Credits",
+    "platform": "Platform",
+    "stack": "Stack",
+    "website": "Website",
+    "screenshots": "Screenshots",
+    "frame": "Frame",
+    "onMobile": "on mobile",
+    "screenshot": "screenshot",
+    "moreScenes": "More scenes",
+    "prev": "◀ Previous scene",
+    "next": "Next scene ▶"
+  },
+  "story": {
+    "title": "The Story So Far",
+    "kicker": "A film in {n} chapters",
+    "chapter": "Chapter",
+    "interestsTitle": "Interests",
+    "creditsLabel": "Credits",
+    "credits": {
+      "directed": "Written & Directed by",
+      "location": "Filmed on location in",
+      "starring": "Starring",
+      "featuring": "Featuring",
+      "findMe": "Find me at"
+    },
+    "fin": "Fin"
+  },
+  "chapters": [
+    { "title": "Caracas", "text": "Born in Caracas, Venezuela." },
+    { "title": "Ink", "text": "Began my career doing graphic and editorial design work." },
+    { "title": "Degrees", "text": "Completed a Bachelor's Degree in Graphic Design and Business Administration." },
+    { "title": "Buenos Aires", "text": "Moved to Buenos Aires, Argentina to attend Film School." },
+    { "title": "Kinema", "text": "Founded Kinema Studio, focusing on graphic design, web, photography, shooting, and editing video." },
+    { "title": "Cool Roboten", "text": "Started Cool Roboten, specializing in creating custom websites for a diverse clientele." },
+    { "title": "Wunderman", "text": "Joined Wunderman to develop sites for Ford and Lincoln in the USA and Canada." },
+    { "title": "Lenovo", "text": "Contributed to Lenovo's USA & Canada e-commerce operations." },
+    { "title": "DPO", "text": "Engaged in the DPO Project at Asap, a marketplace for natural resources." },
+    { "title": "Security", "text": "Earned the Google Cybersecurity Professional Certificate." },
+    {
+      "title": "Banco Hipotecario",
+      "text": "Currently at Banco Hipotecario (Mortgage Bank), leading and mentoring teams on various projects and features for Homebanking, with a focus on personal investments."
+    }
+  ],
+  "interests": [
+    { "label": "Tech" },
+    { "label": "Cybersecurity" },
+    { "label": "Photography", "href": "https://www.flickr.com/photos/cgorrin/albums" },
+    { "label": "Film" },
+    { "label": "Music" },
+    { "label": "Art" },
+    { "label": "Graphic Design", "href": "https://www.deviantart.com/usingtheforce/gallery" },
+    { "label": "Tattoos" },
+    { "label": "Watches" },
+    { "label": "MMA" },
+    { "label": "Formula 1" }
+  ],
+  "play": {
+    "title": "Insert Coin",
+    "heading": "Beat Carlos's score",
+    "board": "Tetris board. Score {score}, level {level}.",
+    "gameOver": "GAME OVER",
+    "paused": "PAUSED",
+    "playAgain": "Play again",
+    "resume": "Resume",
+    "pause": "Pause",
+    "score": "Score",
+    "best": "Best",
+    "lines": "Lines",
+    "level": "Level",
+    "next": "Next",
+    "keys": ["← → move · ↑ rotate · ↓ soft drop", "space hard drop · P pause"],
+    "moveLeft": "Move left",
+    "rotate": "Rotate",
+    "softDrop": "Soft drop",
+    "moveRight": "Move right",
+    "hardDrop": "Hard drop"
+  },
+  "notFound": {
+    "text": "This page doesn't exist. It probably cleared a line.",
+    "continue": "Continue?",
+    "insertCoin": "Insert coin"
+  },
+  "terminal": {
+    "welcome": "carlosgorrin.com shell. type \"help\" to start.",
+    "help": "commands:\n  whoami          who is this\n  ls              list projects\n  open <name>     open a project, or: home, story, play\n  stack           tech I work with\n  contact         where to find me\n  play            insert coin\n  clear           clear the screen\n  exit            close (or press Esc)",
+    "whoami": "Carlos Gonzalo Gorrin. Web Developer / Cybersecurity Analyst. Buenos Aires, AR.",
+    "noProject": "no such project: {arg}. try \"ls\".",
+    "none": "(none)",
+    "also": "also",
+    "sudo": "nice try. this incident will be reported.",
+    "notFound": "command not found: {cmd}. type \"help\".",
+    "open": "Open terminal",
+    "close": "Close terminal",
+    "label": "Terminal",
+    "command": "Command"
+  }
+}
