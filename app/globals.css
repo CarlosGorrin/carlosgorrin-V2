@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #0b0b0f;
+  --color-panel: #15151c;
+  --color-line: #2a2a35;
+  --color-fg: #ededed;
+  --color-muted: #9a9aa8;
+  --color-accent: #22c55e;
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-code);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Name hero: each cell drops in, lower rows landing first. */
+.drop {
+  animation: drop 0.55s cubic-bezier(0.3, 0, 0.6, 1) both;
+  animation-delay: var(--d);
+}
+@keyframes drop {
+  from { transform: translateY(-110vh); }
+  85% { transform: translateY(4%); }
+  to { transform: none; }
+}
+
+/* Board tile line-clear flash before navigating. */
+.clearing {
+  animation: clear 0.3s ease-in forwards;
+}
+@keyframes clear {
+  40% { background: #fff; filter: brightness(2); }
+  to { transform: scaleY(0); opacity: 0; }
+}
+
+/* Director's Cut: letterbox bars close in on the title card. */
+.letterbox::before,
+.letterbox::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12%;
+  background: #000;
+  animation: bars 0.9s ease-out both;
+  z-index: 1;
+}
+.letterbox::before { top: 0; transform-origin: top; }
+.letterbox::after { bottom: 0; transform-origin: bottom; }
+@keyframes bars {
+  from { transform: scaleY(0); }
+}
+
+/* Film grain over case studies and the story. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.8s steps(4) infinite;
+}
+@keyframes grain {
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -2%); }
+}
+
+/* End credits roll on the story page. */
+.credits {
+  padding-top: 24rem; /* matches the h-96 window so the roll starts below it */
+  animation: roll 30s linear infinite;
+}
+@keyframes roll {
+  to { transform: translateY(-100%); }
+}
+
+/* Scroll-driven reveal; browsers without support just show the content. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(48px) scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop, .clearing, .letterbox::before, .letterbox::after, .grain::after, .reveal {
+    animation: none;
+  }
+  .credits {
+    animation: none;
+    padding-top: 0;
+  }
+  html { scroll-behavior: auto; }
 }

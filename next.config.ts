@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Keep links to the old site's routes working.
+  redirects() {
+    return [
+      { source: '/bio', destination: '/story', permanent: true },
+      { source: '/work', destination: '/#work', permanent: true }
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
