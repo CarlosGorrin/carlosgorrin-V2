@@ -182,7 +182,7 @@ const base: ProjectBase[] = [
   },
   {
     slug: 'pippo',
-    title: 'Lord Filippo the Conquer',
+    title: 'Lord Filippo the Conqueror',
     group: 'old',
     piece: 'S',
     website: 'https://carlosgorrin.github.io/Lord-Filippo-the-Conquer/',
