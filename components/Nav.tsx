@@ -37,17 +37,55 @@ export default function Nav({ lang, locales, t }: { lang: Locale; locales: Local
   const rest = path.slice(lang.length + 1) // path without the /<lang> prefix
   const items = [
     { href: `/${lang}#work`, label: t.work, active: rest.startsWith('/work') },
-    { href: `/${lang}/story`, label: t.story, active: rest === '/story' }
+    { href: `/${lang}/about`, label: t.about, active: rest === '/about' }
   ]
+  const home = rest === ''
+  const [atTop, setAtTop] = useState(true)
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 80)
+    onScroll()
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => removeEventListener('scroll', onScroll)
+  }, [])
+  // On the home the hero wordmark is the name; the nav shows it only once that has scrolled under the bar.
+  const [heroVisible, setHeroVisible] = useState(true)
+  useEffect(() => {
+    const hero = home && document.getElementById('hero-name')
+    if (!hero) return
+    const io = new IntersectionObserver(([e]) => setHeroVisible(e.isIntersecting), { rootMargin: '-56px 0px 0px 0px' })
+    io.observe(hero)
+    return () => io.disconnect()
+  }, [home])
+  const showName = !home || !heroVisible
+  // Off the home the mark goes home; on the home it goes back to the top, and says nothing when already there.
+  const tip = !home ? t.home : atTop ? null : t.top
+  const toTop = (e: React.MouseEvent) => {
+    if (!home || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    scrollTo({ top: 0 }) // html's scroll-behavior makes this smooth, and instant under reduced motion
+  }
+  // Next ignores a link to the URL you're already on, so after scrolling away from #work the link did nothing.
+  const toHash = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const hash = new URL(e.currentTarget.href).hash
+    if (!home || !hash || hash !== location.hash || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    document.getElementById(hash.slice(1))?.scrollIntoView()
+  }
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-line/60 bg-bg/70 backdrop-blur-md">
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-        <Link href={`/${lang}`} className="group flex items-center gap-2 font-semibold tracking-tight">
+        <Link href={`/${lang}`} onClick={toTop} className="group relative flex items-center gap-2 font-semibold tracking-tight">
           <Mark />
-          {/* Middle names drop below sm so the nav fits on phones. */}
-          <span className="nav-name">
-            Carlos <span className="hidden sm:inline">Gonzalo </span>Gorrin<span className="hidden sm:inline"> Suarez</span>
-          </span>
+          {/* Faded, not removed, so screen readers always get the link's name. */}
+          <span className={`transition-opacity duration-300 motion-reduce:transition-none ${showName ? '' : 'opacity-0'}`}>Carlos Gorrin</span>
+          {tip && (
+            <span
+              aria-hidden
+              className="pointer-events-none absolute top-full left-0 mt-2 rounded border border-line bg-panel px-2 py-1 font-mono text-xs font-normal whitespace-nowrap text-fg opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              {tip}
+            </span>
+          )}
         </Link>
         <div className="flex items-center gap-3">
           <ul className="flex gap-1 text-sm">
@@ -55,6 +93,7 @@ export default function Nav({ lang, locales, t }: { lang: Locale; locales: Local
               <li key={i.href}>
                 <Link
                   href={i.href}
+                  onClick={toHash}
                   aria-current={i.active ? 'page' : undefined}
                   className="rounded px-3 py-1.5 text-muted transition hover:text-fg aria-[current=page]:bg-accent aria-[current=page]:text-black"
                 >

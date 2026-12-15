@@ -45,8 +45,14 @@ function Details({ p, t }: { p: Project; t: T }) {
       <dl className="space-y-4 border-l border-line pl-6 font-mono text-sm">
         <div>
           <dt className="text-xs tracking-widest text-muted uppercase">{t.credits}</dt>
-          <dd>Carlos Gonzalo Gorrin</dd>
+          <dd>Carlos Gorrin</dd>
         </div>
+        {p.role && (
+          <div>
+            <dt className="text-xs tracking-widest text-muted uppercase">{t.role}</dt>
+            <dd className="leading-relaxed">{p.role}</dd>
+          </div>
+        )}
         {p.platform && (
           <div>
             <dt className="text-xs tracking-widest text-muted uppercase">{t.platform}</dt>
@@ -181,6 +187,18 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
         ) : (
           <>
             <Details p={p} t={t} />
+            {p.case?.map(c => (
+              <section key={c.title} className="reveal grid gap-4 border-t border-line pt-10 md:grid-cols-[14rem_1fr] md:gap-8">
+                <h2 className="font-mono text-sm tracking-widest uppercase" style={{ color }}>
+                  {c.title}
+                </h2>
+                <div className="space-y-4 text-lg leading-relaxed">
+                  {c.text.map(x => (
+                    <p key={x}>{x}</p>
+                  ))}
+                </div>
+              </section>
+            ))}
             <Reel p={p} t={t} />
           </>
         )}

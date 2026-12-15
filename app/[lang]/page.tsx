@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import Greeting from '@/components/Greeting'
 import StackName from '@/components/StackName'
 import WorkBoard from '@/components/WorkBoard'
 import { getBoardProjects, getDict, groups, hasLocale, links } from '@/lib/content'
@@ -19,24 +18,32 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 
   return (
     <div className="mx-auto max-w-5xl space-y-24 px-4">
-      <section className="flex min-h-[80dvh] flex-col justify-center gap-8 py-12">
-        <Greeting lines={t.home.hello} />
-        <h1 className="[view-timeline-name:--hero]">
-          <span className="sr-only">Carlos Gonzalo Gorrin</span>
-          <StackName variant="lean" />
+      <section className="space-y-10 pt-16 pb-4">
+        {/* The name shows once on the home: this wordmark (one line, two on phones); the nav keeps only the mark. */}
+        <h1 id="hero-name">
+          <span className="sr-only">Carlos Gorrin</span>
+          <span className="hidden sm:block">
+            <StackName variant="lean" lines="inline" />
+          </span>
+          <span className="sm:hidden">
+            <StackName variant="lean" />
+          </span>
         </h1>
-        <div className="flex items-center gap-4">
-          <Image
-            src="/images/carlos-illustration.jpg"
-            alt="Carlos Gorrin"
-            width={64}
-            height={64}
-            className="rounded-md border-2 border-line"
-          />
-          <p className="text-lg text-muted sm:text-xl">
-            {t.home.role[0]} <span className="text-line">/</span> {t.home.role[1]}
-          </p>
+        <div className="flex items-start gap-5">
+          <Image src="/images/carlos-illustration.jpg" alt="" width={56} height={56} className="mt-1 hidden rounded-md border-2 border-line sm:block" />
+          <div className="space-y-4">
+            <p className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{t.home.headline}</p>
+            <p className="max-w-2xl text-lg text-pretty text-muted sm:text-xl">{t.home.sub}</p>
+          </div>
         </div>
+      </section>
+
+      <section id="work" aria-labelledby="work-title" className="scroll-mt-20">
+        <h2 id="work-title" className="font-mono text-sm text-muted">
+          {t.home.boardTitle}
+        </h2>
+        <p className="mt-2 mb-8 text-muted">{t.home.boardNote}</p>
+        <WorkBoard lang={lang} groups={groups.map(g => ({ ...g, title: t.groups[g.id] }))} projects={board} />
       </section>
 
       <section aria-labelledby="intro" className="reveal grid gap-6 md:grid-cols-[12rem_1fr]">
@@ -50,23 +57,12 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         </div>
       </section>
 
-      <section id="work" aria-labelledby="work-title" className="scroll-mt-20">
-        <h2 id="work-title" className="mb-8 font-mono text-sm text-muted">
-          {t.home.boardTitle}
-        </h2>
-        <WorkBoard
-          lang={lang}
-          level={t.groups.level}
-          groups={groups.map(g => ({ ...g, title: t.groups[g.id] }))}
-          projects={board}
-        />
-      </section>
-
       <section aria-labelledby="stack" className="reveal grid gap-6 md:grid-cols-[12rem_1fr]">
         <h2 id="stack" className="font-mono text-sm text-muted">
           {t.home.stackTitle}
         </h2>
         <div className="space-y-4 leading-relaxed">
+          <p>{t.stack.lead}</p>
           <p className="text-lg">{t.stack.main}.</p>
           <p className="text-muted">
             {t.home.alsoWorked} {t.stack.also}.

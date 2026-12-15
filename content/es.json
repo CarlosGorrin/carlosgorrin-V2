@@ -1,26 +1,24 @@
 {
   "meta": {
-    "description": "Carlos Gonzalo Gorrin: ingeniero de software y diseñador en Buenos Aires.",
-    "storyDescription": "De Caracas a Buenos Aires: la historia hasta ahora."
+    "description": "Carlos Gorrin: ingeniero de software y diseñador en Buenos Aires.",
+    "aboutDescription": "De Caracas a Buenos Aires: la historia hasta ahora."
   },
   "nav": {
     "work": "Trabajos",
-    "story": "Historia",
+    "about": "Sobre mí",
+    "home": "Inicio",
+    "top": "Arriba",
     "language": "Idioma",
     "skip": "Ir al contenido",
     "footerHint": "psst: presiona"
   },
   "home": {
     "tabTitle": "Carlos Gorrin — Ingeniero de software y diseñador",
-    "hello": [
-      "¡Hola! Apilo píxeles hasta que todo quede en su justo lugar.",
-      "¡Hola! Apilo píxeles hasta hacer un hoyo en uno.",
-      "¡Hola! Apilo píxeles hasta lograr la toma perfecta.",
-      "¡Hola! Apilo píxeles hasta que todo funcione como un reloj... digital."
-    ],
-    "role": ["Ingeniero de software", "Diseñador"],
-    "introTitle": "01 · Introducción",
-    "boardTitle": "02 · El tablero",
+    "headline": "Ingeniero de software que diseña.",
+    "sub": "Más de 10 años construyendo para Ford, Lenovo y Banco Hipotecario. Hoy en el equipo de pagos de Betsson Group.",
+    "introTitle": "02 · Introducción",
+    "boardTitle": "01 · Proyectos",
+    "boardNote": "Una selección de mi trabajo. Hay más de donde salió esto.",
     "stackTitle": "03 · Tecnologías",
     "onlineTitle": "04 · En línea",
     "alsoWorked": "También trabajé con"
@@ -28,12 +26,12 @@
   "intro": [
     "Soy ingeniero de software y diseñador. Empecé en el diseño gráfico y editorial, estudié cine y terminé escribiendo código. Esa mezcla sigue presente en todo lo que construyo.",
     "Me gusta participar en un proyecto desde la primera idea hasta el lanzamiento, y presto atención a esos detalles que la gente nota sin saber por qué: cómo se lee una pantalla, cómo responde, cómo se siente usarla.",
-    "En más de 10 años de carrera trabajé para grandes marcas como Ford, Lincoln y Lenovo. También lideré y acompañé equipos en el Banco Hipotecario, en su plataforma de homebanking e inversiones. Hoy estoy en Betsson Group, en el equipo de pagos, donde cada transacción tiene que ser rápida, clara y confiable.",
     "¿Quieres que construyamos algo juntos? Me encuentras en LinkedIn, aquí abajo."
   ],
   "stack": {
-    "main": "TypeScript, JavaScript, Angular, React, Java, Python, SQL, Node, RxJS, HTML, CSS, Sass, Tailwind, Material, jQuery, Bootstrap, Git, JSON, REST APIs",
-    "also": "React Native, Spring Boot, Tealium, Adobe Test & Target, Blue Triangle, Freemarker, .NET, Razor, y CMS como WordPress, Hybris, Adobe Experience Manager y Sitecore"
+    "lead": "Me importa más resolver bien el problema que la herramienta, y aprendo lo que cada trabajo necesite. En el día a día uso:",
+    "main": "React, Next.js, TypeScript, JavaScript, Tailwind, CSS y animación, Sass, HTML, Angular, RxJS, Node, Java, Python, SQL, APIs REST, Git, Figma, React Native",
+    "also": "Spring Boot, Material, Bootstrap, jQuery, Tealium, Adobe Test & Target, Blue Triangle, Freemarker, .NET, Razor, y CMS como WordPress, Hybris, Adobe Experience Manager y Sitecore"
   },
   "groups": {
     "level": "NIVEL",
@@ -44,33 +42,63 @@
     "betsson": {
       "year": "2025 – Actualidad",
       "summary": "Grupo internacional de juegos y entretenimiento en línea",
-      "body": ["Desarrollador de software en Betsson Group."]
+      "role": "Ingeniero de software senior · Equipo de pagos",
+      "body": [
+        "Pagos es la parte del producto donde nada puede fallar, y tiene que funcionar en muchos mercados a la vez.",
+        "El código abarca Angular, React, Stencil y Ember legacy. Estamos migrando todo a nuestro propio framework, basado en Stencil, y haciéndolo más robusto en el camino, mientras mantenemos, corregimos y actualizamos Angular y React: es cambiarle las piezas al avión en pleno vuelo.",
+        "Nada de lo que construí antes se le acerca: más escala, más abstracción, más en juego."
+      ]
     },
     "homebanking": {
       "year": "2020 – 2025",
-      "summary": "Plataforma digital del Banco Hipotecario",
-      "body": ["Planificación, desarrollo de nuevas funcionalidades, mejora del código y corrección de errores en producción."]
+      "summary": "El homebanking del Banco Hipotecario, y el área de inversiones que construí desde cero",
+      "role": "Ingeniero full stack · Tech lead web · Owner del área de inversiones",
+      "body": ["Cinco años en el homebanking del Banco Hipotecario, en web, iOS y Android. Este caso se centra en la parte de la que estoy más orgulloso: el área de inversiones, que construí desde cero, desde el link del menú que la abre hasta el último panel."],
+      "case": [
+        {"title": "La necesidad", "text": ["El homebanking no tenía una sección de inversiones. Hacía falta una completa: un punto de entrada, paneles para cada nivel de inversión y las APIs detrás, en la web y en las apps nativas."]},
+        {"title": "Limitaciones", "text": ["Los recursos de diseño y de backend eran limitados. No había un equipo de diseño dedicado a la sección, y el equipo de backend muchas veces estaba en plena migración o repartido entre varios proyectos.", "Además, la interfaz tenía que sentirse parte del homebanking y de las apps nativas, con la misma tipografía y el mismo perfil visual."]},
+        {"title": "El enfoque", "text": ["En lugar de inventar patrones desde cero, estudié cómo resolvían los mismos problemas bancos y plataformas de inversión más grandes, y adapté lo que funcionaba al lenguaje visual del banco. El resultado le resultaba familiar a cualquiera que ya hubiera invertido, y se podía construir con el equipo que teníamos."]},
+        {"title": "Del papel a producción", "text": ["Tomé el ownership de la sección. Organicé y llevé reuniones con las áreas de negocio para reunir todo el contenido, dividí las necesidades en sprints, diseñé la interfaz y la desarrollé.", "Cuando el backend estaba ocupado, me sumé: ayudé a diseñar y desarrollar las APIs de cada nivel de inversión, y creé soluciones que servían a la web, iOS y Android."]},
+        {"title": "Liderando el frontend", "text": ["Fui el referente técnico de los equipos de frontend web, en Angular y React: revisaba pull requests, creaba componentes reutilizables y definía estilos compartidos, para que cada pantalla nueva partiera de la misma base."]},
+        {"title": "El resultado", "text": ["El banco invirtió tiempo y recursos en este desarrollo, y dio frutos. Hoy usan el área de inversiones tanto personas como empresas que pagan sus sueldos a través del banco, y la cantidad de usuarios creció de forma constante en los últimos cuatro años.", "La sección sigue activa: el equipo de desarrollo se mantiene hasta hoy y el área de inversiones del banco le da soporte."]},
+        {"title": "Antes de inversiones", "text": ["Antes trabajé en el rediseño de tarjetas de crédito, migraciones de versiones y nuevas funcionalidades, reduje tiempos de carga, mejoré la performance y resolví problemas en producción."]}
+      ]
     },
     "dpo": {
       "year": "2019 – 2020",
-      "summary": "Un marketplace de fuentes de energía renovables y alternativas",
-      "body": ["Marketplace de energía renovable.", "Desarrollo desde cero de los componentes, servicios y módulos de la aplicación web."]
+      "summary": "Un marketplace para desarrollar espacios y tecnologías ecológicas, construido a partir de un PDF",
+      "role": "Desarrollador frontend",
+      "body": ["DPO se pensó como un marketplace para el desarrollo de espacios y tecnologías ecológicas. Me sumé desde el principio, cuando lo único que había era un PDF con el contenido de una propuesta."],
+      "case": [
+        {"title": "La necesidad", "text": ["Conectar a todos los que necesita un proyecto ecológico: gente con terrenos, gente con conocimientos y experiencia, mano de obra y proveedores. Cada perfil tenía que ver y hacer cosas distintas en la plataforma."]},
+        {"title": "Limitaciones", "text": ["No había diseños ni un sistema previo, solo la propuesta.", "Fue mi primer proyecto con Angular. Era la herramienta adecuada, pero implicó una curva de aprendizaje: estudié mientras me preparaba para el proyecto y seguí aprendiendo durante el desarrollo.", "El equipo tenía más desarrolladores de backend que de frontend, así que mi trabajo en el backend se limitó a contratos de API y ajustes menores. Mi foco fue el frontend."]},
+        {"title": "Del papel a producción", "text": ["Junto con el equipo de backend, convertimos la propuesta en un producto: el login, el dashboard y formularios adaptados a las necesidades de cada perfil."]},
+        {"title": "Lo más difícil", "text": ["Lo que cada usuario podía ver y completar dependía de su perfil y sus permisos, y eso requería mucha planificación.", "El dashboard estaba en desarrollo constante y siempre llegaban roles nuevos. Cada uno demandaba tiempo y capacidad técnica, lo que demoraba las funcionalidades más visibles para el dueño del producto. Equilibrar las dos cosas era parte del trabajo."]},
+        {"title": "El resultado", "text": ["Me cambié de proyecto antes de que se terminara, pero para entonces DPO ya estaba en producción: 12 proyectos tenían acceso al dashboard, y 7 de ellos ya creaban y asignaban sus propios roles."]}
+      ]
     },
     "lenovo": {
       "year": "2017 – 2019",
-      "summary": "Los sitios de e-commerce de Lenovo en EE. UU. y Canadá",
-      "body": [
-        "E-commerce de EE. UU. y Canadá.",
-        "Creé nuevas páginas y plantillas de producto. Mejoré el rendimiento del sitio e implementé widgets de terceros, gestión de etiquetas, pruebas A/B y diseño responsive."
+      "role": "Desarrollador web senior",
+      "summary": "El e-commerce de Lenovo en EE. UU. y Canadá: desarrollo moderno con React sobre un CMS que solo aceptaba archivos básicos",
+      "body": ["Dos años en el e-commerce de Lenovo para EE. UU. y Canadá. La tienda de EE. UU. era la que más ingresos en línea generaba para la empresa, y la de Canadá la seguía de cerca."],
+      "case": [
+        {"title": "La necesidad", "text": ["Nuevas páginas y plantillas de producto, campañas, mejor rendimiento, pruebas A/B e integraciones de terceros, en una tienda donde cada cambio se notaba en los ingresos."]},
+        {"title": "Limitaciones", "text": ["La plataforma funcionaba sobre un CMS que solo aceptaba archivos básicos: HTML, CSS y JavaScript puro. Desarrollar directamente ahí significaba quedarse con un stack viejo. Y mejor ni hablemos del sistema de versionado."]},
+        {"title": "El enfoque", "text": ["Los desarrolladores no queríamos conformarnos con eso. Así que desarrollábamos en React, después un proceso de build minificaba el código y lo convertía a JavaScript puro y CSS plano, y subíamos esos archivos al CMS.", "Desarrollo moderno de nuestro lado, y los archivos básicos que la plataforma esperaba del suyo."]},
+        {"title": "Todas las miradas sobre nosotros", "text": ["Black Friday y Cyber Monday generaban ingresos enormes, así que cada entrega se revisaba con lupa. No había lugar para una página que fallara o cargara lento en los días más importantes del año."]},
+        {"title": "Qué construí", "text": ["Nuevas páginas y plantillas de producto, mejoras de rendimiento del sitio, widgets de terceros, gestión de etiquetas, pruebas A/B y diseño responsive."]}
       ]
     },
     "ford": {
       "year": "2016 – 2017",
+      "role": "Desarrollador web",
       "summary": "Aplicación web para escritorio y móvil del sitio de Ford Norteamérica",
       "body": ["Industria automotriz.", "Aplicación web para escritorio y móvil."]
     },
     "lincoln": {
       "year": "2016 – 2017",
+      "role": "Desarrollador web",
       "summary": "Rediseño de los sitios de Lincoln en EE. UU. y Canadá, para escritorio y móvil.",
       "body": ["Industria automotriz.", "Aplicación web para escritorio y móvil."]
     },
@@ -127,6 +155,7 @@
   },
   "work": {
     "scene": "Escena",
+    "role": "Rol",
     "credits": "Créditos",
     "platform": "Plataforma",
     "stack": "Stack",
@@ -139,51 +168,79 @@
     "prev": "◀ Escena anterior",
     "next": "Escena siguiente ▶"
   },
-  "story": {
+  "about": {
+    "kicker": "Una película en 3 actos",
     "title": "La historia hasta ahora",
-    "kicker": "Una película en {n} capítulos",
-    "chapter": "Capítulo",
-    "interestsTitle": "Intereses",
+    "act": "Acto",
+    "acts": [
+      {
+        "title": "Primero, diseñador",
+        "text": "Empecé en el diseño gráfico y editorial, mucho antes de escribir código. El papel me dio los fundamentos que uso todos los días.",
+        "takeaway": "Aprendí a mirar: jerarquía, tipografía, retícula."
+      },
+      {
+        "title": "Cine",
+        "text": "Me fui de Caracas a Buenos Aires para estudiar cine, y abrí mi propio estudio de diseño, web, fotografía y video.",
+        "takeaway": "Aprendí timing, ritmo y movimiento."
+      },
+      {
+        "title": "Código",
+        "text": "Pasé al código sin dejar de diseñar. Cinco años liderando y acompañando equipos en el Banco Hipotecario, donde construí el área de inversiones desde cero. Hoy estoy en el equipo de pagos de Betsson Group, donde cada transacción tiene que ser rápida, clara y confiable.",
+        "takeaway": "Aprendí a hacerme cargo de punta a punta."
+      }
+    ],
+    "howTitle": "Cómo trabajo",
+    "how": [
+      {
+        "title": "De la primera idea al release.",
+        "text": "Nos sentamos, entendemos qué hace falta de verdad y arrancamos desde ahí."
+      },
+      {
+        "title": "Los detalles son el producto.",
+        "text": "Cómo se lee, cómo responde y cómo se siente una pantalla es lo que la gente recuerda, aunque no sepa explicar por qué."
+      },
+      {
+        "title": "Diseño en el navegador.",
+        "text": "Prototipo en código desde temprano, así las restricciones reales aparecen cuando todavía hay tiempo de diseñar alrededor."
+      }
+    ],
+    "talk": "Hablemos.",
+    "interestsTitle": "Intereses fuera de pantalla",
+    "interests": [
+      {
+        "label": "Fotografía",
+        "line": "Composición y luz. Así encuadro una pantalla."
+      },
+      {
+        "label": "Relojes",
+        "line": "Mecanismos pequeños hechos con precisión obsesiva. El mismo objetivo que una buena interfaz."
+      },
+      {
+        "label": "Golf",
+        "line": "Difícil. Nunca voy a ser profesional, pero las ganas de mejorar y de repetir un buen golpe son casi adictivas."
+      },
+      {
+        "label": "Diseño",
+        "line": "Una portada de libro, una ilustración, un póster, un sitio web. Cambia el formato, no el oficio."
+      },
+      {
+        "label": "Viajes",
+        "line": "Montaña, playa, ciudad. Nieve en invierno, sol en verano. Cuenten conmigo."
+      },
+      {
+        "label": "Música",
+        "line": "Una banda sonora para cada momento y cada lugar."
+      }
+    ],
     "creditsLabel": "Créditos",
     "credits": {
       "directed": "Escrita y dirigida por",
       "location": "Filmada en",
       "starring": "Protagonizada por",
-      "featuring": "Con la participación de",
-      "findMe": "Encuéntrame en"
+      "typography": "Tipografía"
     },
     "fin": "Fin"
   },
-  "chapters": [
-    { "title": "Caracas", "text": "Nací en Caracas, Venezuela." },
-    { "title": "Tinta", "text": "Empecé mi carrera haciendo diseño gráfico y editorial." },
-    { "title": "Títulos", "text": "Me gradué en Diseño Gráfico y en Administración de Empresas." },
-    { "title": "Buenos Aires", "text": "Me mudé a Buenos Aires, Argentina, para estudiar cine." },
-    { "title": "Kinema", "text": "Fundé Kinema Studio, dedicado al diseño gráfico, la web, la fotografía, y el rodaje y la edición de video." },
-    { "title": "Cool Roboten", "text": "Creé Cool Roboten, especializado en sitios web a medida para clientes muy diversos." },
-    { "title": "Wunderman", "text": "Entré a Wunderman para desarrollar los sitios de Ford y Lincoln en EE. UU. y Canadá." },
-    { "title": "Lenovo", "text": "Trabajé en el e-commerce de Lenovo para EE. UU. y Canadá." },
-    { "title": "DPO", "text": "Participé en el proyecto DPO de Asap, un marketplace de recursos naturales." },
-    { "title": "Seguridad", "text": "Obtuve el Google Cybersecurity Professional Certificate." },
-    {
-      "title": "Banco Hipotecario",
-      "text": "Pasé cinco años en el Banco Hipotecario, liderando y acompañando equipos en distintos proyectos y funcionalidades del homebanking, con foco en inversiones personales."
-    },
-    { "title": "Betsson", "text": "En 2025 entré a Betsson Group, donde trabajo hoy." }
-  ],
-  "interests": [
-    { "label": "Tecnología" },
-    { "label": "Ciberseguridad" },
-    { "label": "Fotografía", "href": "https://www.flickr.com/photos/cgorrin/albums" },
-    { "label": "Cine" },
-    { "label": "Música" },
-    { "label": "Arte" },
-    { "label": "Diseño gráfico", "href": "https://www.deviantart.com/usingtheforce/gallery" },
-    { "label": "Tatuajes" },
-    { "label": "Relojes" },
-    { "label": "MMA" },
-    { "label": "Fórmula 1" }
-  ],
   "play": {
     "title": "Inserta una moneda",
     "heading": "Supera el puntaje de Carlos",
@@ -212,8 +269,8 @@
   },
   "terminal": {
     "welcome": "terminal de carlosgorrin.com. escribe \"help\" para empezar.",
-    "help": "comandos:\n  whoami          quién es\n  ls              lista los proyectos\n  open <nombre>   abre un proyecto, o: home, story, play\n  stack           tecnologías que uso\n  contact         dónde encontrarme\n  play            inserta una moneda\n  clear           limpia la pantalla\n  exit            cierra (o presiona Esc)",
-    "whoami": "Carlos Gonzalo Gorrin. Ingeniero de software / Diseñador. Buenos Aires, AR.",
+    "help": "comandos:\n  whoami          quién es\n  ls              lista los proyectos\n  open <nombre>   abre un proyecto, o: home, about, play\n  stack           tecnologías que uso\n  contact         dónde encontrarme\n  play            inserta una moneda\n  clear           limpia la pantalla\n  exit            cierra (o presiona Esc)",
+    "whoami": "Carlos Gorrin. Ingeniero de software / Diseñador. Buenos Aires, AR.",
     "noProject": "no existe el proyecto: {arg}. prueba con \"ls\".",
     "none": "(ninguno)",
     "also": "también",

@@ -10,12 +10,11 @@ import PieceIcon from './PieceIcon'
 
 type Props = {
   lang: string
-  level: string
-  groups: { id: string; level: string; title: string }[]
+  groups: { id: string; title: string }[]
   projects: Pick<Project, 'slug' | 'title' | 'group' | 'piece' | 'year' | 'summary'>[]
 }
 
-export default function WorkBoard({ lang, level, groups, projects }: Props) {
+export default function WorkBoard({ lang, groups, projects }: Props) {
   const router = useRouter()
   const [clearing, setClearing] = useState<string | null>(null)
   // Next keeps this page's state when you navigate away and back; bring the cleared card back when the board is hidden.
@@ -33,12 +32,9 @@ export default function WorkBoard({ lang, level, groups, projects }: Props) {
   return (
     <div className="space-y-12">
       {groups.map(g => (
-        <section key={g.id} aria-labelledby={`level-${g.id}`}>
-          <h3 id={`level-${g.id}`} className="mb-4 flex items-baseline gap-3 font-mono text-sm text-muted">
-            <span className="text-accent">
-              {level} {g.level}
-            </span>
-            <span className="text-fg">{g.title}</span>
+        <section key={g.id} aria-labelledby={`group-${g.id}`}>
+          <h3 id={`group-${g.id}`} className="mb-4 font-mono text-sm text-fg">
+            {g.title}
           </h3>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {projects

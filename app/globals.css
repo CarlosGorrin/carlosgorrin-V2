@@ -29,7 +29,9 @@ body {
 /* Name built from real tetrominoes: pieces drop bottom-up, flash on lock, then one line-clear sweep. */
 .stack {
   --fall: 0.5s;
-  --p: clamp(7px, calc((100vw - 32px) / var(--cols)), 22px);
+  /* Fits the page column: viewport minus px-4 padding and room for a classic scrollbar, capped at max-w-5xl (64rem) minus padding.
+     Viewport units, not cqi: some browsers drop the whole value with cqi and the name collapses to a dot. */
+  --p: clamp(7px, calc(min(100vw - 3rem, 62rem) / var(--cols)), 22px);
   --g: 1px; /* half the gap between pieces */
   display: block;
   position: relative;
@@ -102,18 +104,6 @@ body {
 @keyframes flash { from { opacity: 0.85; } to { opacity: 0; } }
 @keyframes sweep { 50% { opacity: 0.45; } }
 
-/* Home: the nav name stays hidden while the hero name is on screen and fades in as it scrolls away.
-   Other pages have no --hero, so the timeline is inactive and the name simply shows. */
-@supports (animation-timeline: view()) {
-  body { timeline-scope: --hero; }
-  .nav-name {
-    animation: nav-name linear both;
-    animation-timeline: --hero;
-    animation-range: exit 30% exit 80%;
-  }
-}
-@keyframes nav-name { from { opacity: 0; } }
-
 /* Board tile line-clear flash before navigating. */
 .clearing {
   animation: clear 0.3s ease-in forwards;
@@ -141,7 +131,7 @@ body {
   from { transform: scaleY(0); }
 }
 
-/* Film grain over case studies and the story. */
+/* Film grain over case studies and the about page. */
 .grain::after {
   content: "";
   position: fixed;
@@ -158,7 +148,7 @@ body {
   75% { transform: translate(-2%, -2%); }
 }
 
-/* End credits roll on the story page. */
+/* End credits roll on the about page. */
 .credits {
   padding-top: 24rem; /* matches the h-96 window so the roll starts below it */
   animation: roll 30s linear infinite;

@@ -20,7 +20,7 @@ export async function generateMetadata(props: LayoutProps<'/[lang]'>): Promise<M
     metadataBase: new URL('https://www.carlosgorrin.com'),
     title: { default: 'Carlos Gorrin', template: '%s · Carlos Gorrin' },
     description: getDict(lang).meta.description,
-    authors: [{ name: 'Carlos Gonzalo Gorrin' }],
+    authors: [{ name: 'Carlos Gorrin' }],
     alternates: { languages: Object.fromEntries(locales.map(l => [l, `/${l}`])) },
     openGraph: { siteName: 'Carlos Gorrin', type: 'website', images: '/images/carlos.jpg', locale: lang },
     twitter: { card: 'summary', creator: '@speedtetris' }
@@ -47,7 +47,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
           {children}
         </main>
         <footer className="mx-auto w-full max-w-5xl px-4 pt-10 pb-16 text-center font-mono text-xs text-muted">
-          © <Year /> Carlos Gonzalo Gorrin · {t.nav.footerHint} <kbd className="text-accent">~</kbd>
+          © <Year /> Carlos Gorrin · {t.nav.footerHint} <kbd className="text-accent">~</kbd>
         </footer>
         <Terminal lang={lang} t={t.terminal} groups={groups.map(g => ({ id: g.id, title: t.groups[g.id] }))} projects={getProjects(lang).map(({ slug, group }) => ({ slug, group }))} stack={t.stack} links={links} />
       </body>

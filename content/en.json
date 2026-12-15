@@ -1,26 +1,24 @@
 {
   "meta": {
-    "description": "Carlos Gonzalo Gorrin: software engineer and designer based in Buenos Aires.",
-    "storyDescription": "From Caracas to Buenos Aires: the story so far."
+    "description": "Carlos Gorrin: software engineer and designer based in Buenos Aires.",
+    "aboutDescription": "From Caracas to Buenos Aires: the story so far."
   },
   "nav": {
     "work": "Work",
-    "story": "Story",
+    "about": "About",
+    "home": "Home",
+    "top": "Top",
     "language": "Language",
     "skip": "Skip to content",
     "footerHint": "psst: press"
   },
   "home": {
     "tabTitle": "Carlos Gorrin — Software Engineer & Designer",
-    "hello": [
-      "Hi! I stack pixels until everything is in its right place.",
-      "Hi! I stack pixels until I hit a hole in one.",
-      "Hi! I stack pixels until I get the perfect shot.",
-      "Hi! I stack pixels until everything runs like clockwork."
-    ],
-    "role": ["Software Engineer", "Designer"],
-    "introTitle": "01 · Intro",
-    "boardTitle": "02 · The Board",
+    "headline": "Software engineer who designs.",
+    "sub": "10+ years building for Ford, Lenovo and Banco Hipotecario. Today on the payments team at Betsson Group.",
+    "introTitle": "02 · Intro",
+    "boardTitle": "01 · Work",
+    "boardNote": "A selection of my work. There's more where this came from.",
     "stackTitle": "03 · Stack",
     "onlineTitle": "04 · Online",
     "alsoWorked": "Also worked with"
@@ -28,12 +26,12 @@
   "intro": [
     "I'm a software engineer and designer. I started out in graphic and editorial design, studied film, and ended up writing code. I still bring that mix to everything I build.",
     "I like being part of a project from the first idea to the release, and I pay attention to the small things people notice without knowing why: how a screen reads, how it responds, how it feels to use.",
-    "Over the last 10+ years, I've built for big brands like Ford, Lincoln and Lenovo. I also led and mentored teams at Banco Hipotecario, on its home banking and investment platform. Today I'm at Betsson Group, on the payments team, where every transaction needs to be fast, clear and reliable.",
     "Want to build something together? You'll find me on LinkedIn below."
   ],
   "stack": {
-    "main": "TypeScript, JavaScript, Angular, React, Java, Python, SQL, Node, RxJS, HTML, CSS, Sass, Tailwind, Material, jQuery, Bootstrap, Git, JSON, REST APIs",
-    "also": "React Native, Spring Boot, Tealium, Adobe Test & Target, Blue Triangle, Freemarker, .NET, Razor, and CMSs like WordPress, Hybris, Adobe Experience Manager and Sitecore"
+    "lead": "I care more about solving the problem well than about any particular tool, and I pick up whatever the job needs. Day to day, that's:",
+    "main": "React, Next.js, TypeScript, JavaScript, Tailwind, CSS & animation, Sass, HTML, Angular, RxJS, Node, Java, Python, SQL, REST APIs, Git, Figma, React Native",
+    "also": "Spring Boot, Material, Bootstrap, jQuery, Tealium, Adobe Test & Target, Blue Triangle, Freemarker, .NET, Razor, and CMSs like WordPress, Hybris, Adobe Experience Manager and Sitecore"
   },
   "groups": {
     "level": "LEVEL",
@@ -44,33 +42,63 @@
     "betsson": {
       "year": "2025 – Present",
       "summary": "International online gaming and entertainment group",
-      "body": ["Software developer at Betsson Group."]
+      "role": "Senior Software Engineer · Payments team",
+      "body": [
+        "Payments is the part of the product where nothing can fail, and it has to work across many markets at once.",
+        "The codebase spans Angular, React, Stencil and legacy Ember. We're migrating everything to our own framework, built on Stencil, and making it more robust along the way, while we keep Angular and React maintained, fixed and up to date: rebuilding the plane while it's flying.",
+        "Nothing I've built before comes close: bigger scale, deeper abstractions, higher stakes."
+      ]
     },
     "homebanking": {
       "year": "2020 – 2025",
-      "summary": "Digital platform for Banco Hipotecario (Mortgage Bank)",
-      "body": ["Planning and building new features, improving the codebase and shipping hotfixes."]
+      "summary": "Home banking for Banco Hipotecario, and the investments area I built from scratch",
+      "role": "Full Stack Engineer · Web Tech Lead · Owner of the investments area",
+      "body": ["Five years on Banco Hipotecario's home banking, across web, iOS and Android. This case focuses on the part I'm proudest of: the investments area, which I built from scratch, from the menu link that opens it to the last panel."],
+      "case": [
+        {"title": "The need", "text": ["The home banking had no investments section. It needed one end to end: an entry point, panels for every investment level, and the APIs behind them, on web and in the native apps."]},
+        {"title": "Constraints", "text": ["Design and backend resources were limited. There was no dedicated design team for the section, and the backend team was often in the middle of migrations or split across several projects.", "The UI also had to feel like part of the home banking and the native apps, with the same type and visual profile."]},
+        {"title": "The approach", "text": ["Instead of inventing patterns from scratch, I studied how larger banks and investment platforms solved the same problems, and adapted what worked to the bank's own visual language. The result felt familiar to anyone who had invested before, and was buildable with the team we had."]},
+        {"title": "From paper to production", "text": ["I took ownership of the section. I set up and ran meetings with the business areas to gather every piece of content, broke the needs down into sprints, designed the UI and built it.", "When the backend was busy, I stepped in: I helped design and build the APIs for each investment level, and created solutions that served web, iOS and Android."]},
+        {"title": "Leading the frontend", "text": ["I was the technical reference for the web frontend teams, in Angular and React: reviewing pull requests, building reusable components and setting up shared styles, so every new screen started from the same base."]},
+        {"title": "The result", "text": ["The bank invested time and resources in this, and it paid off. Both individuals and companies that run their payroll through the bank use the investments area, and its user base has grown steadily over the last four years.", "The section is still live: the development team behind it remains to this day, and the bank's investments department supports it."]},
+        {"title": "Before investments", "text": ["Earlier, I worked on the credit card redesign, framework migrations and new features, cut load times, improved performance, and fixed issues in production."]}
+      ]
     },
     "dpo": {
       "year": "2019 – 2020",
-      "summary": "A marketplace for renewable and alternative sources of energy",
-      "body": ["Marketplace for renewable energy.", "Creating the web app's components, services and modules from scratch."]
+      "summary": "A marketplace to develop green spaces and technologies, built from a PDF",
+      "role": "Frontend Developer",
+      "body": ["DPO was conceived as a marketplace for developing green spaces and technologies. I joined at the very beginning, when there was nothing but a PDF with the content of a proposal."],
+      "case": [
+        {"title": "The need", "text": ["Connect everyone a green project needs: people with land, people with knowledge and experience, labor and suppliers. Each profile had to see and do different things on the platform."]},
+        {"title": "Constraints", "text": ["No designs and no existing system, just the proposal.", "It was my first project with Angular. It was the right tool for the job, but it meant a learning curve: I studied while preparing for the project and kept learning as we built it.", "The team had more backend than frontend developers, so my backend work was limited to API contracts and minor adjustments. The frontend was my focus."]},
+        {"title": "From paper to production", "text": ["Together with the backend team, we turned the proposal into a product: the login, the dashboard, and forms tailored to the needs of each profile."]},
+        {"title": "The hard part", "text": ["What each user could see and fill in depended on their profile and permissions, and that took a lot of planning.", "The dashboard was in constant development, and new roles kept coming. Each one demanded time and technical capacity, which slowed down the features with more visibility for the product owner. Balancing both was part of the job."]},
+        {"title": "The result", "text": ["I moved to another project before it was finished, but by then DPO was in production: 12 projects had been granted access to the dashboard, and 7 of them were already creating and assigning their own roles."]}
+      ]
     },
     "lenovo": {
       "year": "2017 – 2019",
-      "summary": "Lenovo's USA & Canada e-commerce sites",
-      "body": [
-        "USA & Canada e-commerce.",
-        "Created new product pages and templates. Improved site performance, implemented third-party widgets, tag management, A/B testing and responsive design."
+      "role": "Senior Web Developer",
+      "summary": "Lenovo's USA & Canada e-commerce: a modern React workflow on top of a CMS that only accepted basic files",
+      "body": ["Two years on Lenovo's e-commerce for the USA and Canada. The USA store brought in the most online revenue for the company, with Canada close behind."],
+      "case": [
+        {"title": "The need", "text": ["New product pages and templates, campaigns, better performance, A/B tests and third-party integrations, on a store where every change showed up in revenue."]},
+        {"title": "Constraints", "text": ["The platform ran on a CMS that only accepted basic files: HTML, CSS and vanilla JavaScript. Building directly on it meant getting stuck with an old stack. And don't get me started on version control."]},
+        {"title": "The approach", "text": ["We, the developers, didn't want to settle for that. So we built in React, then ran a build that minified the code and compiled it down to vanilla JavaScript and plain CSS, and uploaded those files to the CMS.", "Modern development on our side, the basic files the platform expected on its side."]},
+        {"title": "All eyes on us", "text": ["Black Friday and Cyber Monday generated huge revenue, so every release was watched closely. There was no room for a page that broke or loaded slowly on the biggest days of the year."]},
+        {"title": "What I built", "text": ["New product pages and templates, site performance improvements, third-party widgets, tag management, A/B testing and responsive design."]}
       ]
     },
     "ford": {
       "year": "2016 – 2017",
+      "role": "Web Developer",
       "summary": "Desktop and mobile web app for the Ford North America site",
       "body": ["Automotive industry.", "Desktop and mobile web app."]
     },
     "lincoln": {
       "year": "2016 – 2017",
+      "role": "Web Developer",
       "summary": "Redesign of the Lincoln USA and Canada sites, for desktop and mobile",
       "body": ["Automotive industry.", "Desktop and mobile web app."]
     },
@@ -127,6 +155,7 @@
   },
   "work": {
     "scene": "Scene",
+    "role": "Role",
     "credits": "Credits",
     "platform": "Platform",
     "stack": "Stack",
@@ -139,51 +168,79 @@
     "prev": "◀ Previous scene",
     "next": "Next scene ▶"
   },
-  "story": {
+  "about": {
+    "kicker": "A film in 3 acts",
     "title": "The Story So Far",
-    "kicker": "A film in {n} chapters",
-    "chapter": "Chapter",
-    "interestsTitle": "Interests",
+    "act": "Act",
+    "acts": [
+      {
+        "title": "Designer first",
+        "text": "I started out in graphic and editorial design, long before I wrote code. Print taught me the fundamentals I still use every day.",
+        "takeaway": "I learned to see: hierarchy, type, grid."
+      },
+      {
+        "title": "Film",
+        "text": "I left Caracas for Buenos Aires to study film, and opened my own studio doing design, web, photography and video.",
+        "takeaway": "I learned timing, rhythm and motion."
+      },
+      {
+        "title": "Code",
+        "text": "I moved into code without ever stopping designing. Five years leading and mentoring teams at Banco Hipotecario, where I built the investments area from scratch. Today I’m on the payments team at Betsson Group, where every transaction has to be fast, clear and reliable.",
+        "takeaway": "I learned to own things end to end."
+      }
+    ],
+    "howTitle": "How I work",
+    "how": [
+      {
+        "title": "From first idea to release.",
+        "text": "We sit down, figure out what’s actually needed, and take it from there."
+      },
+      {
+        "title": "Details are the product.",
+        "text": "How a screen reads, responds and feels is what people remember, even when they can’t say why."
+      },
+      {
+        "title": "Design in the browser.",
+        "text": "I prototype in code early, so the real constraints show up while there’s still time to design around them."
+      }
+    ],
+    "talk": "Let’s talk.",
+    "interestsTitle": "Off-screen interests",
+    "interests": [
+      {
+        "label": "Photography",
+        "line": "Composition and light. It’s how I frame a screen."
+      },
+      {
+        "label": "Watches",
+        "line": "Small mechanisms built with obsessive precision. Same goal as a good interface."
+      },
+      {
+        "label": "Golf",
+        "line": "Hard. I’ll never go pro, but the urge to improve and repeat a good shot is close to addictive."
+      },
+      {
+        "label": "Design",
+        "line": "A book cover, an illustration, a poster, a website. The format changes; the craft doesn’t."
+      },
+      {
+        "label": "Travel",
+        "line": "Mountains, beaches, cities. Snow in winter, sun in summer. Count me in."
+      },
+      {
+        "label": "Music",
+        "line": "A soundtrack for every moment and every place."
+      }
+    ],
     "creditsLabel": "Credits",
     "credits": {
       "directed": "Written & Directed by",
       "location": "Filmed on location in",
       "starring": "Starring",
-      "featuring": "Featuring",
-      "findMe": "Find me at"
+      "typography": "Typography"
     },
     "fin": "Fin"
   },
-  "chapters": [
-    { "title": "Caracas", "text": "Born in Caracas, Venezuela." },
-    { "title": "Ink", "text": "Began my career doing graphic and editorial design work." },
-    { "title": "Degrees", "text": "Earned a bachelor's degree in Graphic Design and Business Administration." },
-    { "title": "Buenos Aires", "text": "Moved to Buenos Aires, Argentina, to attend film school." },
-    { "title": "Kinema", "text": "Founded Kinema Studio, focusing on graphic design, web, photography, shooting, and editing video." },
-    { "title": "Cool Roboten", "text": "Started Cool Roboten, specializing in creating custom websites for a diverse clientele." },
-    { "title": "Wunderman", "text": "Joined Wunderman to develop sites for Ford and Lincoln in the USA and Canada." },
-    { "title": "Lenovo", "text": "Contributed to Lenovo's USA & Canada e-commerce operations." },
-    { "title": "DPO", "text": "Worked on the DPO project at Asap, a marketplace for natural resources." },
-    { "title": "Security", "text": "Earned the Google Cybersecurity Professional Certificate." },
-    {
-      "title": "Banco Hipotecario",
-      "text": "Spent five years at Banco Hipotecario (Mortgage Bank), leading and mentoring teams on projects and features for its home banking platform, with a focus on personal investments."
-    },
-    { "title": "Betsson", "text": "Joined Betsson Group in 2025, where I work today." }
-  ],
-  "interests": [
-    { "label": "Tech" },
-    { "label": "Cybersecurity" },
-    { "label": "Photography", "href": "https://www.flickr.com/photos/cgorrin/albums" },
-    { "label": "Film" },
-    { "label": "Music" },
-    { "label": "Art" },
-    { "label": "Graphic Design", "href": "https://www.deviantart.com/usingtheforce/gallery" },
-    { "label": "Tattoos" },
-    { "label": "Watches" },
-    { "label": "MMA" },
-    { "label": "Formula 1" }
-  ],
   "play": {
     "title": "Insert Coin",
     "heading": "Beat Carlos's score",
@@ -212,8 +269,8 @@
   },
   "terminal": {
     "welcome": "carlosgorrin.com shell. type \"help\" to start.",
-    "help": "commands:\n  whoami          who is this\n  ls              list projects\n  open <name>     open a project, or: home, story, play\n  stack           tech I work with\n  contact         where to find me\n  play            insert coin\n  clear           clear the screen\n  exit            close (or press Esc)",
-    "whoami": "Carlos Gonzalo Gorrin. Software Engineer / Designer. Buenos Aires, AR.",
+    "help": "commands:\n  whoami          who is this\n  ls              list projects\n  open <name>     open a project, or: home, about, play\n  stack           tech I work with\n  contact         where to find me\n  play            insert coin\n  clear           clear the screen\n  exit            close (or press Esc)",
+    "whoami": "Carlos Gorrin. Software Engineer / Designer. Buenos Aires, AR.",
     "noProject": "no such project: {arg}. try \"ls\".",
     "none": "(none)",
     "also": "also",

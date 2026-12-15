@@ -15,7 +15,7 @@ type Props = {
 }
 
 export default function Terminal({ lang, t, groups, projects, stack, links }: Props) {
-  const PAGES: Record<string, string> = { home: `/${lang}`, story: `/${lang}/story`, play: `/${lang}/play` }
+  const PAGES: Record<string, string> = { home: `/${lang}`, about: `/${lang}/about`, play: `/${lang}/play` }
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [lines, setLines] = useState<string[]>([t.welcome])
@@ -74,7 +74,7 @@ export default function Terminal({ lang, t, groups, projects, stack, links }: Pr
         return out(fill(t.noProject, { arg: arg || t.none }))
       }
       case 'stack':
-        return out(`${stack.main}\n\n${t.also}: ${stack.also}`)
+        return out(`${stack.lead}\n${stack.main}\n\n${t.also}: ${stack.also}`)
       case 'contact':
         return out(links.map(l => `${l.label.padEnd(10)}${l.href}`).join('\n'))
       case 'play':

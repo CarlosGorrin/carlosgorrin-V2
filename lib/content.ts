@@ -25,14 +25,20 @@ type ProjectBase = {
   reel: Frame[]
   parts?: string[] // a compilation card: these projects are shown together on its page
 }
-export type Project = ProjectBase & { year: string; summary: string; body: string[] }
+export type Project = ProjectBase & {
+  year: string
+  summary: string
+  body: string[]
+  role?: string
+  case?: { title: string; text: string[] }[] // a full case study, shown between the intro and the screenshots
+}
 
 const img = (name: string, w: number, h: number): Img => ({ src: `/images/work/${name}.png`, w, h })
 
 // 'old' projects aren't on the board; they live inside the 'beginnings' compilation.
 export const groups = [
-  { id: 'jobs', level: '02' },
-  { id: 'solo', level: '01' }
+  { id: 'jobs' },
+  { id: 'solo' }
 ] as const
 
 export const getProjects = (l: Locale): Project[] =>
@@ -48,6 +54,7 @@ const base: ProjectBase[] = [
     group: 'jobs',
     piece: 'O',
     website: 'https://www.betssongroup.com/',
+    stack: 'Angular, React, Stencil, Ember (legacy)',
     // shortcut: no screenshots or stack yet; the board shows public/images/work/betsson_preview.png as a placeholder.
     reel: []
   },
@@ -90,7 +97,7 @@ const base: ProjectBase[] = [
     group: 'jobs',
     piece: 'I',
     website: 'https://www.lenovo.com/us/en/',
-    stack: 'JavaScript, HTML, CSS, Hybris, Tealium, Blue Triangle, Adobe Test & Target',
+    stack: 'React, JavaScript, HTML, CSS, Hybris, Tealium, Blue Triangle, Adobe Test & Target',
     reel: [
       img('lenovo_01', 2848, 1589),
       img('lenovo_02', 2848, 1577),
