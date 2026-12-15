@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Project } from '@/lib/content'
 import { PIECES } from '@/lib/tetris.mjs'
 import PieceIcon from './PieceIcon'
@@ -18,6 +18,8 @@ type Props = {
 export default function WorkBoard({ lang, level, groups, projects }: Props) {
   const router = useRouter()
   const [clearing, setClearing] = useState<string | null>(null)
+  // Next keeps this page's state when you navigate away and back; bring the cleared card back when the board is hidden.
+  useEffect(() => () => setClearing(null), [])
 
   const open = (e: React.MouseEvent, href: string, slug: string) => {
     // Let new-tab clicks and reduced-motion users through untouched.
@@ -45,7 +47,7 @@ export default function WorkBoard({ lang, level, groups, projects }: Props) {
                 const color = PIECES[p.piece].color
                 const href = `/${lang}/work/${p.slug}`
                 return (
-                  <li key={p.slug} className="reveal">
+                  <li key={p.slug} id={`work-${p.slug}`} className="reveal scroll-mt-24">
                     <Link
                       href={href}
                       onClick={e => open(e, href, p.slug)}

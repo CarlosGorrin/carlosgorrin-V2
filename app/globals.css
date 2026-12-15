@@ -26,16 +26,93 @@ body {
   outline-offset: 3px;
 }
 
-/* Name hero: each cell drops in, lower rows landing first. */
-.drop {
-  animation: drop 0.55s cubic-bezier(0.3, 0, 0.6, 1) both;
-  animation-delay: var(--d);
+/* Name built from real tetrominoes: pieces drop bottom-up, flash on lock, then one line-clear sweep. */
+.stack {
+  --fall: 0.5s;
+  --p: clamp(7px, calc((100vw - 32px) / var(--cols)), 22px);
+  --g: 1px; /* half the gap between pieces */
+  display: block;
+  position: relative;
+  width: calc(var(--cols) * var(--p));
+  height: calc(var(--rows) * var(--p));
 }
-@keyframes drop {
-  from { transform: translateY(-110vh); }
-  85% { transform: translateY(4%); }
-  to { transform: none; }
+.stack::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--p) * -3);
+  pointer-events: none; /* it bleeds past the name and would swallow clicks below it */
+  background: radial-gradient(circle, var(--color-line) 1px, transparent 1.5px) 0 0 / var(--p) var(--p);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
 }
+.stack-piece {
+  position: absolute;
+  pointer-events: none;
+  animation:
+    fall var(--fall) cubic-bezier(0.55, 0, 1, 0.45) var(--d) both,
+    appear 0.12s linear var(--d) both;
+  transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.stack-piece:hover { translate: 0 calc(var(--p) * -0.25); }
+.stack-cell {
+  position: absolute;
+  border: 0 solid transparent;
+  background: var(--fill);
+  pointer-events: auto;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.stack-piece:hover .stack-cell { background: var(--c); }
+.stack-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff;
+  opacity: 0;
+  animation:
+    flash 0.3s ease-out calc(var(--d) + var(--fall)),
+    sweep 0.6s ease-in-out calc(var(--end) + var(--x) * 12ms);
+}
+[data-variant="ghost"] .stack-cell {
+  background: color-mix(in oklab, var(--fill) 10%, transparent);
+  border-color: var(--fill);
+}
+[data-variant="ghost"] .stack-piece:hover .stack-cell {
+  background: var(--c);
+  border-color: var(--c);
+}
+/* Lean: one hairline per letter, short soft settle, no lock flash; pieces only show on hover. */
+[data-variant="lean"] .stack-piece {
+  --from: calc(var(--p) * -1.5);
+  animation-duration: 0.7s, 0.5s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease-out;
+}
+[data-variant="lean"] .stack-cell {
+  background: transparent;
+  border-color: var(--fill);
+}
+[data-variant="lean"] .stack-piece:hover .stack-cell {
+  background: var(--c);
+  border-color: var(--c);
+}
+[data-variant="lean"] .stack-cell::after {
+  animation: sweep 0.6s ease-in-out calc(var(--end) + var(--x) * 12ms);
+}
+@keyframes fall { from { transform: translateY(var(--from, -70vh)); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes flash { from { opacity: 0.85; } to { opacity: 0; } }
+@keyframes sweep { 50% { opacity: 0.45; } }
+
+/* Home: the nav name stays hidden while the hero name is on screen and fades in as it scrolls away.
+   Other pages have no --hero, so the timeline is inactive and the name simply shows. */
+@supports (animation-timeline: view()) {
+  body { timeline-scope: --hero; }
+  .nav-name {
+    animation: nav-name linear both;
+    animation-timeline: --hero;
+    animation-range: exit 30% exit 80%;
+  }
+}
+@keyframes nav-name { from { opacity: 0; } }
 
 /* Board tile line-clear flash before navigating. */
 .clearing {
@@ -103,9 +180,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drop, .clearing, .letterbox::before, .letterbox::after, .grain::after, .reveal {
+  .clearing, .letterbox::before, .letterbox::after, .grain::after, .reveal, .stack-piece, .stack-cell::after {
     animation: none;
   }
+  .stack-piece { transition: none; }
   .credits {
     animation: none;
     padding-top: 0;

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    rect { fill: #0b0b0f; }
+    @media (prefers-color-scheme: dark) { rect { fill: #ededed; } }
+  </style>
+  <!-- The nav's T tetromino: 3 cells stacked with one to the left, 1-unit seams between cells. -->
+  <rect x="5.5" y="11" width="10" height="10" />
+  <rect x="16.5" y="0" width="10" height="10" />
+  <rect x="16.5" y="11" width="10" height="10" />
+  <rect x="16.5" y="22" width="10" height="10" />
+</svg>

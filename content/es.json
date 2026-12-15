@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Carlos Gonzalo Gorrin: desarrollador web y analista de ciberseguridad en Buenos Aires.",
+    "description": "Carlos Gonzalo Gorrin: ingeniero de software y diseñador en Buenos Aires.",
     "storyDescription": "De Caracas a Buenos Aires: la historia hasta ahora."
   },
   "nav": {
@@ -11,19 +11,25 @@
     "footerHint": "psst: presiona"
   },
   "home": {
-    "hello": "¡Hola! Soy desarrollador y vivo en Buenos Aires.",
-    "role": ["Desarrollador web", "Analista de ciberseguridad"],
-    "introTitle": "01 · Intro",
+    "tabTitle": "Carlos Gorrin — Ingeniero de software y diseñador",
+    "hello": [
+      "¡Hola! Apilo píxeles hasta que todo quede en su justo lugar.",
+      "¡Hola! Apilo píxeles hasta hacer un hoyo en uno.",
+      "¡Hola! Apilo píxeles hasta lograr la toma perfecta.",
+      "¡Hola! Apilo píxeles hasta que todo funcione como un reloj... digital."
+    ],
+    "role": ["Ingeniero de software", "Diseñador"],
+    "introTitle": "01 · Introducción",
     "boardTitle": "02 · El tablero",
-    "stackTitle": "03 · Stack",
+    "stackTitle": "03 · Tecnologías",
     "onlineTitle": "04 · En línea",
     "alsoWorked": "También trabajé con"
   },
   "intro": [
-    "Diseño y desarrollo aplicaciones web a medida, con foco en la experiencia de usuario, la compatibilidad móvil, el rendimiento y la accesibilidad. Priorizo el código limpio y reutilizable.",
-    "Trabajo con clientes y profesionales de todo el mundo. Esa mirada global enriqueció mi forma de resolver problemas y me permitió crear soluciones seguras, innovadoras e inclusivas para proyectos muy diversos.",
-    "En los últimos años creció mi interés por la ciberseguridad, sobre todo después de completar el Google Cybersecurity Professional Certificate. Sigo ampliando mis herramientas técnicas: hoy exploro infraestructura en la nube (AWS, Azure), contenedores (Docker, Kubernetes) y frameworks de IA y machine learning (TensorFlow).",
-    "Estoy disponible para proyectos interesantes de cualquier tamaño y complejidad, ya sea crear un sitio web, lanzar una marca o mejorar tu aplicación web. Escríbeme con tus ideas."
+    "Soy ingeniero de software y diseñador. Empecé en el diseño gráfico y editorial, estudié cine y terminé escribiendo código. Esa mezcla sigue presente en todo lo que construyo.",
+    "Me gusta participar en un proyecto desde la primera idea hasta el lanzamiento, y presto atención a esos detalles que la gente nota sin saber por qué: cómo se lee una pantalla, cómo responde, cómo se siente usarla.",
+    "En más de 10 años de carrera trabajé para grandes marcas como Ford, Lincoln y Lenovo. También lideré y acompañé equipos en el Banco Hipotecario, en su plataforma de homebanking e inversiones. Hoy estoy en Betsson Group, en el equipo de pagos, donde cada transacción tiene que ser rápida, clara y confiable.",
+    "¿Quieres que construyamos algo juntos? Me encuentras en LinkedIn, aquí abajo."
   ],
   "stack": {
     "main": "TypeScript, JavaScript, Angular, React, Java, Python, SQL, Node, RxJS, HTML, CSS, Sass, Tailwind, Material, jQuery, Bootstrap, Git, JSON, REST APIs",
@@ -32,12 +38,16 @@
   "groups": {
     "level": "NIVEL",
     "jobs": "Trabajos",
-    "solo": "Proyectos propios y colaboraciones",
-    "old": "Trabajos anteriores"
+    "solo": "Proyectos propios y colaboraciones"
   },
   "projects": {
+    "betsson": {
+      "year": "2025 – Actualidad",
+      "summary": "Grupo internacional de juegos y entretenimiento en línea",
+      "body": ["Desarrollador de software en Betsson Group."]
+    },
     "homebanking": {
-      "year": "2020 – Actualidad",
+      "year": "2020 – 2025",
       "summary": "Plataforma digital del Banco Hipotecario",
       "body": ["Planificación, desarrollo de nuevas funcionalidades, mejora del código y corrección de errores en producción."]
     },
@@ -81,8 +91,14 @@
         "Un proyecto dedicado a mejorar la forma de hacer sitios web y ofrecer soluciones responsive y con estilo, que superen las expectativas de los clientes."
       ]
     },
+    "beginnings": {
+      "title": "Los comienzos",
+      "year": "2012 – 2015",
+      "summary": "Todos empezamos por algún lado.",
+      "body": ["Algunos de los proyectos de mis primeros años, tal como quedaron."]
+    },
     "pippo": {
-      "year": "2016",
+      "year": "2015",
       "summary": "Un sitio web para un Bull Terrier",
       "body": [
         "Un proyecto divertido para mostrarle al mundo a mi Bull Terrier y convertirlo en semental famoso, sensación de internet o embajador de una marca de alimento para perros. Nada de explotación... fue idea suya."
@@ -142,7 +158,7 @@
     { "title": "Tinta", "text": "Empecé mi carrera haciendo diseño gráfico y editorial." },
     { "title": "Títulos", "text": "Me gradué en Diseño Gráfico y en Administración de Empresas." },
     { "title": "Buenos Aires", "text": "Me mudé a Buenos Aires, Argentina, para estudiar cine." },
-    { "title": "Kinema", "text": "Fundé Kinema Studio, dedicado al diseño gráfico, la web, la fotografía y el rodaje y edición de video." },
+    { "title": "Kinema", "text": "Fundé Kinema Studio, dedicado al diseño gráfico, la web, la fotografía, y el rodaje y la edición de video." },
     { "title": "Cool Roboten", "text": "Creé Cool Roboten, especializado en sitios web a medida para clientes muy diversos." },
     { "title": "Wunderman", "text": "Entré a Wunderman para desarrollar los sitios de Ford y Lincoln en EE. UU. y Canadá." },
     { "title": "Lenovo", "text": "Trabajé en el e-commerce de Lenovo para EE. UU. y Canadá." },
@@ -150,8 +166,9 @@
     { "title": "Seguridad", "text": "Obtuve el Google Cybersecurity Professional Certificate." },
     {
       "title": "Banco Hipotecario",
-      "text": "Hoy trabajo en el Banco Hipotecario, donde lidero y acompaño a equipos en distintos proyectos y funcionalidades del Homebanking, con foco en inversiones personales."
-    }
+      "text": "Pasé cinco años en el Banco Hipotecario, liderando y acompañando equipos en distintos proyectos y funcionalidades del homebanking, con foco en inversiones personales."
+    },
+    { "title": "Betsson", "text": "En 2025 entré a Betsson Group, donde trabajo hoy." }
   ],
   "interests": [
     { "label": "Tecnología" },
@@ -195,7 +212,7 @@
   "terminal": {
     "welcome": "terminal de carlosgorrin.com. escribe \"help\" para empezar.",
     "help": "comandos:\n  whoami          quién es\n  ls              lista los proyectos\n  open <nombre>   abre un proyecto, o: home, story, play\n  stack           tecnologías que uso\n  contact         dónde encontrarme\n  play            inserta una moneda\n  clear           limpia la pantalla\n  exit            cierra (o presiona Esc)",
-    "whoami": "Carlos Gonzalo Gorrin. Desarrollador web / Analista de ciberseguridad. Buenos Aires, AR.",
+    "whoami": "Carlos Gonzalo Gorrin. Ingeniero de software / Diseñador. Buenos Aires, AR.",
     "noProject": "no existe el proyecto: {arg}. prueba con \"ls\".",
     "none": "(ninguno)",
     "also": "también",

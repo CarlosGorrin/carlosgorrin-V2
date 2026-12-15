@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Carlos Gonzalo Gorrin: web developer and cybersecurity analyst based in Buenos Aires.",
+    "description": "Carlos Gonzalo Gorrin: software engineer and designer based in Buenos Aires.",
     "storyDescription": "From Caracas to Buenos Aires: the story so far."
   },
   "nav": {
@@ -11,8 +11,14 @@
     "footerHint": "psst: press"
   },
   "home": {
-    "hello": "Hello, I'm a developer based in Buenos Aires!",
-    "role": ["Web Developer", "Cybersecurity Analyst"],
+    "tabTitle": "Carlos Gorrin — Software Engineer & Designer",
+    "hello": [
+      "Hi! I stack pixels until everything is in its right place.",
+      "Hi! I stack pixels until I hit a hole in one.",
+      "Hi! I stack pixels until I get the perfect shot.",
+      "Hi! I stack pixels until everything runs like clockwork."
+    ],
+    "role": ["Software Engineer", "Designer"],
     "introTitle": "01 · Intro",
     "boardTitle": "02 · The Board",
     "stackTitle": "03 · Stack",
@@ -20,10 +26,10 @@
     "alsoWorked": "Also worked with"
   },
   "intro": [
-    "I design and develop custom web apps with a focus on user experience, mobile compatibility, performance optimization, and accessibility. I prioritize clean and reusable code.",
-    "My work involves collaborating with clients and professionals worldwide. This global outlook has enriched my problem-solving skills and allowed me to create secure, innovative, and inclusive solutions for various projects.",
-    "In recent years, my interest in cybersecurity has grown, which expanded further following the successful completion of the Google Cybersecurity Professional Certificate. I continuously expand my technical toolkit, currently exploring cloud infrastructure (AWS, Azure), containerization (Docker, Kubernetes), and AI & machine learning frameworks (TensorFlow).",
-    "I am available for exciting projects of any size and complexity, whether you want to create a website, launch a brand, or improve your web app. Please feel free to contact me with your ideas."
+    "I'm a software engineer and designer. I started out in graphic and editorial design, studied film, and ended up writing code. I still bring that mix to everything I build.",
+    "I like being part of a project from the first idea to the release, and I pay attention to the small things people notice without knowing why: how a screen reads, how it responds, how it feels to use.",
+    "Over the last 10+ years, I've built for big brands like Ford, Lincoln and Lenovo. I also led and mentored teams at Banco Hipotecario, on its home banking and investment platform. Today I'm at Betsson Group, on the payments team, where every transaction needs to be fast, clear and reliable.",
+    "Want to build something together? You'll find me on LinkedIn below."
   ],
   "stack": {
     "main": "TypeScript, JavaScript, Angular, React, Java, Python, SQL, Node, RxJS, HTML, CSS, Sass, Tailwind, Material, jQuery, Bootstrap, Git, JSON, REST APIs",
@@ -32,14 +38,18 @@
   "groups": {
     "level": "LEVEL",
     "jobs": "Jobs",
-    "solo": "Solo & Collabs",
-    "old": "Old work"
+    "solo": "Solo & Collabs"
   },
   "projects": {
+    "betsson": {
+      "year": "2025 – Present",
+      "summary": "International online gaming and entertainment group",
+      "body": ["Software developer at Betsson Group."]
+    },
     "homebanking": {
-      "year": "2020 – Present",
+      "year": "2020 – 2025",
       "summary": "Digital platform for Banco Hipotecario (Mortgage Bank)",
-      "body": ["Planning, building new features, improving code and hot fixing."]
+      "body": ["Planning and building new features, improving the codebase and shipping hotfixes."]
     },
     "dpo": {
       "year": "2019 – 2020",
@@ -51,7 +61,7 @@
       "summary": "Lenovo's USA & Canada e-commerce sites",
       "body": [
         "USA & Canada e-commerce.",
-        "Created new product pages and templates. Improved site performance, implemented third party widgets, tag management, A/B testing and responsive design."
+        "Created new product pages and templates. Improved site performance, implemented third-party widgets, tag management, A/B testing and responsive design."
       ]
     },
     "ford": {
@@ -61,36 +71,42 @@
     },
     "lincoln": {
       "year": "2016 – 2017",
-      "summary": "Redesign of the Lincoln USA and Canada sites. Desktop and mobile.",
+      "summary": "Redesign of the Lincoln USA and Canada sites, for desktop and mobile",
       "body": ["Automotive industry.", "Desktop and mobile web app."]
     },
     "sklz": {
       "year": "2019",
       "summary": "Training tools and equipment",
-      "body": ["E-commerce dedicated to training and drills equipment for different sports. Part of the Implus Footcare brands."]
+      "body": ["E-commerce dedicated to training and drill equipment for different sports. Part of the Implus Footcare brands."]
     },
     "dabliu": {
       "year": "2016",
-      "summary": "Men underwear brand based in Buenos Aires, Argentina",
-      "body": ["Men underwear brand based in Buenos Aires, Argentina."]
+      "summary": "Men's underwear brand based in Buenos Aires, Argentina",
+      "body": ["Men's underwear brand based in Buenos Aires, Argentina."]
     },
     "coolroboten": {
       "year": "2016",
       "summary": "Website makers",
       "body": [
-        "Project focuses on improving web making and providing stylish, responsive web solutions that exceed clients' expectations."
+        "A project focused on better website building: stylish, responsive web solutions that exceed clients' expectations."
       ]
     },
+    "beginnings": {
+      "title": "Early Days",
+      "year": "2012 – 2015",
+      "summary": "We all start somewhere.",
+      "body": ["A few of the projects from my first years, kept here just as they were."]
+    },
     "pippo": {
-      "year": "2016",
+      "year": "2015",
       "summary": "A Bull Terrier website",
       "body": [
-        "A little fun project I did to showcase my Bull Terrier to the world and catapult him into a famous stud, an internet sensation or a brand ambassador for dog food. No exploitation... it was his idea."
+        "A fun little project to show my Bull Terrier to the world and turn him into a famous stud, an internet sensation or a dog food brand ambassador. No exploitation... it was his idea."
       ]
     },
     "kft": {
       "year": "2015",
-      "summary": "Personal trainers that wanted to improve their online presence, and so they did",
+      "summary": "Personal trainers who wanted to improve their online presence, and so they did",
       "body": [
         "A group of personal trainers wanted to improve their online presence by creating a website that includes testimonials, photos, and a brief description of their methods, locations, and services."
       ]
@@ -140,18 +156,19 @@
   "chapters": [
     { "title": "Caracas", "text": "Born in Caracas, Venezuela." },
     { "title": "Ink", "text": "Began my career doing graphic and editorial design work." },
-    { "title": "Degrees", "text": "Completed a Bachelor's Degree in Graphic Design and Business Administration." },
-    { "title": "Buenos Aires", "text": "Moved to Buenos Aires, Argentina to attend Film School." },
+    { "title": "Degrees", "text": "Earned a bachelor's degree in Graphic Design and Business Administration." },
+    { "title": "Buenos Aires", "text": "Moved to Buenos Aires, Argentina, to attend film school." },
     { "title": "Kinema", "text": "Founded Kinema Studio, focusing on graphic design, web, photography, shooting, and editing video." },
     { "title": "Cool Roboten", "text": "Started Cool Roboten, specializing in creating custom websites for a diverse clientele." },
     { "title": "Wunderman", "text": "Joined Wunderman to develop sites for Ford and Lincoln in the USA and Canada." },
     { "title": "Lenovo", "text": "Contributed to Lenovo's USA & Canada e-commerce operations." },
-    { "title": "DPO", "text": "Engaged in the DPO Project at Asap, a marketplace for natural resources." },
+    { "title": "DPO", "text": "Worked on the DPO project at Asap, a marketplace for natural resources." },
     { "title": "Security", "text": "Earned the Google Cybersecurity Professional Certificate." },
     {
       "title": "Banco Hipotecario",
-      "text": "Currently at Banco Hipotecario (Mortgage Bank), leading and mentoring teams on various projects and features for Homebanking, with a focus on personal investments."
-    }
+      "text": "Spent five years at Banco Hipotecario (Mortgage Bank), leading and mentoring teams on projects and features for its home banking platform, with a focus on personal investments."
+    },
+    { "title": "Betsson", "text": "Joined Betsson Group in 2025, where I work today." }
   ],
   "interests": [
     { "label": "Tech" },
@@ -195,7 +212,7 @@
   "terminal": {
     "welcome": "carlosgorrin.com shell. type \"help\" to start.",
     "help": "commands:\n  whoami          who is this\n  ls              list projects\n  open <name>     open a project, or: home, story, play\n  stack           tech I work with\n  contact         where to find me\n  play            insert coin\n  clear           clear the screen\n  exit            close (or press Esc)",
-    "whoami": "Carlos Gonzalo Gorrin. Web Developer / Cybersecurity Analyst. Buenos Aires, AR.",
+    "whoami": "Carlos Gonzalo Gorrin. Software Engineer / Designer. Buenos Aires, AR.",
     "noProject": "no such project: {arg}. try \"ls\".",
     "none": "(none)",
     "also": "also",

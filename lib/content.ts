@@ -21,23 +21,36 @@ type ProjectBase = {
   piece: Piece
   website?: string
   platform?: string
-  stack: string
+  stack?: string
   reel: Frame[]
+  parts?: string[] // a compilation card: these projects are shown together on its page
 }
 export type Project = ProjectBase & { year: string; summary: string; body: string[] }
 
 const img = (name: string, w: number, h: number): Img => ({ src: `/images/work/${name}.png`, w, h })
 
+// 'old' projects aren't on the board; they live inside the 'beginnings' compilation.
 export const groups = [
-  { id: 'jobs', level: '03' },
-  { id: 'solo', level: '02' },
-  { id: 'old', level: '01' }
+  { id: 'jobs', level: '02' },
+  { id: 'solo', level: '01' }
 ] as const
 
 export const getProjects = (l: Locale): Project[] =>
   base.map(p => ({ ...p, ...getDict(l).projects[p.slug as keyof Dict['projects']] }))
 
+// What the board, the scene counter and prev/next walk through.
+export const getBoardProjects = (l: Locale) => getProjects(l).filter(p => p.group !== 'old')
+
 const base: ProjectBase[] = [
+  {
+    slug: 'betsson',
+    title: 'Betsson Group',
+    group: 'jobs',
+    piece: 'O',
+    website: 'https://www.betssongroup.com/',
+    // shortcut: no screenshots or stack yet; the board shows public/images/work/betsson_preview.png as a placeholder.
+    reel: []
+  },
   {
     slug: 'homebanking',
     title: 'HomeBanking',
@@ -160,9 +173,17 @@ const base: ProjectBase[] = [
     ]
   },
   {
+    slug: 'beginnings',
+    title: 'Early Days',
+    group: 'solo',
+    piece: 'S',
+    reel: [],
+    parts: ['pippo', 'kft', 'dumau', 'kinema']
+  },
+  {
     slug: 'pippo',
     title: 'Lord Filippo the Conquer',
-    group: 'solo',
+    group: 'old',
     piece: 'S',
     website: 'https://carlosgorrin.github.io/Lord-Filippo-the-Conquer/',
     platform: 'Web',
