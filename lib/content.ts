@@ -41,6 +41,15 @@ export const groups = [
   { id: 'solo' }
 ] as const
 
+// Lab items: copy lives in content/<locale>.json under lab.items; the preview is /images/lab/<id>_preview.png.
+export const labItems: { id: keyof Dict['lab']['items']; path: string; piece: Piece }[] = [
+  { id: 'anatomy', path: '/lab/anatomy', piece: 'Z' },
+  { id: 'radar', path: '/lab/radar', piece: 'J' },
+  { id: 'pitstop', path: '/lab/pitstop', piece: 'T' },
+  { id: 'wordmark', path: '/lab/wordmark', piece: 'L' },
+  { id: 'play', path: '/play', piece: 'I' }
+]
+
 export const getProjects = (l: Locale): Project[] =>
   base.map(p => ({ ...p, ...getDict(l).projects[p.slug as keyof Dict['projects']] }))
 
@@ -55,8 +64,8 @@ const base: ProjectBase[] = [
     piece: 'O',
     website: 'https://www.betssongroup.com/',
     stack: 'Angular, React, Stencil, Ember (legacy)',
-    // shortcut: no screenshots or stack yet; the board shows public/images/work/betsson_preview.png as a placeholder.
-    reel: []
+    platform: 'Web, iOS, Android',
+    reel: [img('betsson_01', 1337, 966), img('betsson_02', 927, 923)]
   },
   {
     slug: 'homebanking',
@@ -134,6 +143,16 @@ const base: ProjectBase[] = [
       img('lincoln_05', 2847, 1572),
       img('lincoln_04', 2846, 1575)
     ]
+  },
+  {
+    slug: 'v2',
+    title: 'carlosgorrin.com v2',
+    group: 'solo',
+    piece: 'J',
+    website: 'https://github.com/CarlosGorrin/carlosgorrin-V2',
+    platform: 'Web',
+    stack: 'Next.js, React, Chakra UI, Framer Motion, JavaScript',
+    reel: [img('v2_01', 2880, 2000), img('v2_02', 2880, 2000), [img('v2_03', 780, 1688), img('v2_04', 780, 1688)]]
   },
   {
     slug: 'sklz',

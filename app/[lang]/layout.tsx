@@ -43,7 +43,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
           {t.nav.skip}
         </a>
         <Nav lang={lang} locales={locales} t={t.nav} />
-        <main id="main" className="flex-1 pt-16">
+        <main id="main" className="flex-1 overflow-x-clip pt-16">
           {children}
         </main>
         <footer className="mx-auto w-full max-w-5xl px-4 pt-10 pb-16 text-center font-mono text-xs text-muted">

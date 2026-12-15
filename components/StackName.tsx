@@ -10,8 +10,10 @@ const LINE_GAP = 2
 const STEP = 0.05 // s per row, lowest rows land first
 const FALL = 0.5 // keep in sync with --fall in globals.css
 
-const mix = (pct: number) => `color-mix(in oklab, var(--color-fg) ${pct}%, var(--color-bg))`
-const MONO = [94, 80, 66, 52].map(mix)
+// fg mixed into bg at 94/80/66/52%, 70% and 82% (oklab), as plain hex: older Chromium builds drop color-mix() and the pieces vanish.
+const MONO = ['#ddddde', '#b9b9bb', '#979799', '#757578']
+const GHOST = '#a0a0a2'
+const LEAN = '#bebec0'
 const GREY: Record<string, string> = { I: '#f4f4f5', O: '#a1a1aa', T: '#d4d4d8', S: '#e4e4e7', Z: '#71717a', J: '#bdbdc4', L: '#8d8d96' }
 
 // Lay out every piece of the name on one shared grid.
@@ -33,17 +35,16 @@ function layout(LINES: string[]) {
   const rand = (i: number) => ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1
   const timed = pieces.map((p, i) => ({ ...p, d: (rows - Math.max(...p.cells.map(([r]) => r))) * STEP + rand(i) * 0.12 }))
   const end = Math.max(...timed.map(p => p.d)) + FALL + 0.1
-  const last = timed.reduce((a, p, i) => (p.d > timed[a].d ? i : a), 0)
   const filled = new Set(timed.flatMap(p => p.cells.map(([r, c]) => `${r},${c}`)))
-  return { pieces: timed, cols, rows, end, last, filled }
+  return { pieces: timed, cols, rows, end, filled }
 }
 
 const LAYOUTS = { stacked: layout(['CARLOS', 'GORRIN']), inline: layout(['CARLOS GORRIN']) }
 
 export default function StackName({ variant, lines = 'stacked' }: { variant: Variant; lines?: keyof typeof LAYOUTS }) {
-  const { pieces, cols, rows, end, last, filled } = LAYOUTS[lines]
+  const { pieces, cols, rows, end, filled } = LAYOUTS[lines]
   const fill = (type: string, i: number) =>
-    variant === 'grey' ? GREY[type] : variant === 'ghost' ? mix(70) : variant === 'lean' ? mix(82) : i === last ? 'var(--color-accent)' : MONO[Math.floor(rand4(i))]
+    variant === 'grey' ? GREY[type] : variant === 'ghost' ? GHOST : variant === 'lean' ? LEAN : MONO[Math.floor(rand4(i))]
   return (
     <span
       aria-hidden

@@ -1,0 +1,45 @@
+/* Anatomy (lab): printed-paper editorial, its own palette and type. Scoped, so the rest of the site is untouched. */
+.anatomy {
+  --an-paper: #f2ede3;
+  --an-card: #faf7f0;
+  --an-ink: #1b1915;
+  --an-muted: #6b655a;
+  --an-rule: #d6cdbc;
+  --an-red: #d63a1f;
+  --an-red-text: #b02f17;
+  --an-marker: #f5d96a;
+  color-scheme: light;
+  background: var(--an-paper);
+  color: var(--an-ink);
+  font-family: var(--font-an-text), Georgia, serif;
+  position: relative;
+  isolation: isolate;
+}
+/* Paper grain: a fixed noise tile, faint enough to feel rather than see. */
+.anatomy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.anatomy ::selection { background: var(--an-marker); }
+.anatomy :focus-visible { outline: 2px solid var(--an-red); outline-offset: 2px; }
+.an-serif { font-family: var(--font-an-serif), Georgia, serif; font-weight: 400; }
+.an-mono { font-family: var(--font-code), ui-monospace, monospace; }
+
+/* Highlighter: a marker stroke that sweeps across when data-on flips. */
+.an-mark {
+  background: linear-gradient(var(--an-marker), var(--an-marker)) 0 88% / 0% 62% no-repeat;
+  transition: background-size 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.an-mark[data-on="true"] { background-size: 100% 62%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .an-mark { transition: none; }
+}

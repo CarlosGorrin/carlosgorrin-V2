@@ -35,11 +35,21 @@ function Mark() {
 export default function Nav({ lang, locales, t }: { lang: Locale; locales: Locale[]; t: Dict['nav'] }) {
   const path = usePathname()
   const rest = path.slice(lang.length + 1) // path without the /<lang> prefix
-  const items = [
-    { href: `/${lang}#work`, label: t.work, active: rest.startsWith('/work') },
-    { href: `/${lang}/about`, label: t.about, active: rest === '/about' }
-  ]
   const home = rest === ''
+  // Scroll-spy: on the home, Work counts as current while its section crosses the middle of the screen.
+  const [inWork, setInWork] = useState(false)
+  useEffect(() => {
+    const work = home && document.getElementById('work')
+    if (!work) return
+    const io = new IntersectionObserver(([e]) => setInWork(e.isIntersecting), { rootMargin: '-50% 0px -50% 0px' })
+    io.observe(work)
+    return () => io.disconnect()
+  }, [home])
+  // 'page' for a case study, 'location' for the section in view on the home.
+  const items = [
+    { href: `/${lang}#work`, label: t.work, current: rest.startsWith('/work') || rest.startsWith('/lab') ? 'page' : home && inWork ? 'location' : undefined },
+    { href: `/${lang}/about`, label: t.about, current: rest === '/about' ? 'page' : undefined }
+  ] as const
   const [atTop, setAtTop] = useState(true)
   useEffect(() => {
     const onScroll = () => setAtTop(window.scrollY < 80)
@@ -76,8 +86,8 @@ export default function Nav({ lang, locales, t }: { lang: Locale; locales: Local
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
         <Link href={`/${lang}`} onClick={toTop} className="group relative flex items-center gap-2 font-semibold tracking-tight">
           <Mark />
-          {/* Faded, not removed, so screen readers always get the link's name. */}
-          <span className={`transition-opacity duration-300 motion-reduce:transition-none ${showName ? '' : 'opacity-0'}`}>Carlos Gorrin</span>
+          {/* Faded, not removed, so screen readers always get the link's name; at 410px and below only the mark fits next to the links. */}
+          <span className={`transition-opacity duration-300 motion-reduce:transition-none max-[420px]:sr-only ${showName ? '' : 'opacity-0'}`}>Carlos Gorrin</span>
           {tip && (
             <span
               aria-hidden
@@ -94,8 +104,9 @@ export default function Nav({ lang, locales, t }: { lang: Locale; locales: Local
                 <Link
                   href={i.href}
                   onClick={toHash}
-                  aria-current={i.active ? 'page' : undefined}
-                  className="rounded px-3 py-1.5 text-muted transition hover:text-fg aria-[current=page]:bg-accent aria-[current=page]:text-black"
+                  aria-current={i.current}
+                  data-current={i.current ? '' : undefined}
+                  className="rounded px-2 py-1.5 whitespace-nowrap text-muted transition min-[420px]:px-3 hover:text-fg data-current:bg-accent data-current:text-black"
                 >
                   {i.label}
                 </Link>

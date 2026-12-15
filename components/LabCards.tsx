@@ -1,0 +1,43 @@
+import Image from 'next/image'
+import { labItems, type Dict, type Locale } from '@/lib/content'
+import { PIECES } from '@/lib/tetris.mjs'
+import PieceIcon from './PieceIcon'
+import ClearLink from './ClearLink'
+
+// Same card language as the work board, so Lab reads as part of the same system.
+export default function LabCards({ lang, t }: { lang: Locale; t: Dict['lab'] }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {labItems.map(item => {
+        const c = t.items[item.id]
+        const href = `/${lang}${item.path}`
+        return (
+          <li key={item.id} id={`lab-${item.id}`} className="reveal scroll-mt-24">
+            <ClearLink
+              href={href}
+              style={{ '--c': PIECES[item.piece].color } as React.CSSProperties}
+              className="group relative block h-full overflow-hidden rounded-md border-2 border-[var(--c)]/40 bg-panel transition hover:-translate-y-1 hover:border-[var(--c)] hover:shadow-[0_0_28px_-4px_var(--c)]"
+            >
+              <Image
+                src={`/images/lab/${item.id}_preview.png`}
+                alt=""
+                width={720}
+                height={378}
+                sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                className="aspect-[720/378] w-full object-cover opacity-60 grayscale transition duration-500 group-hover:opacity-100 group-hover:grayscale-0"
+              />
+              <div className="space-y-1 p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold">{c.title}</span>
+                  <PieceIcon piece={item.piece} size={6} />
+                </div>
+                <p className="font-mono text-xs text-muted">{c.tags}</p>
+                <p className="text-sm text-muted">{c.summary}</p>
+              </div>
+            </ClearLink>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}

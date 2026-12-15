@@ -2,11 +2,10 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
 import type { Project } from '@/lib/content'
 import { PIECES } from '@/lib/tetris.mjs'
 import PieceIcon from './PieceIcon'
+import { useClearing } from './useClearing'
 
 type Props = {
   lang: string
@@ -15,19 +14,7 @@ type Props = {
 }
 
 export default function WorkBoard({ lang, groups, projects }: Props) {
-  const router = useRouter()
-  const [clearing, setClearing] = useState<string | null>(null)
-  // Next keeps this page's state when you navigate away and back; bring the cleared card back when the board is hidden.
-  useEffect(() => () => setClearing(null), [])
-
-  const open = (e: React.MouseEvent, href: string, slug: string) => {
-    // Let new-tab clicks and reduced-motion users through untouched.
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    e.preventDefault()
-    setClearing(slug)
-    setTimeout(() => router.push(href), 300)
-  }
+  const { clearing, open } = useClearing()
 
   return (
     <div className="space-y-12">

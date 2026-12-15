@@ -43,7 +43,7 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
               <h2 className="text-3xl font-semibold tracking-tight">{a.title}</h2>
             </div>
             <div className="space-y-4">
-              <p className="max-w-2xl text-lg leading-relaxed text-fg/90">{a.text}</p>
+              <p className="max-w-2xl text-base leading-relaxed text-fg/90 sm:text-lg">{a.text}</p>
               <p className="text-lg font-medium">
                 <span aria-hidden className="text-accent">
                   —{' '}

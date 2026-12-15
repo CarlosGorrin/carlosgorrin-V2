@@ -37,7 +37,7 @@ type T = Dict['work']
 function Details({ p, t }: { p: Project; t: T }) {
   return (
     <section className="reveal grid gap-8 md:grid-cols-[1fr_18rem]">
-      <div className="space-y-4 text-lg leading-relaxed">
+      <div className="space-y-4 text-base leading-relaxed sm:text-lg">
         {p.body.map(t => (
           <p key={t}>{t}</p>
         ))}
@@ -157,14 +157,14 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
             {p.title}
           </h1>
           <p className="mt-4 font-mono text-sm text-muted">{p.year}</p>
-          <p className="mt-8 max-w-2xl text-xl leading-relaxed text-fg/90">{p.summary}</p>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-fg/90 sm:text-xl">{p.summary}</p>
         </div>
       </header>
 
       <div className="mx-auto max-w-5xl space-y-16 px-4 py-16">
         {p.parts ? (
           <>
-            <div className="reveal space-y-4 text-lg leading-relaxed">
+            <div className="reveal space-y-4 text-base leading-relaxed sm:text-lg">
               {p.body.map(b => (
                 <p key={b}>{b}</p>
               ))}
@@ -177,7 +177,7 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
                     {part.title}
                   </h2>
                   <p className="mt-2 font-mono text-sm text-muted">{part.year}</p>
-                  <p className="mt-4 max-w-2xl text-xl leading-relaxed text-fg/90">{part.summary}</p>
+                  <p className="mt-4 max-w-2xl text-lg leading-relaxed text-fg/90 sm:text-xl">{part.summary}</p>
                 </div>
                 <Details p={part} t={t} />
                 <Reel p={part} t={t} />
@@ -192,7 +192,7 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
                 <h2 className="font-mono text-sm tracking-widest uppercase" style={{ color }}>
                   {c.title}
                 </h2>
-                <div className="space-y-4 text-lg leading-relaxed">
+                <div className="space-y-4 text-base leading-relaxed sm:text-lg">
                   {c.text.map(x => (
                     <p key={x}>{x}</p>
                   ))}

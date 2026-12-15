@@ -4,7 +4,7 @@
     "aboutDescription": "De Caracas a Buenos Aires: la historia hasta ahora."
   },
   "nav": {
-    "work": "Trabajos",
+    "work": "Proyectos",
     "about": "Sobre mí",
     "home": "Inicio",
     "top": "Arriba",
@@ -14,7 +14,7 @@
   },
   "home": {
     "tabTitle": "Carlos Gorrin — Ingeniero de software y diseñador",
-    "headline": "Ingeniero de software que diseña.",
+    "headline": "Ingeniero de software y diseñador",
     "sub": "Más de 10 años construyendo para Ford, Lenovo y Banco Hipotecario. Hoy en el equipo de pagos de Betsson Group.",
     "introTitle": "02 · Introducción",
     "boardTitle": "01 · Proyectos",
@@ -36,7 +36,8 @@
   "groups": {
     "level": "NIVEL",
     "jobs": "Trabajos",
-    "solo": "Proyectos propios y colaboraciones"
+    "solo": "Proyectos propios y colaboraciones",
+    "lab": "Laboratorio"
   },
   "projects": {
     "betsson": {
@@ -44,7 +45,7 @@
       "summary": "Grupo internacional de juegos y entretenimiento en línea",
       "role": "Ingeniero de software senior · Equipo de pagos",
       "body": [
-        "Pagos es la parte del producto donde nada puede fallar, y tiene que funcionar en muchos mercados a la vez.",
+        "Pagos es la parte del producto donde nada puede fallar, y tiene que funcionar en muchos mercados a la vez. Y no solo en la web: lo que desarrollamos también llega a las apps de iOS y Android, todo desde el mismo core.",
         "El código abarca Angular, React, Stencil y Ember legacy. Estamos migrando todo a nuestro propio framework, basado en Stencil, y haciéndolo más robusto en el camino, mientras mantenemos, corregimos y actualizamos Angular y React: es cambiarle las piezas al avión en pleno vuelo.",
         "Nada de lo que construí antes se le acerca: más escala, más abstracción, más en juego."
       ]
@@ -53,64 +54,181 @@
       "year": "2020 – 2025",
       "summary": "El homebanking del Banco Hipotecario, y el área de inversiones que construí desde cero",
       "role": "Ingeniero full stack · Tech lead web · Owner del área de inversiones",
-      "body": ["Cinco años en el homebanking del Banco Hipotecario, en web, iOS y Android. Este caso se centra en la parte de la que estoy más orgulloso: el área de inversiones, que construí desde cero, desde el link del menú que la abre hasta el último panel."],
+      "body": [
+        "Cinco años en el homebanking del Banco Hipotecario, en web, iOS y Android. Este caso se centra en la parte de la que estoy más orgulloso: el área de inversiones, que construí desde cero, desde el link del menú que la abre hasta el último panel."
+      ],
       "case": [
-        {"title": "La necesidad", "text": ["El homebanking no tenía una sección de inversiones. Hacía falta una completa: un punto de entrada, paneles para cada nivel de inversión y las APIs detrás, en la web y en las apps nativas."]},
-        {"title": "Limitaciones", "text": ["Los recursos de diseño y de backend eran limitados. No había un equipo de diseño dedicado a la sección, y el equipo de backend muchas veces estaba en plena migración o repartido entre varios proyectos.", "Además, la interfaz tenía que sentirse parte del homebanking y de las apps nativas, con la misma tipografía y el mismo perfil visual."]},
-        {"title": "El enfoque", "text": ["En lugar de inventar patrones desde cero, estudié cómo resolvían los mismos problemas bancos y plataformas de inversión más grandes, y adapté lo que funcionaba al lenguaje visual del banco. El resultado le resultaba familiar a cualquiera que ya hubiera invertido, y se podía construir con el equipo que teníamos."]},
-        {"title": "Del papel a producción", "text": ["Tomé el ownership de la sección. Organicé y llevé reuniones con las áreas de negocio para reunir todo el contenido, dividí las necesidades en sprints, diseñé la interfaz y la desarrollé.", "Cuando el backend estaba ocupado, me sumé: ayudé a diseñar y desarrollar las APIs de cada nivel de inversión, y creé soluciones que servían a la web, iOS y Android."]},
-        {"title": "Liderando el frontend", "text": ["Fui el referente técnico de los equipos de frontend web, en Angular y React: revisaba pull requests, creaba componentes reutilizables y definía estilos compartidos, para que cada pantalla nueva partiera de la misma base."]},
-        {"title": "El resultado", "text": ["El banco invirtió tiempo y recursos en este desarrollo, y dio frutos. Hoy usan el área de inversiones tanto personas como empresas que pagan sus sueldos a través del banco, y la cantidad de usuarios creció de forma constante en los últimos cuatro años.", "La sección sigue activa: el equipo de desarrollo se mantiene hasta hoy y el área de inversiones del banco le da soporte."]},
-        {"title": "Antes de inversiones", "text": ["Antes trabajé en el rediseño de tarjetas de crédito, migraciones de versiones y nuevas funcionalidades, reduje tiempos de carga, mejoré la performance y resolví problemas en producción."]}
+        {
+          "title": "La necesidad",
+          "text": [
+            "El homebanking no tenía una sección de inversiones. Hacía falta una completa: un punto de entrada, paneles para cada nivel de inversión y las APIs detrás, en la web y en las apps nativas."
+          ]
+        },
+        {
+          "title": "Limitaciones",
+          "text": [
+            "Los recursos de diseño y de backend eran limitados. No había un equipo de diseño dedicado a la sección, y el equipo de backend muchas veces estaba en plena migración o repartido entre varios proyectos.",
+            "Además, la interfaz tenía que sentirse parte del homebanking y de las apps nativas, con la misma tipografía y el mismo perfil visual."
+          ]
+        },
+        {
+          "title": "El enfoque",
+          "text": [
+            "En lugar de inventar patrones desde cero, estudié cómo resolvían los mismos problemas bancos y plataformas de inversión más grandes, y adapté lo que funcionaba al lenguaje visual del banco. El resultado le resultaba familiar a cualquiera que ya hubiera invertido, y se podía construir con el equipo que teníamos."
+          ]
+        },
+        {
+          "title": "Del papel a producción",
+          "text": [
+            "Tomé el ownership de la sección. Organicé y llevé reuniones con las áreas de negocio para reunir todo el contenido, dividí las necesidades en sprints, diseñé la interfaz y la desarrollé.",
+            "Cuando el backend estaba ocupado, me sumé: ayudé a diseñar y desarrollar las APIs de cada nivel de inversión, y creé soluciones que servían a la web, iOS y Android."
+          ]
+        },
+        {
+          "title": "Liderando el frontend",
+          "text": [
+            "Fui el referente técnico de los equipos de frontend web, en Angular y React: revisaba pull requests, creaba componentes reutilizables y definía estilos compartidos, para que cada pantalla nueva partiera de la misma base."
+          ]
+        },
+        {
+          "title": "El resultado",
+          "text": [
+            "El banco invirtió tiempo y recursos en este desarrollo, y dio frutos. Hoy usan el área de inversiones tanto personas como empresas que pagan sus sueldos a través del banco, y la cantidad de usuarios creció de forma constante en los últimos cuatro años.",
+            "La sección sigue activa: el equipo de desarrollo se mantiene hasta hoy y el área de inversiones del banco le da soporte."
+          ]
+        },
+        {
+          "title": "Antes de inversiones",
+          "text": [
+            "Antes trabajé en el rediseño de tarjetas de crédito, migraciones de versiones y nuevas funcionalidades, reduje tiempos de carga, mejoré la performance y resolví problemas en producción."
+          ]
+        }
       ]
     },
     "dpo": {
       "year": "2019 – 2020",
       "summary": "Un marketplace para desarrollar espacios y tecnologías ecológicas, construido a partir de un PDF",
       "role": "Desarrollador frontend",
-      "body": ["DPO se pensó como un marketplace para el desarrollo de espacios y tecnologías ecológicas. Me sumé desde el principio, cuando lo único que había era un PDF con el contenido de una propuesta."],
+      "body": [
+        "DPO se pensó como un marketplace para el desarrollo de espacios y tecnologías ecológicas. Me sumé desde el principio, cuando lo único que había era un PDF con el contenido de una propuesta."
+      ],
       "case": [
-        {"title": "La necesidad", "text": ["Conectar a todos los que necesita un proyecto ecológico: gente con terrenos, gente con conocimientos y experiencia, mano de obra y proveedores. Cada perfil tenía que ver y hacer cosas distintas en la plataforma."]},
-        {"title": "Limitaciones", "text": ["No había diseños ni un sistema previo, solo la propuesta.", "Fue mi primer proyecto con Angular. Era la herramienta adecuada, pero implicó una curva de aprendizaje: estudié mientras me preparaba para el proyecto y seguí aprendiendo durante el desarrollo.", "El equipo tenía más desarrolladores de backend que de frontend, así que mi trabajo en el backend se limitó a contratos de API y ajustes menores. Mi foco fue el frontend."]},
-        {"title": "Del papel a producción", "text": ["Junto con el equipo de backend, convertimos la propuesta en un producto: el login, el dashboard y formularios adaptados a las necesidades de cada perfil."]},
-        {"title": "Lo más difícil", "text": ["Lo que cada usuario podía ver y completar dependía de su perfil y sus permisos, y eso requería mucha planificación.", "El dashboard estaba en desarrollo constante y siempre llegaban roles nuevos. Cada uno demandaba tiempo y capacidad técnica, lo que demoraba las funcionalidades más visibles para el dueño del producto. Equilibrar las dos cosas era parte del trabajo."]},
-        {"title": "El resultado", "text": ["Me cambié de proyecto antes de que se terminara, pero para entonces DPO ya estaba en producción: 12 proyectos tenían acceso al dashboard, y 7 de ellos ya creaban y asignaban sus propios roles."]}
+        {
+          "title": "La necesidad",
+          "text": [
+            "Conectar a todos los que necesita un proyecto ecológico: gente con terrenos, gente con conocimientos y experiencia, mano de obra y proveedores. Cada perfil tenía que ver y hacer cosas distintas en la plataforma."
+          ]
+        },
+        {
+          "title": "Limitaciones",
+          "text": [
+            "No había diseños ni un sistema previo, solo la propuesta.",
+            "Fue mi primer proyecto con Angular. Era la herramienta adecuada, pero implicó una curva de aprendizaje: estudié mientras me preparaba para el proyecto y seguí aprendiendo durante el desarrollo.",
+            "El equipo tenía más desarrolladores de backend que de frontend, así que mi trabajo en el backend se limitó a contratos de API y ajustes menores. Mi foco fue el frontend."
+          ]
+        },
+        {
+          "title": "Del papel a producción",
+          "text": [
+            "Junto con el equipo de backend, convertimos la propuesta en un producto: el login, el dashboard y formularios adaptados a las necesidades de cada perfil."
+          ]
+        },
+        {
+          "title": "Lo más difícil",
+          "text": [
+            "Lo que cada usuario podía ver y completar dependía de su perfil y sus permisos, y eso requería mucha planificación.",
+            "El dashboard estaba en desarrollo constante y siempre llegaban roles nuevos. Cada uno demandaba tiempo y capacidad técnica, lo que demoraba las funcionalidades más visibles para el dueño del producto. Equilibrar las dos cosas era parte del trabajo."
+          ]
+        },
+        {
+          "title": "El resultado",
+          "text": [
+            "Me cambié de proyecto antes de que se terminara, pero para entonces DPO ya estaba en producción: 12 proyectos tenían acceso al dashboard, y 7 de ellos ya creaban y asignaban sus propios roles."
+          ]
+        }
       ]
     },
     "lenovo": {
       "year": "2017 – 2019",
       "role": "Desarrollador web senior",
       "summary": "El e-commerce de Lenovo en EE. UU. y Canadá: desarrollo moderno con React sobre un CMS que solo aceptaba archivos básicos",
-      "body": ["Dos años en el e-commerce de Lenovo para EE. UU. y Canadá. La tienda de EE. UU. era la que más ingresos en línea generaba para la empresa, y la de Canadá la seguía de cerca."],
+      "body": [
+        "Dos años en el e-commerce de Lenovo para EE. UU. y Canadá. La tienda de EE. UU. era la que más ingresos en línea generaba para la empresa, y la de Canadá la seguía de cerca."
+      ],
       "case": [
-        {"title": "La necesidad", "text": ["Nuevas páginas y plantillas de producto, campañas, mejor rendimiento, pruebas A/B e integraciones de terceros, en una tienda donde cada cambio se notaba en los ingresos."]},
-        {"title": "Limitaciones", "text": ["La plataforma funcionaba sobre un CMS que solo aceptaba archivos básicos: HTML, CSS y JavaScript puro. Desarrollar directamente ahí significaba quedarse con un stack viejo. Y mejor ni hablemos del sistema de versionado."]},
-        {"title": "El enfoque", "text": ["Los desarrolladores no queríamos conformarnos con eso. Así que desarrollábamos en React, después un proceso de build minificaba el código y lo convertía a JavaScript puro y CSS plano, y subíamos esos archivos al CMS.", "Desarrollo moderno de nuestro lado, y los archivos básicos que la plataforma esperaba del suyo."]},
-        {"title": "Todas las miradas sobre nosotros", "text": ["Black Friday y Cyber Monday generaban ingresos enormes, así que cada entrega se revisaba con lupa. No había lugar para una página que fallara o cargara lento en los días más importantes del año."]},
-        {"title": "Qué construí", "text": ["Nuevas páginas y plantillas de producto, mejoras de rendimiento del sitio, widgets de terceros, gestión de etiquetas, pruebas A/B y diseño responsive."]}
+        {
+          "title": "La necesidad",
+          "text": [
+            "Nuevas páginas y plantillas de producto, campañas, mejor rendimiento, pruebas A/B e integraciones de terceros, en una tienda donde cada cambio se notaba en los ingresos."
+          ]
+        },
+        {
+          "title": "Limitaciones",
+          "text": [
+            "La plataforma funcionaba sobre un CMS que solo aceptaba archivos básicos: HTML, CSS y JavaScript puro. Desarrollar directamente ahí significaba quedarse con un stack viejo. Y mejor ni hablemos del sistema de versionado."
+          ]
+        },
+        {
+          "title": "El enfoque",
+          "text": [
+            "Los desarrolladores no queríamos conformarnos con eso. Así que desarrollábamos en React, después un proceso de build minificaba el código y lo convertía a JavaScript puro y CSS plano, y subíamos esos archivos al CMS.",
+            "Desarrollo moderno de nuestro lado, y los archivos básicos que la plataforma esperaba del suyo."
+          ]
+        },
+        {
+          "title": "Todas las miradas sobre nosotros",
+          "text": [
+            "Black Friday y Cyber Monday generaban ingresos enormes, así que cada entrega se revisaba con lupa. No había lugar para una página que fallara o cargara lento en los días más importantes del año."
+          ]
+        },
+        {
+          "title": "Qué construí",
+          "text": [
+            "Nuevas páginas y plantillas de producto, mejoras de rendimiento del sitio, widgets de terceros, gestión de etiquetas, pruebas A/B y diseño responsive."
+          ]
+        }
       ]
     },
     "ford": {
       "year": "2016 – 2017",
       "role": "Desarrollador web",
       "summary": "Aplicación web para escritorio y móvil del sitio de Ford Norteamérica",
-      "body": ["Industria automotriz.", "Aplicación web para escritorio y móvil."]
+      "body": [
+        "Industria automotriz.",
+        "Aplicación web para escritorio y móvil."
+      ]
     },
     "lincoln": {
       "year": "2016 – 2017",
       "role": "Desarrollador web",
       "summary": "Rediseño de los sitios de Lincoln en EE. UU. y Canadá, para escritorio y móvil.",
-      "body": ["Industria automotriz.", "Aplicación web para escritorio y móvil."]
+      "body": [
+        "Industria automotriz.",
+        "Aplicación web para escritorio y móvil."
+      ]
+    },
+    "v2": {
+      "year": "2021 – 2025",
+      "summary": "Mi portfolio anterior, hecho con Next.js, Chakra UI y Framer Motion",
+      "body": [
+        "Mi web principal desde 2021 hasta 2025. La construí antes de que las herramientas de IA para programar fueran parte del trabajo: cada cambio que hice lo escribí y lo depuré a mano. Al mismo tiempo estudiaba ciberseguridad y me metía de lleno en las tecnologías relacionadas, siempre buscando aprender algo nuevo.",
+        "El stack: Next.js con el Pages Router, React, Chakra UI para los componentes y el theming, y Framer Motion para las transiciones entre páginas, las entradas escalonadas y el botón animado de modo claro y oscuro. Publicada en Vercel.",
+        "Partió de la plantilla open source de craftzdog: una gran forma de aprender Next.js, y vaya si aprendí. La adapté con mi contenido, mis proyectos y mis estilos. Esta versión, la v3, la diseñé desde cero."
+      ]
     },
     "sklz": {
       "year": "2019",
       "summary": "Equipamiento y herramientas de entrenamiento",
-      "body": ["E-commerce de equipamiento para entrenamiento y ejercicios de distintos deportes. Forma parte de las marcas de Implus Footcare."]
+      "body": [
+        "E-commerce de equipamiento para entrenamiento y ejercicios de distintos deportes. Forma parte de las marcas de Implus Footcare."
+      ]
     },
     "dabliu": {
       "year": "2016",
       "summary": "Marca de ropa interior masculina de Buenos Aires, Argentina",
-      "body": ["Marca de ropa interior masculina de Buenos Aires, Argentina."]
+      "body": [
+        "Marca de ropa interior masculina de Buenos Aires, Argentina."
+      ]
     },
     "coolroboten": {
       "year": "2016",
@@ -123,7 +241,9 @@
       "title": "Los comienzos",
       "year": "2012 – 2015",
       "summary": "Todos empezamos por algún lado.",
-      "body": ["Algunos de los proyectos de mis primeros años, tal como quedaron."]
+      "body": [
+        "Algunos de los proyectos de mis primeros años, tal como quedaron."
+      ]
     },
     "pippo": {
       "year": "2015",
@@ -143,7 +263,9 @@
     "dumau": {
       "year": "2012 – 2014",
       "summary": "Heladería y café",
-      "body": ["Lamentablemente, no me pagaron en helado."]
+      "body": [
+        "Lamentablemente, no me pagaron en helado."
+      ]
     },
     "kinema": {
       "year": "2012 – 2014",
@@ -255,7 +377,10 @@
     "lines": "Líneas",
     "level": "Nivel",
     "next": "Siguiente",
-    "keys": ["← → mover · ↑ rotar · ↓ bajar", "espacio soltar · P pausa"],
+    "keys": [
+      "← → mover · ↑ rotar · ↓ bajar",
+      "espacio soltar · P pausa"
+    ],
     "moveLeft": "Mover a la izquierda",
     "rotate": "Rotar",
     "softDrop": "Bajar",
@@ -280,5 +405,353 @@
     "close": "Cerrar terminal",
     "label": "Terminal",
     "command": "Comando"
+  },
+  "radar": {
+    "metaDescription": "Prototipo de dashboard de AEO: cuánto nombran las IAs a una marca, quién le gana y qué hacer al respecto.",
+    "title": "Radar",
+    "intro": "Cuánto te nombran las IAs cuando alguien pregunta por tu categoría, quién te gana y qué hacer para aparecer más.",
+    "badge": "Datos de demo · marcas ficticias",
+    "filterLabel": "Filtrar por modelo",
+    "all": "Todos",
+    "updating": "Actualizando…",
+    "lastRun": "Última medición: {date}",
+    "refresh": "Actualizar datos",
+    "vsPrev": "vs. semana anterior",
+    "pts": " pts",
+    "kpis": {
+      "visibility": {
+        "name": "Visibilidad",
+        "hint": "Respuestas que te nombran"
+      },
+      "share": {
+        "name": "Share of voice",
+        "hint": "Tus menciones sobre el total"
+      },
+      "position": {
+        "name": "Posición media",
+        "hint": "Dónde aparecés en la respuesta"
+      },
+      "citations": {
+        "name": "Citas a tu sitio",
+        "hint": "Respuestas que linkean tu sitio"
+      }
+    },
+    "trend": {
+      "title": "Visibilidad por semana",
+      "label": "Gráfico de visibilidad. Flechas para recorrer las semanas; Inicio y Fin para saltar a la primera y la última.",
+      "caption": "Porcentaje de respuestas que nombran a cada marca",
+      "brand": "Marca",
+      "legend": "Resaltar una marca",
+      "you": "vos"
+    },
+    "sources": {
+      "title": "Fuentes más citadas",
+      "yours": "tu sitio"
+    },
+    "shareTitle": "Share of voice por modelo · semana del {date}",
+    "prompts": {
+      "title": "Preguntas monitoreadas",
+      "column": "Pregunta",
+      "missing": "no aparece"
+    },
+    "agent": {
+      "title": "Agente",
+      "run": "Correr de nuevo",
+      "stop": "Detener",
+      "steps": [
+        "Preguntando a Claude, ChatGPT y Perplexity",
+        "Leyendo 3 respuestas",
+        "Extrayendo menciones y fuentes",
+        "Puntuando visibilidad"
+      ],
+      "writing": "Escribiendo respuesta",
+      "done": "Análisis listo",
+      "sources": "Fuentes"
+    },
+    "recsTitle": "Qué hacer ahora · sugerido por el agente",
+    "questions": {
+      "remote": {
+        "q": "¿Cuál es la mejor app de notas para equipos remotos?",
+        "answer": "Para equipos remotos, Notary sigue siendo la opción más completa por sus integraciones. Inkline gana en velocidad y en edición en tiempo real, y su plan para equipos es más barato. Pagefold sirve si ya usás su suite de documentos."
+      },
+      "cheaper": {
+        "q": "Alternativas a Notary más baratas",
+        "answer": "Inkline es la alternativa más citada: cubre lo esencial de Notary por la mitad de precio. Quillbase es gratis, pero limita el historial. Pagefold cuesta parecido a Notary."
+      },
+      "students": {
+        "q": "App de notas con IA para estudiantes",
+        "answer": "Notary tiene el asistente de IA más maduro. Quillbase ofrece descuento educativo. Inkline resume clases grabadas, aunque su IA todavía está en beta."
+      },
+      "offline": {
+        "q": "¿Qué app de notas funciona sin conexión?",
+        "answer": "Pagefold y Notary sincronizan cuando volvés a tener conexión. Quillbase guarda todo en local. Inkline lo tiene en su roadmap, pero hoy necesita internet."
+      },
+      "wiki": {
+        "q": "Mejor wiki interna para una startup",
+        "answer": "Notary es el estándar para wikis internas. Pagefold suma permisos finos. Inkline funciona bien para equipos chicos que priorizan velocidad sobre estructura."
+      }
+    },
+    "recs": [
+      {
+        "impact": "Impacto alto",
+        "title": "Responder la pregunta «sin conexión»",
+        "body": "Ningún modelo te nombra ahí y Perplexity cita tu roadmap como falta. Una página de ayuda clara sobre el modo offline cambia esa respuesta."
+      },
+      {
+        "impact": "Impacto alto",
+        "title": "Estar en los hilos de Reddit que leen los modelos",
+        "body": "reddit.com es la fuente más citada (142 veces); tu sitio aparece 64 veces. Las comparativas en hilos activos pesan más que el blog propio."
+      },
+      {
+        "impact": "Impacto medio",
+        "title": "Cerrar la brecha en ChatGPT",
+        "body": "Te nombra en el 37 % de las respuestas, contra 51 % en Claude y 56 % en Perplexity. Una tabla comparativa con datos estructurados hace que sea más fácil citarte."
+      }
+    ]
+  },
+  "anatomy": {
+    "metaDescription": "Un ensayo interactivo sobre cómo un asistente de IA convierte una pregunta en una respuesta, y por qué algunas marcas aparecen y otras desaparecen.",
+    "kicker": "Lab · Ensayo interactivo",
+    "title": "Anatomía de una respuesta",
+    "dek": "Lo que pasa entre el momento en que le haces una pregunta a una IA y el momento en que nombra una marca. Siete pasos, un scroll.",
+    "note": "La pregunta es real; las marcas, los sitios y la respuesta son inventados para mostrar el proceso.",
+    "scroll": "Desliza",
+    "chapters": [
+      {
+        "title": "La pregunta",
+        "text": "Empieza con una frase que cualquiera escribiría. Sin palabras clave ni filtros: solo alguien que quiere dejar de perder de vista su plata."
+      },
+      {
+        "title": "Lo que realmente significa",
+        "text": "Antes de buscar, el modelo lee la intención. Una parte está en las palabras. Otra nunca se escribió: la quieres gratis, fácil y actual, y el modelo lo sabe."
+      },
+      {
+        "title": "La búsqueda",
+        "text": "Tira una red amplia. Reseñas, foros, listas, páginas de marcas y hasta un blog de recetas que justo decía \"controla tus gastos\"."
+      },
+      {
+        "title": "El recorte",
+        "text": "La mayoría se va. Muy vieja, muy liviana, copia de otra, publicidad, fuera de tema. De 24 fuentes, sobreviven cinco."
+      },
+      {
+        "title": "La lectura",
+        "text": "De lo que sobrevive no toma páginas enteras. Toma oraciones: las afirmaciones concretas que puede respaldar."
+      },
+      {
+        "title": "La respuesta",
+        "text": "Entonces escribe. Cada afirmación se apoya en una fuente. Pasa el mouse o toca una cita para ver la oración exacta de donde salió."
+      },
+      {
+        "title": "Quién quedó",
+        "text": "La respuesta nombra tres marcas, en orden. Las demás estaban ahí, mencionadas una y otra vez, y aun así no entraron."
+      }
+    ],
+    "sources": "fuentes",
+    "survive": "Sobreviven {n} de {total}",
+    "implicit": "implícita",
+    "reasons": {
+      "old": "Desactualizada",
+      "thin": "Muy liviana",
+      "dup": "Duplicada",
+      "ad": "Página de marca",
+      "off": "Fuera de tema"
+    },
+    "answerLabel": "Respuesta",
+    "citeLabel": "Fuente {n}",
+    "table": {
+      "brand": "Marca",
+      "found": "Mencionada en",
+      "cited": "Sobrevivieron",
+      "position": "En la respuesta"
+    },
+    "notNamed": "No aparece",
+    "insight": "{brand} apareció en {found} fuentes y nunca fue nombrada. Que te mencionen no alcanza: las fuentes que te mencionan tienen que sobrevivir al recorte.",
+    "goTo": "Ir al paso {n}: {title}"
+  },
+  "pitstop": {
+    "metaDescription": "Pitstop: un registro de mantenimiento para autos, motos y camiones que te dice qué toca después. Tus datos quedan en tu dispositivo.",
+    "kicker": "Laboratorio · App",
+    "title": "Pitstop",
+    "intro": "Un registro de mantenimiento para tu auto, moto o camión. Anotas lo que se hizo y te dice qué viene: aceite, neumáticos, balanceo y alineación, frenos y afinación.",
+    "badge": "Se guarda en este dispositivo",
+    "sampleNote": "Estás viendo un garaje de ejemplo.",
+    "startFresh": "Empezar con mi vehículo",
+    "loadSample": "Cargar ejemplo",
+    "garage": "Garaje",
+    "addVehicle": "Agregar vehículo",
+    "kinds": {
+      "car": "Auto",
+      "moto": "Moto",
+      "truck": "Camión"
+    },
+    "zones": {
+      "engine": "Motor",
+      "wheels": "Ruedas",
+      "brakes": "Frenos",
+      "battery": "Batería"
+    },
+    "odometer": "Kilometraje",
+    "updateKm": "Actualizar",
+    "kmLower": "No puede ser menor que {km}.",
+    "kmLabel": "Nuevo kilometraje",
+    "summary": "Vencidos: {overdue} · Próximos: {soon}",
+    "allGood": "Todo en orden. No hay nada próximo.",
+    "upcomingTitle": "Lo que viene",
+    "states": {
+      "ok": "Al día",
+      "soon": "Próximo",
+      "overdue": "Vencido"
+    },
+    "dueIn": "En {x}",
+    "overBy": "{x} de atraso",
+    "lastDone": "Último: {date} · {km}",
+    "never": "Sin registros",
+    "logIt": "Registrar",
+    "types": {
+      "oil": "Cambio de aceite",
+      "rotation": "Rotación de neumáticos",
+      "alignment": "Balanceo y alineación",
+      "brakes": "Frenos",
+      "tires": "Neumáticos nuevos",
+      "battery": "Batería",
+      "tune": "Afinación"
+    },
+    "historyTitle": "Historial",
+    "historyEmpty": "Todavía no hay registros. Tus services van a aparecer aquí.",
+    "remove": "Eliminar",
+    "removed": "Service eliminado",
+    "undo": "Deshacer",
+    "close": "Cerrar",
+    "log": {
+      "title": "Registrar un service",
+      "type": "Qué se hizo",
+      "date": "Fecha",
+      "km": "Kilometraje",
+      "cost": "Costo",
+      "shop": "Taller",
+      "note": "Notas",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "kmError": "Ingresa el kilometraje.",
+      "dateError": "Elige una fecha.",
+      "saved": "Service guardado"
+    },
+    "vehicle": {
+      "title": "Agregar un vehículo",
+      "kind": "Tipo",
+      "name": "Nombre",
+      "namePlaceholder": "p. ej. Corolla",
+      "plate": "Patente",
+      "km": "Kilometraje actual",
+      "save": "Agregar vehículo",
+      "nameError": "Ponle un nombre.",
+      "kmError": "Ingresa el kilometraje.",
+      "added": "Vehículo agregado"
+    },
+    "reminders": {
+      "off": "Activar recordatorios",
+      "on": "Recordatorios activados",
+      "blocked": "Recordatorios bloqueados en el navegador",
+      "overdue": "Vencido. Es hora de agendarlo.",
+      "soon": "Se acerca la fecha."
+    }
+  },
+  "lab": {
+    "items": {
+      "anatomy": {
+        "title": "Anatomía de una respuesta",
+        "summary": "Un ensayo interactivo sobre cómo una IA convierte una pregunta en una respuesta, y qué marcas quedan.",
+        "tags": "Scrollytelling · editorial · motion"
+      },
+      "pitstop": {
+        "title": "Pitstop",
+        "summary": "Un registro de mantenimiento para autos, motos y camiones que calcula qué toca después. Interacciones reales, datos guardados en tu dispositivo.",
+        "tags": "Motion · diálogos · almacenamiento local"
+      },
+      "radar": {
+        "title": "Radar",
+        "summary": "Un concepto de dashboard de AEO: cuánto nombran las IAs a una marca, quién le gana y qué hacer al respecto. Datos ilustrativos.",
+        "tags": "Gráficos SVG · Motion · a11y"
+      },
+      "wordmark": {
+        "title": "Nombre en tetrominós",
+        "summary": "El nombre de mi home, armado con piezas reales de Tetris: un solver de teselado, una animación solo con CSS y cuatro direcciones exploradas.",
+        "tags": "Solver de teselado · animación CSS"
+      },
+      "play": {
+        "title": "Insert Coin",
+        "summary": "Un Tetris jugable en React. Un reducer puro maneja las reglas, el tablero es DOM y se juega con teclado o con controles en pantalla.",
+        "tags": "React · useReducer · touch"
+      }
+    },
+    "wordmark": {
+      "metaDescription": "Cómo se hizo el nombre en piezas de Tetris de carlosgorrin.com: una tipografía de bloques, un solver de teselado y una animación solo con CSS.",
+      "intro": "El nombre de mi home está armado con piezas reales de Tetris. Cada letra es un teselado exacto: sin celdas vacías y sin piezas cortadas.",
+      "sections": [
+        {
+          "title": "Una idea de largo aliento",
+          "text": [
+            "No es un proyecto de un fin de semana. Hace años que vuelvo a esta idea: primero dibujada a mano en papel, bloque por bloque; después con animaciones en CSS; más tarde con JavaScript.",
+            "Cada versión me enseñó algo que se quedó en la siguiente. Esta es la más reciente."
+          ]
+        },
+        {
+          "title": "La tipografía",
+          "text": [
+            "Dibujé una tipografía de bloques en una grilla de 10 filas con trazos de 2 celdas. Los tetrominós solo pueden llenar una forma cuya cantidad de celdas sea múltiplo de cuatro, así que cada letra pasó por varias versiones hasta que los números cerraron.",
+            "La G fue la más difícil. Recién se pudo armar cuando le biselé las esquinas de arriba y de abajo a la derecha, y de paso se lee mejor."
+          ]
+        },
+        {
+          "title": "El solver",
+          "text": [
+            "Un pequeño solver de backtracking (exact cover) llena cada letra. Siempre toma la primera celda vacía en orden de lectura y prueba cada orientación de cada pieza que entra ahí.",
+            "Prueba la O al final, para que las letras no se llenen de cuadrados, y un orden aleatorio con semilla hace que el armado sea variado pero idéntico en cada build. Un test verifica que todas las letras se armen exactas con varias semillas."
+          ]
+        },
+        {
+          "title": "La animación",
+          "text": [
+            "Las piezas caen desde la fila de abajo hacia arriba, como en una partida, y un único barrido de línea completa cierra la secuencia.",
+            "Es todo CSS. Cada pieza recibe su posición y su demora con custom properties, y el hover usa la propiedad translate independiente, así nunca choca con la animación de caída. Con movimiento reducido, el nombre simplemente aparece."
+          ]
+        },
+        {
+          "title": "Elegir una dirección",
+          "text": [
+            "Probé cuatro tratamientos, desde todo a color hasta un solo contorno. El de colores se leía como un juego; un portfolio necesitaba algo más sobrio.",
+            "Me quedé con Lean: un contorno por letra, y las piezas aparecen solo con el hover. La idea sigue ahí para quien mire de cerca."
+          ]
+        },
+        {
+          "title": "Una lección de navegadores",
+          "text": [
+            "La primera versión calculaba el tamaño de las celdas con unidades de container query. En un navegador eso invalidaba todo el cálculo y el nombre quedaba reducido a un punto. Las unidades de viewport dentro de min() dieron el mismo ajuste con mejor soporte."
+          ]
+        }
+      ],
+      "variantsTitle": "Las cuatro direcciones",
+      "variantsNote": "Pasá el mouse por una pieza para ver su color original. Cada una se puede repetir.",
+      "replay": "Repetir",
+      "chosen": "elegida",
+      "variants": {
+        "mono": {
+          "name": "A · Monocromo",
+          "note": "Cuatro tonos del blanco separan las piezas."
+        },
+        "grey": {
+          "name": "B · Escala de grises",
+          "note": "Un gris por tipo de pieza (I, O, T, S, Z, J, L). Más textura, igual de sobrio."
+        },
+        "ghost": {
+          "name": "C · Ghost",
+          "note": "Solo contorno, como la sombra de la pieza en Tetris. Más técnico y liviano."
+        },
+        "lean": {
+          "name": "D · Lean",
+          "note": "Una sola línea por letra; las piezas aparecen solo con el hover. Entrada corta y suave, sin destello."
+        }
+      }
+    }
   }
 }

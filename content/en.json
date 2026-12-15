@@ -4,7 +4,7 @@
     "aboutDescription": "From Caracas to Buenos Aires: the story so far."
   },
   "nav": {
-    "work": "Work",
+    "work": "Projects",
     "about": "About",
     "home": "Home",
     "top": "Top",
@@ -14,10 +14,10 @@
   },
   "home": {
     "tabTitle": "Carlos Gorrin — Software Engineer & Designer",
-    "headline": "Software engineer who designs.",
+    "headline": "Software Engineer & Designer",
     "sub": "10+ years building for Ford, Lenovo and Banco Hipotecario. Today on the payments team at Betsson Group.",
     "introTitle": "02 · Intro",
-    "boardTitle": "01 · Work",
+    "boardTitle": "01 · Projects",
     "boardNote": "A selection of my work. There's more where this came from.",
     "stackTitle": "03 · Stack",
     "onlineTitle": "04 · Online",
@@ -35,8 +35,9 @@
   },
   "groups": {
     "level": "LEVEL",
-    "jobs": "Jobs",
-    "solo": "Solo & Collabs"
+    "jobs": "Work",
+    "solo": "Solo & Collabs",
+    "lab": "Lab"
   },
   "projects": {
     "betsson": {
@@ -44,7 +45,7 @@
       "summary": "International online gaming and entertainment group",
       "role": "Senior Software Engineer · Payments team",
       "body": [
-        "Payments is the part of the product where nothing can fail, and it has to work across many markets at once.",
+        "Payments is the part of the product where nothing can fail, and it has to work across many markets at once. And not just on the web: what we build also ships in the iOS and Android apps, all from the same core.",
         "The codebase spans Angular, React, Stencil and legacy Ember. We're migrating everything to our own framework, built on Stencil, and making it more robust along the way, while we keep Angular and React maintained, fixed and up to date: rebuilding the plane while it's flying.",
         "Nothing I've built before comes close: bigger scale, deeper abstractions, higher stakes."
       ]
@@ -53,64 +54,181 @@
       "year": "2020 – 2025",
       "summary": "Home banking for Banco Hipotecario, and the investments area I built from scratch",
       "role": "Full Stack Engineer · Web Tech Lead · Owner of the investments area",
-      "body": ["Five years on Banco Hipotecario's home banking, across web, iOS and Android. This case focuses on the part I'm proudest of: the investments area, which I built from scratch, from the menu link that opens it to the last panel."],
+      "body": [
+        "Five years on Banco Hipotecario's home banking, across web, iOS and Android. This case focuses on the part I'm proudest of: the investments area, which I built from scratch, from the menu link that opens it to the last panel."
+      ],
       "case": [
-        {"title": "The need", "text": ["The home banking had no investments section. It needed one end to end: an entry point, panels for every investment level, and the APIs behind them, on web and in the native apps."]},
-        {"title": "Constraints", "text": ["Design and backend resources were limited. There was no dedicated design team for the section, and the backend team was often in the middle of migrations or split across several projects.", "The UI also had to feel like part of the home banking and the native apps, with the same type and visual profile."]},
-        {"title": "The approach", "text": ["Instead of inventing patterns from scratch, I studied how larger banks and investment platforms solved the same problems, and adapted what worked to the bank's own visual language. The result felt familiar to anyone who had invested before, and was buildable with the team we had."]},
-        {"title": "From paper to production", "text": ["I took ownership of the section. I set up and ran meetings with the business areas to gather every piece of content, broke the needs down into sprints, designed the UI and built it.", "When the backend was busy, I stepped in: I helped design and build the APIs for each investment level, and created solutions that served web, iOS and Android."]},
-        {"title": "Leading the frontend", "text": ["I was the technical reference for the web frontend teams, in Angular and React: reviewing pull requests, building reusable components and setting up shared styles, so every new screen started from the same base."]},
-        {"title": "The result", "text": ["The bank invested time and resources in this, and it paid off. Both individuals and companies that run their payroll through the bank use the investments area, and its user base has grown steadily over the last four years.", "The section is still live: the development team behind it remains to this day, and the bank's investments department supports it."]},
-        {"title": "Before investments", "text": ["Earlier, I worked on the credit card redesign, framework migrations and new features, cut load times, improved performance, and fixed issues in production."]}
+        {
+          "title": "The need",
+          "text": [
+            "The home banking had no investments section. It needed one end to end: an entry point, panels for every investment level, and the APIs behind them, on web and in the native apps."
+          ]
+        },
+        {
+          "title": "Constraints",
+          "text": [
+            "Design and backend resources were limited. There was no dedicated design team for the section, and the backend team was often in the middle of migrations or split across several projects.",
+            "The UI also had to feel like part of the home banking and the native apps, with the same type and visual profile."
+          ]
+        },
+        {
+          "title": "The approach",
+          "text": [
+            "Instead of inventing patterns from scratch, I studied how larger banks and investment platforms solved the same problems, and adapted what worked to the bank's own visual language. The result felt familiar to anyone who had invested before, and was buildable with the team we had."
+          ]
+        },
+        {
+          "title": "From paper to production",
+          "text": [
+            "I took ownership of the section. I set up and ran meetings with the business areas to gather every piece of content, broke the needs down into sprints, designed the UI and built it.",
+            "When the backend was busy, I stepped in: I helped design and build the APIs for each investment level, and created solutions that served web, iOS and Android."
+          ]
+        },
+        {
+          "title": "Leading the frontend",
+          "text": [
+            "I was the technical reference for the web frontend teams, in Angular and React: reviewing pull requests, building reusable components and setting up shared styles, so every new screen started from the same base."
+          ]
+        },
+        {
+          "title": "The result",
+          "text": [
+            "The bank invested time and resources in this, and it paid off. Both individuals and companies that run their payroll through the bank use the investments area, and its user base has grown steadily over the last four years.",
+            "The section is still live: the development team behind it remains to this day, and the bank's investments department supports it."
+          ]
+        },
+        {
+          "title": "Before investments",
+          "text": [
+            "Earlier, I worked on the credit card redesign, framework migrations and new features, cut load times, improved performance, and fixed issues in production."
+          ]
+        }
       ]
     },
     "dpo": {
       "year": "2019 – 2020",
       "summary": "A marketplace to develop green spaces and technologies, built from a PDF",
       "role": "Frontend Developer",
-      "body": ["DPO was conceived as a marketplace for developing green spaces and technologies. I joined at the very beginning, when there was nothing but a PDF with the content of a proposal."],
+      "body": [
+        "DPO was conceived as a marketplace for developing green spaces and technologies. I joined at the very beginning, when there was nothing but a PDF with the content of a proposal."
+      ],
       "case": [
-        {"title": "The need", "text": ["Connect everyone a green project needs: people with land, people with knowledge and experience, labor and suppliers. Each profile had to see and do different things on the platform."]},
-        {"title": "Constraints", "text": ["No designs and no existing system, just the proposal.", "It was my first project with Angular. It was the right tool for the job, but it meant a learning curve: I studied while preparing for the project and kept learning as we built it.", "The team had more backend than frontend developers, so my backend work was limited to API contracts and minor adjustments. The frontend was my focus."]},
-        {"title": "From paper to production", "text": ["Together with the backend team, we turned the proposal into a product: the login, the dashboard, and forms tailored to the needs of each profile."]},
-        {"title": "The hard part", "text": ["What each user could see and fill in depended on their profile and permissions, and that took a lot of planning.", "The dashboard was in constant development, and new roles kept coming. Each one demanded time and technical capacity, which slowed down the features with more visibility for the product owner. Balancing both was part of the job."]},
-        {"title": "The result", "text": ["I moved to another project before it was finished, but by then DPO was in production: 12 projects had been granted access to the dashboard, and 7 of them were already creating and assigning their own roles."]}
+        {
+          "title": "The need",
+          "text": [
+            "Connect everyone a green project needs: people with land, people with knowledge and experience, labor and suppliers. Each profile had to see and do different things on the platform."
+          ]
+        },
+        {
+          "title": "Constraints",
+          "text": [
+            "No designs and no existing system, just the proposal.",
+            "It was my first project with Angular. It was the right tool for the job, but it meant a learning curve: I studied while preparing for the project and kept learning as we built it.",
+            "The team had more backend than frontend developers, so my backend work was limited to API contracts and minor adjustments. The frontend was my focus."
+          ]
+        },
+        {
+          "title": "From paper to production",
+          "text": [
+            "Together with the backend team, we turned the proposal into a product: the login, the dashboard, and forms tailored to the needs of each profile."
+          ]
+        },
+        {
+          "title": "The hard part",
+          "text": [
+            "What each user could see and fill in depended on their profile and permissions, and that took a lot of planning.",
+            "The dashboard was in constant development, and new roles kept coming. Each one demanded time and technical capacity, which slowed down the features with more visibility for the product owner. Balancing both was part of the job."
+          ]
+        },
+        {
+          "title": "The result",
+          "text": [
+            "I moved to another project before it was finished, but by then DPO was in production: 12 projects had been granted access to the dashboard, and 7 of them were already creating and assigning their own roles."
+          ]
+        }
       ]
     },
     "lenovo": {
       "year": "2017 – 2019",
       "role": "Senior Web Developer",
       "summary": "Lenovo's USA & Canada e-commerce: a modern React workflow on top of a CMS that only accepted basic files",
-      "body": ["Two years on Lenovo's e-commerce for the USA and Canada. The USA store brought in the most online revenue for the company, with Canada close behind."],
+      "body": [
+        "Two years on Lenovo's e-commerce for the USA and Canada. The USA store brought in the most online revenue for the company, with Canada close behind."
+      ],
       "case": [
-        {"title": "The need", "text": ["New product pages and templates, campaigns, better performance, A/B tests and third-party integrations, on a store where every change showed up in revenue."]},
-        {"title": "Constraints", "text": ["The platform ran on a CMS that only accepted basic files: HTML, CSS and vanilla JavaScript. Building directly on it meant getting stuck with an old stack. And don't get me started on version control."]},
-        {"title": "The approach", "text": ["We, the developers, didn't want to settle for that. So we built in React, then ran a build that minified the code and compiled it down to vanilla JavaScript and plain CSS, and uploaded those files to the CMS.", "Modern development on our side, the basic files the platform expected on its side."]},
-        {"title": "All eyes on us", "text": ["Black Friday and Cyber Monday generated huge revenue, so every release was watched closely. There was no room for a page that broke or loaded slowly on the biggest days of the year."]},
-        {"title": "What I built", "text": ["New product pages and templates, site performance improvements, third-party widgets, tag management, A/B testing and responsive design."]}
+        {
+          "title": "The need",
+          "text": [
+            "New product pages and templates, campaigns, better performance, A/B tests and third-party integrations, on a store where every change showed up in revenue."
+          ]
+        },
+        {
+          "title": "Constraints",
+          "text": [
+            "The platform ran on a CMS that only accepted basic files: HTML, CSS and vanilla JavaScript. Building directly on it meant getting stuck with an old stack. And don't get me started on version control."
+          ]
+        },
+        {
+          "title": "The approach",
+          "text": [
+            "We, the developers, didn't want to settle for that. So we built in React, then ran a build that minified the code and compiled it down to vanilla JavaScript and plain CSS, and uploaded those files to the CMS.",
+            "Modern development on our side, the basic files the platform expected on its side."
+          ]
+        },
+        {
+          "title": "All eyes on us",
+          "text": [
+            "Black Friday and Cyber Monday generated huge revenue, so every release was watched closely. There was no room for a page that broke or loaded slowly on the biggest days of the year."
+          ]
+        },
+        {
+          "title": "What I built",
+          "text": [
+            "New product pages and templates, site performance improvements, third-party widgets, tag management, A/B testing and responsive design."
+          ]
+        }
       ]
     },
     "ford": {
       "year": "2016 – 2017",
       "role": "Web Developer",
       "summary": "Desktop and mobile web app for the Ford North America site",
-      "body": ["Automotive industry.", "Desktop and mobile web app."]
+      "body": [
+        "Automotive industry.",
+        "Desktop and mobile web app."
+      ]
     },
     "lincoln": {
       "year": "2016 – 2017",
       "role": "Web Developer",
       "summary": "Redesign of the Lincoln USA and Canada sites, for desktop and mobile",
-      "body": ["Automotive industry.", "Desktop and mobile web app."]
+      "body": [
+        "Automotive industry.",
+        "Desktop and mobile web app."
+      ]
+    },
+    "v2": {
+      "year": "2021 – 2025",
+      "summary": "My previous portfolio, built with Next.js, Chakra UI and Framer Motion",
+      "body": [
+        "My main website from 2021 until 2025. I built it before AI coding tools were part of the workflow: every change I made, I wrote and debugged by hand. At the same time, I was studying cybersecurity and getting hands-on with related technologies, always looking for something new to learn.",
+        "The stack: Next.js with the Pages Router, React, Chakra UI for components and theming, and Framer Motion for page transitions, staggered entrances and the animated light and dark mode toggle. Deployed on Vercel.",
+        "It started from craftzdog's open source homepage template: a great way to learn Next.js, and I sure did. I adapted it with my own content, projects and styles. This version, v3, I designed from scratch."
+      ]
     },
     "sklz": {
       "year": "2019",
       "summary": "Training tools and equipment",
-      "body": ["E-commerce dedicated to training and drill equipment for different sports. Part of the Implus Footcare brands."]
+      "body": [
+        "E-commerce dedicated to training and drill equipment for different sports. Part of the Implus Footcare brands."
+      ]
     },
     "dabliu": {
       "year": "2016",
       "summary": "Men's underwear brand based in Buenos Aires, Argentina",
-      "body": ["Men's underwear brand based in Buenos Aires, Argentina."]
+      "body": [
+        "Men's underwear brand based in Buenos Aires, Argentina."
+      ]
     },
     "coolroboten": {
       "year": "2016",
@@ -123,7 +241,9 @@
       "title": "Early Days",
       "year": "2012 – 2015",
       "summary": "We all start somewhere.",
-      "body": ["A few of the projects from my first years, kept here just as they were."]
+      "body": [
+        "A few of the projects from my first years, kept here just as they were."
+      ]
     },
     "pippo": {
       "year": "2015",
@@ -143,7 +263,9 @@
     "dumau": {
       "year": "2012 – 2014",
       "summary": "Ice cream shop & cafe",
-      "body": ["Unfortunately, I wasn't paid in ice cream."]
+      "body": [
+        "Unfortunately, I wasn't paid in ice cream."
+      ]
     },
     "kinema": {
       "year": "2012 – 2014",
@@ -255,7 +377,10 @@
     "lines": "Lines",
     "level": "Level",
     "next": "Next",
-    "keys": ["← → move · ↑ rotate · ↓ soft drop", "space hard drop · P pause"],
+    "keys": [
+      "← → move · ↑ rotate · ↓ soft drop",
+      "space hard drop · P pause"
+    ],
     "moveLeft": "Move left",
     "rotate": "Rotate",
     "softDrop": "Soft drop",
@@ -280,5 +405,353 @@
     "close": "Close terminal",
     "label": "Terminal",
     "command": "Command"
+  },
+  "radar": {
+    "metaDescription": "Prototype AEO dashboard: how often AI assistants mention a brand, who beats it, and what to do about it.",
+    "title": "Radar",
+    "intro": "How often AI assistants mention you when someone asks about your category, who beats you, and what to do to show up more.",
+    "badge": "Demo data · fictional brands",
+    "filterLabel": "Filter by model",
+    "all": "All",
+    "updating": "Updating…",
+    "lastRun": "Last run: {date}",
+    "refresh": "Refresh data",
+    "vsPrev": "vs. last week",
+    "pts": " pts",
+    "kpis": {
+      "visibility": {
+        "name": "Visibility",
+        "hint": "Answers that mention you"
+      },
+      "share": {
+        "name": "Share of voice",
+        "hint": "Your mentions out of all mentions"
+      },
+      "position": {
+        "name": "Average rank",
+        "hint": "Where you appear in the answer"
+      },
+      "citations": {
+        "name": "Citations to your site",
+        "hint": "Answers that link to your site"
+      }
+    },
+    "trend": {
+      "title": "Visibility by week",
+      "label": "Visibility chart. Arrow keys move between weeks; Home and End jump to the first and last.",
+      "caption": "Share of answers that mention each brand",
+      "brand": "Brand",
+      "legend": "Highlight a brand",
+      "you": "you"
+    },
+    "sources": {
+      "title": "Most cited sources",
+      "yours": "your site"
+    },
+    "shareTitle": "Share of voice by model · week of {date}",
+    "prompts": {
+      "title": "Tracked prompts",
+      "column": "Prompt",
+      "missing": "not mentioned"
+    },
+    "agent": {
+      "title": "Agent",
+      "run": "Run again",
+      "stop": "Stop",
+      "steps": [
+        "Asking Claude, ChatGPT and Perplexity",
+        "Reading 3 answers",
+        "Extracting mentions and sources",
+        "Scoring visibility"
+      ],
+      "writing": "Writing answer",
+      "done": "Analysis ready",
+      "sources": "Sources"
+    },
+    "recsTitle": "What to do next · suggested by the agent",
+    "questions": {
+      "remote": {
+        "q": "What's the best note-taking app for remote teams?",
+        "answer": "For remote teams, Notary is still the most complete option thanks to its integrations. Inkline wins on speed and real-time editing, and its team plan is cheaper. Pagefold makes sense if you already use its docs suite."
+      },
+      "cheaper": {
+        "q": "Cheaper alternatives to Notary",
+        "answer": "Inkline is the most cited alternative: it covers Notary's essentials at half the price. Quillbase is free but limits history. Pagefold costs about the same as Notary."
+      },
+      "students": {
+        "q": "AI note-taking app for students",
+        "answer": "Notary has the most mature AI assistant. Quillbase offers an education discount. Inkline summarizes recorded lectures, though its AI is still in beta."
+      },
+      "offline": {
+        "q": "Which note-taking app works offline?",
+        "answer": "Pagefold and Notary sync once you're back online. Quillbase stores everything locally. Inkline has it on its roadmap, but today it needs a connection."
+      },
+      "wiki": {
+        "q": "Best internal wiki for a startup",
+        "answer": "Notary is the standard for internal wikis. Pagefold adds fine-grained permissions. Inkline works well for small teams that value speed over structure."
+      }
+    },
+    "recs": [
+      {
+        "impact": "High impact",
+        "title": "Answer the “offline” question",
+        "body": "No model mentions you there, and Perplexity cites your roadmap as a gap. A clear help page about offline mode changes that answer."
+      },
+      {
+        "impact": "High impact",
+        "title": "Show up in the Reddit threads models read",
+        "body": "reddit.com is the most cited source (142 times); your site appears 64 times. Comparisons in active threads weigh more than your own blog."
+      },
+      {
+        "impact": "Medium impact",
+        "title": "Close the gap in ChatGPT",
+        "body": "It mentions you in 37% of answers, versus 51% in Claude and 56% in Perplexity. A comparison table with structured data makes you easier to cite."
+      }
+    ]
+  },
+  "anatomy": {
+    "metaDescription": "An interactive essay on how an AI assistant turns a question into an answer, and why some brands make it in and others vanish.",
+    "kicker": "Lab · Interactive essay",
+    "title": "Anatomy of an answer",
+    "dek": "What happens between the moment you ask an AI a question and the moment it names a brand. Seven steps, one scroll.",
+    "note": "The question is real; the brands, sites and answer are invented to show the process.",
+    "scroll": "Scroll",
+    "chapters": [
+      {
+        "title": "The question",
+        "text": "It starts with a sentence anyone would type. No keywords, no filters: just a person who wants to stop losing track of their money."
+      },
+      {
+        "title": "What it actually means",
+        "text": "Before searching, the model reads intent. Some of it is in the words. Some of it was never typed: you want it free, easy and current, and the model knows."
+      },
+      {
+        "title": "The search",
+        "text": "It casts a wide net. Reviews, forums, listicles, brand pages, even a recipe blog that happened to say \"track your spending\"."
+      },
+      {
+        "title": "The cut",
+        "text": "Most of it goes. Too old, too thin, a copy of something else, an ad, off topic. Out of 24 sources, five survive."
+      },
+      {
+        "title": "The reading",
+        "text": "From what survives it doesn't take whole pages. It takes sentences: the specific claims it can stand behind."
+      },
+      {
+        "title": "The answer",
+        "text": "Then it writes. Every claim leans on a source. Hover or tap a citation to see the exact sentence it came from."
+      },
+      {
+        "title": "Who made it",
+        "text": "The answer names three brands, in order. The rest were out there, mentioned again and again, and still didn't make it."
+      }
+    ],
+    "sources": "sources",
+    "survive": "{n} of {total} survive",
+    "implicit": "implicit",
+    "reasons": {
+      "old": "Outdated",
+      "thin": "Too thin",
+      "dup": "Duplicate",
+      "ad": "Brand page",
+      "off": "Off topic"
+    },
+    "answerLabel": "Answer",
+    "citeLabel": "Source {n}",
+    "table": {
+      "brand": "Brand",
+      "found": "Mentioned in",
+      "cited": "Survived",
+      "position": "In the answer"
+    },
+    "notNamed": "Not named",
+    "insight": "{brand} showed up in {found} sources and was never named. Being mentioned isn't enough: the sources that mention you have to survive the cut.",
+    "goTo": "Go to step {n}: {title}"
+  },
+  "pitstop": {
+    "metaDescription": "Pitstop: a maintenance log for cars, motorcycles and trucks that tells you what's due next. Your data stays on your device.",
+    "kicker": "Lab · App",
+    "title": "Pitstop",
+    "intro": "A maintenance log for your car, motorcycle or truck. Log what was done and it tells you what's next: oil, tires, balance and alignment, brakes and tune-ups.",
+    "badge": "Saved on this device",
+    "sampleNote": "You're looking at a sample garage.",
+    "startFresh": "Start with my vehicle",
+    "loadSample": "Load sample",
+    "garage": "Garage",
+    "addVehicle": "Add vehicle",
+    "kinds": {
+      "car": "Car",
+      "moto": "Motorcycle",
+      "truck": "Truck"
+    },
+    "zones": {
+      "engine": "Engine",
+      "wheels": "Wheels",
+      "brakes": "Brakes",
+      "battery": "Battery"
+    },
+    "odometer": "Odometer",
+    "updateKm": "Update",
+    "kmLower": "Can't be lower than {km}.",
+    "kmLabel": "New odometer reading",
+    "summary": "Overdue: {overdue} · Due soon: {soon}",
+    "allGood": "All good. Nothing due soon.",
+    "upcomingTitle": "Up next",
+    "states": {
+      "ok": "On track",
+      "soon": "Due soon",
+      "overdue": "Overdue"
+    },
+    "dueIn": "In {x}",
+    "overBy": "{x} late",
+    "lastDone": "Last: {date} · {km}",
+    "never": "No record yet",
+    "logIt": "Log it",
+    "types": {
+      "oil": "Oil change",
+      "rotation": "Tire rotation",
+      "alignment": "Balance & alignment",
+      "brakes": "Brakes",
+      "tires": "New tires",
+      "battery": "Battery",
+      "tune": "Tune-up"
+    },
+    "historyTitle": "History",
+    "historyEmpty": "Nothing logged yet. Your services will show up here.",
+    "remove": "Remove",
+    "removed": "Service removed",
+    "undo": "Undo",
+    "close": "Close",
+    "log": {
+      "title": "Log a service",
+      "type": "What was done",
+      "date": "Date",
+      "km": "Odometer",
+      "cost": "Cost",
+      "shop": "Shop",
+      "note": "Notes",
+      "save": "Save",
+      "cancel": "Cancel",
+      "kmError": "Enter the odometer reading.",
+      "dateError": "Pick a date.",
+      "saved": "Service saved"
+    },
+    "vehicle": {
+      "title": "Add a vehicle",
+      "kind": "Type",
+      "name": "Name",
+      "namePlaceholder": "e.g. Corolla",
+      "plate": "Plate",
+      "km": "Current odometer",
+      "save": "Add vehicle",
+      "nameError": "Give it a name.",
+      "kmError": "Enter the odometer reading.",
+      "added": "Vehicle added"
+    },
+    "reminders": {
+      "off": "Turn on reminders",
+      "on": "Reminders on",
+      "blocked": "Reminders blocked in the browser",
+      "overdue": "Overdue. Time to book it.",
+      "soon": "Due soon."
+    }
+  },
+  "lab": {
+    "items": {
+      "anatomy": {
+        "title": "Anatomy of an answer",
+        "summary": "An interactive essay on how an AI turns a question into an answer, and which brands make it in.",
+        "tags": "Scrollytelling · editorial · motion"
+      },
+      "pitstop": {
+        "title": "Pitstop",
+        "summary": "A maintenance log for cars, motorcycles and trucks that works out what's due next. Real interactions, data saved on your device.",
+        "tags": "Motion · dialogs · local storage"
+      },
+      "radar": {
+        "title": "Radar",
+        "summary": "A dashboard concept for answer engine optimization: how often AI assistants mention a brand, who outranks it, and what to do next. Illustrative data.",
+        "tags": "SVG charts · Motion · a11y"
+      },
+      "wordmark": {
+        "title": "Name in tetrominoes",
+        "summary": "The wordmark on my home page, built from real Tetris pieces: a tiling solver, a CSS-only animation and four directions explored.",
+        "tags": "Tiling solver · CSS animation"
+      },
+      "play": {
+        "title": "Insert Coin",
+        "summary": "A playable Tetris in React. A pure reducer runs the rules, the board is plain DOM, and it works with a keyboard or on-screen controls.",
+        "tags": "React · useReducer · touch"
+      }
+    },
+    "wordmark": {
+      "metaDescription": "How the Tetris wordmark on carlosgorrin.com was built: a block font, an exact-cover tiling solver and a CSS-only animation.",
+      "intro": "The name on my home page is built from real Tetris pieces. Every letter is an exact tiling: no empty cells, no cut pieces.",
+      "sections": [
+        {
+          "title": "A long-running idea",
+          "text": [
+            "This isn't a weekend project. I've been coming back to this idea for years: first drawn by hand on paper, block by block; then as CSS animations; later with JavaScript.",
+            "Every version taught me something the next one kept. This is the latest one."
+          ]
+        },
+        {
+          "title": "The font",
+          "text": [
+            "I drew a block font on a 10-row grid with 2-cell strokes. Tetrominoes can only fill a shape whose cell count is a multiple of four, so each letter went through a few versions until the numbers worked.",
+            "The G was the stubborn one. It only became tileable once I bevelled its top-right and bottom-right corners, which also made it read better."
+          ]
+        },
+        {
+          "title": "The solver",
+          "text": [
+            "A small exact-cover backtracking solver fills each letter. It always takes the first empty cell in reading order and tries every orientation of every piece that fits there.",
+            "It tries the O last, so letters don't fill up with squares, and a seeded random order keeps the layout varied but identical on every build. A test checks that every letter tiles exactly with several seeds."
+          ]
+        },
+        {
+          "title": "The animation",
+          "text": [
+            "Pieces drop in from the bottom row up, like a game being played, and a single line-clear sweep closes the sequence.",
+            "It's all CSS. Each piece gets its position and delay through custom properties, and the hover uses the independent translate property, so it never fights the drop animation. With reduced motion on, the name simply appears."
+          ]
+        },
+        {
+          "title": "Picking a direction",
+          "text": [
+            "I tried four treatments, from full colour to a single outline. The colourful one read as a game; a portfolio needed something quieter.",
+            "I went with Lean: one outline per letter, with the pieces revealed only on hover. The idea is still there for anyone who looks closer."
+          ]
+        },
+        {
+          "title": "A browser lesson",
+          "text": [
+            "The first version sized the cells with container query units. In one browser that invalidated the whole size calculation and the name collapsed to a dot. Viewport units inside min() gave the same fit with wider support."
+          ]
+        }
+      ],
+      "variantsTitle": "The four directions",
+      "variantsNote": "Hover over a piece to see its original colour. Each one can be replayed.",
+      "replay": "Replay",
+      "chosen": "chosen",
+      "variants": {
+        "mono": {
+          "name": "A · Mono",
+          "note": "Four shades of white separate the pieces."
+        },
+        "grey": {
+          "name": "B · Greyscale",
+          "note": "One grey per piece type (I, O, T, S, Z, J, L). More texture, just as quiet."
+        },
+        "ghost": {
+          "name": "C · Ghost",
+          "note": "Outline only, like the ghost piece in Tetris. More technical and lighter."
+        },
+        "lean": {
+          "name": "D · Lean",
+          "note": "One line per letter; the pieces only show on hover. A short, soft entrance with no flash."
+        }
+      }
+    }
   }
 }
