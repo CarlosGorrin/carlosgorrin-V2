@@ -278,7 +278,6 @@
   "work": {
     "scene": "Scene",
     "role": "Role",
-    "credits": "Credits",
     "platform": "Platform",
     "stack": "Stack",
     "website": "Website",

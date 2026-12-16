@@ -7,7 +7,7 @@ import ClearLink from './ClearLink'
 // Same card language as the work board, so Lab reads as part of the same system.
 export default function LabCards({ lang, t }: { lang: Locale; t: Dict['lab'] }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-6 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
       {labItems.map(item => {
         const c = t.items[item.id]
         const href = `/${lang}${item.path}`

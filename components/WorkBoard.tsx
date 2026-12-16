@@ -23,7 +23,7 @@ export default function WorkBoard({ lang, groups, projects }: Props) {
           <h3 id={`group-${g.id}`} className="mb-4 font-mono text-sm text-fg">
             {g.title}
           </h3>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-6 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
             {projects
               .filter(p => p.group === g.id)
               .map(p => {

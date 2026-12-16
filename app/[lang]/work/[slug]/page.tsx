@@ -43,10 +43,6 @@ function Details({ p, t }: { p: Project; t: T }) {
         ))}
       </div>
       <dl className="space-y-4 border-l border-line pl-6 font-mono text-sm">
-        <div>
-          <dt className="text-xs tracking-widest text-muted uppercase">{t.credits}</dt>
-          <dd>Carlos Gorrin</dd>
-        </div>
         {p.role && (
           <div>
             <dt className="text-xs tracking-widest text-muted uppercase">{t.role}</dt>
