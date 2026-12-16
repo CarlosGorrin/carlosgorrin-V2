@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { JetBrains_Mono, Space_Grotesk } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
@@ -8,6 +8,9 @@ import '../globals.css'
 
 const display = Space_Grotesk({ variable: '--font-display', subsets: ['latin'] })
 const code = JetBrains_Mono({ variable: '--font-code', subsets: ['latin'] })
+
+// Android shrinks the page when the keyboard opens, so the terminal's dvh height follows it.
+export const viewport: Viewport = { interactiveWidget: 'resizes-content' }
 
 export function generateStaticParams() {
   return locales.map(lang => ({ lang }))

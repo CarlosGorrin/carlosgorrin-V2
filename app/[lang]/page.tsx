@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
+import CenterActive from '@/components/CenterActive'
 import LabCards from '@/components/LabCards'
 import StackName from '@/components/StackName'
 import WorkBoard from '@/components/WorkBoard'
@@ -52,6 +53,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           </h3>
           <LabCards lang={lang} t={t.lab} />
         </section>
+        <CenterActive />
       </section>
 
       <section aria-labelledby="intro" className="reveal grid gap-6 md:grid-cols-[12rem_1fr]">

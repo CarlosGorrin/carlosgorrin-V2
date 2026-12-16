@@ -22,6 +22,8 @@ export default function Terminal({ lang, t, groups, projects, stack, links }: Pr
   const [input, setInput] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
   const endRef = useRef<HTMLDivElement>(null)
+  // iOS keeps fixed overlays full height under the keyboard; size the overlay to what is actually visible.
+  const [visible, setVisible] = useState<{ top: number; height: number } | null>(null)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -38,6 +40,19 @@ export default function Terminal({ lang, t, groups, projects, stack, links }: Pr
 
   useEffect(() => {
     if (open) inputRef.current?.focus()
+  }, [open])
+
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!open || !vv) return
+    const fit = () => setVisible({ top: vv.offsetTop, height: vv.height })
+    fit()
+    vv.addEventListener('resize', fit)
+    vv.addEventListener('scroll', fit)
+    return () => {
+      vv.removeEventListener('resize', fit)
+      vv.removeEventListener('scroll', fit)
+    }
   }, [open])
 
   // Braces matter: newer browsers return a Promise from scrollIntoView, which React would treat as a cleanup.
@@ -105,12 +120,13 @@ export default function Terminal({ lang, t, groups, projects, stack, links }: Pr
           role="dialog"
           aria-modal="true"
           aria-label={t.label}
-          className="fixed inset-0 z-[60] flex items-end bg-black/60 p-4 backdrop-blur-sm sm:items-center sm:justify-center"
+          className="fixed inset-x-0 top-0 z-[60] flex h-dvh items-end bg-black/60 p-4 backdrop-blur-sm sm:items-center sm:justify-center"
+          style={visible ? { top: visible.top, height: visible.height } : undefined}
           onClick={() => setOpen(false)}
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="flex h-[70vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-line bg-[#07070a] font-mono text-sm shadow-2xl"
+            className="flex h-[60dvh] max-h-full w-full max-w-2xl sm:h-[70dvh] flex-col overflow-hidden rounded-lg border border-line bg-[#07070a] font-mono text-sm shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-line px-3 py-2 text-xs text-muted">
               <span>guest@carlosgorrin: ~</span>

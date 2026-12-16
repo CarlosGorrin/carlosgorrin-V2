@@ -34,8 +34,9 @@ export default function WorkBoard({ lang, groups, projects }: Props) {
                     <Link
                       href={href}
                       onClick={e => open(e, href, p.slug)}
+                      data-card
                       style={{ '--c': color } as React.CSSProperties}
-                      className={`group relative block h-full overflow-hidden rounded-md border-2 border-[var(--c)]/40 bg-panel transition hover:-translate-y-1 hover:border-[var(--c)] hover:shadow-[0_0_28px_-4px_var(--c)] ${clearing === p.slug ? 'clearing' : ''}`}
+                      className={`group relative block h-full overflow-hidden rounded-md border-2 border-[var(--c)]/40 bg-panel transition hover:-translate-y-1 hover:border-[var(--c)] hover:shadow-[0_0_28px_-4px_var(--c)] data-active:-translate-y-1 data-active:border-[var(--c)] data-active:shadow-[0_0_28px_-4px_var(--c)] motion-reduce:transition-none ${clearing === p.slug ? 'clearing' : ''}`}
                     >
                       <Image
                         src={`/images/work/${p.slug}_preview.png`}
@@ -43,7 +44,7 @@ export default function WorkBoard({ lang, groups, projects }: Props) {
                         width={720}
                         height={378}
                         sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
-                        className="aspect-[720/378] w-full object-cover opacity-60 grayscale transition duration-500 group-hover:opacity-100 group-hover:grayscale-0"
+                        className="aspect-[720/378] w-full object-cover opacity-60 grayscale transition duration-500 group-hover:opacity-100 group-hover:grayscale-0 group-data-active:opacity-100 group-data-active:grayscale-0 motion-reduce:transition-none"
                       />
                       <div className="space-y-1 p-4">
                         <div className="flex items-center justify-between gap-2">

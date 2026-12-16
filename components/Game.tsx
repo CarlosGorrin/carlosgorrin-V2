@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useReducer, useSyncExternalStore } from 'react'
+import { useEffect, useReducer, useRef, useSyncExternalStore } from 'react'
 import { PIECES, W, initialState, levelOf, randomType, reducer, speedOf } from '@/lib/tetris.mjs'
 import PieceIcon from './PieceIcon'
 import type { Dict, Piece } from '@/lib/content'
@@ -42,6 +42,19 @@ export default function Game({ t }: { t: Dict['play'] }) {
   const act = (type: string) => dispatch({ type, next: randomType(), first: randomType() })
   const level = levelOf(state.lines)
 
+  // Touch buttons repeat while held, like a keyboard key.
+  const hold = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const release = () => {
+    clearTimeout(hold.current)
+    clearInterval(hold.current)
+  }
+  const press = (type: string) => {
+    release()
+    act(type)
+    if (type === 'left' || type === 'right' || type === 'down') hold.current = setTimeout(() => (hold.current = setInterval(() => act(type), 50)), 170)
+  }
+  useEffect(() => release, [])
+
   useEffect(() => {
     if (state.score > saved) saveBest(state.score)
   }, [state.score, saved])
@@ -72,11 +85,12 @@ export default function Game({ t }: { t: Dict['play'] }) {
   )
 
   return (
-    <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:justify-center">
+    <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start sm:justify-center sm:gap-6">
       <div className="relative">
         <div
-          className="grid gap-px rounded border-2 border-line bg-line/40 p-px"
-          style={{ gridTemplateColumns: `repeat(${W}, var(--sq))`, '--sq': 'min(6vw, 3.4vh, 26px)' } as React.CSSProperties}
+          // On phones the board scales to the height left after the nav, heading, controls and stats, so all fit in one screen.
+          className="grid gap-px rounded border-2 border-line bg-line/40 p-px [--sq:min(6vw,calc((100svh-19.5rem)/20),26px)] sm:[--sq:min(6vw,3.4vh,26px)]"
+          style={{ gridTemplateColumns: `repeat(${W}, var(--sq))` }}
           role="img"
           aria-label={fill(t.board, { score: state.score, level })}
         >
@@ -101,27 +115,30 @@ export default function Game({ t }: { t: Dict['play'] }) {
         )}
       </div>
 
-      <div className="flex w-full max-w-xs flex-col gap-4 font-mono text-sm">
-        <dl className="grid grid-cols-2 gap-2 rounded border border-line bg-panel p-4">
-          <dt className="text-muted">{t.score}</dt>
-          <dd className="text-right">{state.score}</dd>
-          <dt className="text-muted">{t.best}</dt>
-          <dd className="text-right text-accent">{best}</dd>
-          <dt className="text-muted">{t.lines}</dt>
-          <dd className="text-right">{state.lines}</dd>
-          <dt className="text-muted">{t.level}</dt>
-          <dd className="text-right">{level}</dd>
-          <dt className="text-muted">{t.next}</dt>
-          <dd className="text-right">
-            <PieceIcon piece={state.next as Piece} size={10} />
-          </dd>
+      <div className="flex w-full max-w-sm flex-col gap-3 font-mono text-sm sm:max-w-xs sm:gap-4">
+        {/* Phones: one compact row under the controls. Desktop: label left, value right. */}
+        <dl className="order-2 grid grid-cols-5 gap-1 rounded border border-line bg-panel p-2 text-center text-xs sm:order-none sm:grid-cols-1 sm:gap-2 sm:p-4 sm:text-left sm:text-sm">
+          {(
+            [
+              [t.score, state.score],
+              [t.best, best, 'text-accent'],
+              [t.lines, state.lines],
+              [t.level, level],
+              [t.next, <PieceIcon key="next" piece={state.next as Piece} size={10} />]
+            ] as const
+          ).map(([label, value, tone]) => (
+            <div key={label} className="flex flex-col items-center gap-0.5 sm:flex-row sm:justify-between">
+              <dt className="truncate text-muted">{label}</dt>
+              <dd className={tone}>{value}</dd>
+            </div>
+          ))}
         </dl>
         <p className="hidden text-muted sm:block">
           {t.keys[0]}
           <br />
           {t.keys[1]}
         </p>
-        <div className="grid grid-cols-5 gap-2 sm:hidden">
+        <div className="order-1 grid grid-cols-5 gap-2 sm:hidden">
           {[
             ['left', '◀', t.moveLeft],
             ['rotate', '⟳', t.rotate],
@@ -131,15 +148,24 @@ export default function Game({ t }: { t: Dict['play'] }) {
           ].map(([type, label, name]) => (
             <button
               key={type}
-              onClick={() => act(type)}
+              // Touch acts on press (and repeats while held); onClick only covers keyboard activation.
+              onPointerDown={e => {
+                e.preventDefault()
+                press(type)
+              }}
+              onPointerUp={release}
+              onPointerLeave={release}
+              onPointerCancel={release}
+              onClick={e => e.detail === 0 && act(type)}
+              onContextMenu={e => e.preventDefault()}
               aria-label={name}
-              className="rounded border border-line bg-panel py-3 text-lg active:bg-line"
+              className="h-14 touch-manipulation rounded border border-line bg-panel text-xl select-none active:bg-line"
             >
               {label}
             </button>
           ))}
         </div>
-        <button onClick={() => act('pause')} className="text-muted underline-offset-4 hover:underline sm:hidden">
+        <button onClick={() => act('pause')} className="order-3 text-muted underline-offset-4 hover:underline sm:hidden">
           {t.pause}
         </button>
       </div>

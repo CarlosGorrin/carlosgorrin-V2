@@ -105,7 +105,7 @@ function Reel({ p, t }: { p: Project; t: T }) {
 
 export default function CaseStudy(props: PageProps<'/[lang]/work/[slug]'>) {
   return (
-    <Suspense fallback={<div className="-mt-16 min-h-[70dvh] bg-black" />}>
+    <Suspense fallback={<div className="-mt-16 min-h-[50dvh] bg-black sm:min-h-[70dvh]" />}>
       <Scene params={props.params} />
     </Suspense>
   )
@@ -131,8 +131,8 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
 
   return (
     <article className="grain">
-      <header className="letterbox relative -mt-16 flex min-h-[70dvh] items-center overflow-hidden bg-black">
-        <div className="mx-auto w-full max-w-5xl px-4 py-24">
+      <header className="letterbox relative -mt-16 flex items-center overflow-hidden bg-black sm:min-h-[70dvh]">
+        <div className="mx-auto w-full max-w-5xl px-4 pt-24 pb-12 sm:py-24">
           <p className="mb-6 flex items-center gap-3 font-mono text-xs tracking-[0.3em] text-muted uppercase">
             {/* Back to this project's card on the board; the label only shows as a tooltip. */}
             <Link
@@ -157,11 +157,11 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
             {p.title}
           </h1>
           <p className="mt-4 font-mono text-sm text-muted">{p.year}</p>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-fg/90 sm:text-xl">{p.summary}</p>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg/90 sm:mt-8 sm:text-xl">{p.summary}</p>
         </div>
       </header>
 
-      <div className="mx-auto max-w-5xl space-y-16 px-4 py-16">
+      <div className="mx-auto max-w-5xl space-y-16 px-4 pt-8 pb-16 sm:py-16">
         {p.parts ? (
           <>
             <div className="reveal space-y-4 text-base leading-relaxed sm:text-lg">
