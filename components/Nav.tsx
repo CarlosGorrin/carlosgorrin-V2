@@ -32,19 +32,12 @@ function Mark() {
   )
 }
 
-export default function Nav({ lang, locales, t }: { lang: Locale; locales: Locale[]; t: Dict['nav'] }) {
+export default function Nav({ lang, locales, t }: { lang: Locale; locales: readonly Locale[]; t: Dict['nav'] }) {
   const path = usePathname()
   const rest = path.slice(lang.length + 1) // path without the /<lang> prefix
   const home = rest === ''
   // Scroll-spy: on the home, Work counts as current while its section crosses the middle of the screen.
-  const [inWork, setInWork] = useState(false)
-  useEffect(() => {
-    const work = home && document.getElementById('work')
-    if (!work) return
-    const io = new IntersectionObserver(([e]) => setInWork(e.isIntersecting), { rootMargin: '-50% 0px -50% 0px' })
-    io.observe(work)
-    return () => io.disconnect()
-  }, [home])
+  const inWork = useInView(home && 'work', '-50% 0px -50% 0px', false)
   // 'page' for a case study, 'location' for the section in view on the home.
   const items = [
     { href: `/${lang}#work`, label: t.work, current: rest.startsWith('/work') || rest.startsWith('/lab') ? 'page' : home && inWork ? 'location' : undefined },
@@ -58,14 +51,7 @@ export default function Nav({ lang, locales, t }: { lang: Locale; locales: Local
     return () => removeEventListener('scroll', onScroll)
   }, [])
   // On the home the hero wordmark is the name; the nav shows it only once that has scrolled under the bar.
-  const [heroVisible, setHeroVisible] = useState(true)
-  useEffect(() => {
-    const hero = home && document.getElementById('hero-name')
-    if (!hero) return
-    const io = new IntersectionObserver(([e]) => setHeroVisible(e.isIntersecting), { rootMargin: '-56px 0px 0px 0px' })
-    io.observe(hero)
-    return () => io.disconnect()
-  }, [home])
+  const heroVisible = useInView(home && 'hero-name', '-56px 0px 0px 0px', true)
   const showName = !home || !heroVisible
   // Off the home the mark goes home; on the home it goes back to the top, and says nothing when already there.
   const tip = !home ? t.home : atTop ? null : t.top
@@ -133,4 +119,17 @@ export default function Nav({ lang, locales, t }: { lang: Locale; locales: Local
       </nav>
     </header>
   )
+}
+
+// Whether the element with this id crosses the viewport shrunk by rootMargin; `initial` until it has been measured.
+function useInView(id: string | false, rootMargin: string, initial: boolean) {
+  const [inView, setInView] = useState(initial)
+  useEffect(() => {
+    const el = id && document.getElementById(id)
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [id, rootMargin])
+  return inView
 }

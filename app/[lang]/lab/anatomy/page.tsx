@@ -1,24 +1,16 @@
-import type { Metadata } from 'next'
 import { Instrument_Serif, Newsreader } from 'next/font/google'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import { getDict, hasLocale } from '@/lib/content'
+import { getDict, labMetadata, pageLocale } from '@/lib/content'
 import Anatomy from './Anatomy'
 import './anatomy.css'
 
 const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-an-serif' })
 const text = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-an-text' })
 
-export async function generateMetadata({ params }: PageProps<'/[lang]/lab/anatomy'>): Promise<Metadata> {
-  const { lang } = await params
-  if (!hasLocale(lang)) return {}
-  const t = getDict(lang).anatomy
-  return { title: `${t.title} · Lab`, description: t.metaDescription }
-}
+export const generateMetadata = ({ params }: PageProps<'/[lang]/lab/anatomy'>) => labMetadata(params, d => d.anatomy)
 
 export default async function AnatomyLab({ params }: PageProps<'/[lang]/lab/anatomy'>) {
-  const { lang } = await params
-  if (!hasLocale(lang)) notFound()
+  const lang = await pageLocale(params)
   const t = getDict(lang).anatomy
   return (
     <div className={`anatomy ${serif.variable} ${text.variable}`}>

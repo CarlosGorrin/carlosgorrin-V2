@@ -1,13 +1,32 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import en from '@/content/en.json'
 import es from '@/content/es.json'
+import { compilations, locales, type Locale } from './site'
+
+export { locales, type Locale }
 
 // All copy lives in content/<locale>.json; this file holds what doesn't change between languages.
-const dicts = { en, es }
-export type Locale = keyof typeof dicts
 export type Dict = typeof en
-export const locales = Object.keys(dicts) as Locale[]
-export const hasLocale = (l: string): l is Locale => l in dicts
+const dicts: Record<Locale, Dict> = { en, es }
+export const hasLocale = (l: string): l is Locale => (locales as readonly string[]).includes(l)
 export const getDict = (l: Locale): Dict => dicts[l]
+
+// For pages under /[lang]: the validated locale, or a 404.
+export async function pageLocale(params: Promise<{ lang: string }>): Promise<Locale> {
+  const { lang } = await params
+  if (!hasLocale(lang)) notFound()
+  return lang
+}
+
+// Lab pages are titled "<experiment> · Lab" in the reader's language.
+export async function labMetadata(params: Promise<{ lang: string }>, pick: (d: Dict) => { title: string; metaDescription: string }): Promise<Metadata> {
+  const { lang } = await params
+  if (!hasLocale(lang)) return {}
+  const d = getDict(lang)
+  const t = pick(d)
+  return { title: `${t.title} · ${d.groups.lab}`, description: t.metaDescription }
+}
 
 export type Piece = 'I' | 'O' | 'T' | 'S' | 'Z' | 'J' | 'L'
 export type Img = { src: string; w: number; h: number }
@@ -204,7 +223,7 @@ const base: ProjectBase[] = [
     group: 'solo',
     piece: 'S',
     reel: [],
-    parts: ['pippo', 'kft', 'dumau', 'kinema']
+    parts: compilations.beginnings
   },
   {
     slug: 'pippo',

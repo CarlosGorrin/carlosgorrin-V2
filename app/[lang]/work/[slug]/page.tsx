@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Suspense } from 'react'
-import { notFound, redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import PieceIcon from '@/components/PieceIcon'
 import { getBoardProjects, getDict, getProjects, hasLocale, locales, type Dict, type Img, type Project } from '@/lib/content'
@@ -115,12 +115,9 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
   const labTitle = getDict(lang).groups.lab
   const all = getProjects(lang)
   const projects = getBoardProjects(lang)
-  const own = all.find(p => p.slug === slug)
-  if (!own) notFound()
-  // Projects folded into a compilation keep their old URL working: send them to their spot on its page.
-  const home = all.find(c => c.parts?.includes(slug))
-  if (home) redirect(`/${lang}/work/${home.slug}#${slug}`)
-  const i = projects.indexOf(projects.find(p => p.slug === slug)!)
+  // Only board projects have a page; folded-in ones are redirected to their compilation by next.config.ts.
+  const i = projects.findIndex(p => p.slug === slug)
+  if (i < 0) notFound()
   const p = projects[i]
   const prev = projects[(i - 1 + projects.length) % projects.length]
   // The last scene hands off to the Lab instead of looping back to the first.

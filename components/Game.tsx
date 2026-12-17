@@ -1,28 +1,14 @@
 'use client'
 
 import { useEffect, useReducer, useRef, useSyncExternalStore } from 'react'
+import { localStore } from '@/lib/localStore.mjs'
 import { PIECES, W, initialState, levelOf, randomType, reducer, speedOf } from '@/lib/tetris.mjs'
 import PieceIcon from './PieceIcon'
 import type { Dict, Piece } from '@/lib/content'
 import { fill } from '@/lib/fill'
 
 // shortcut: best score lives in this browser only; a global leaderboard needs a backend (e.g. a DB + API route).
-const BEST_KEY = 'cg-tetris-best'
-const listeners = new Set<() => void>()
-const subscribe = (l: () => void) => (listeners.add(l), () => void listeners.delete(l))
-const readBest = () => {
-  try {
-    return Number(localStorage.getItem(BEST_KEY)) || 0
-  } catch {
-    return 0
-  }
-}
-const saveBest = (n: number) => {
-  try {
-    localStorage.setItem(BEST_KEY, String(n))
-  } catch {}
-  listeners.forEach(l => l())
-}
+const bestScore = localStore<number>('cg-tetris-best', () => 0, v => typeof v === 'number')
 
 const KEYS: Record<string, string> = {
   ArrowLeft: 'left',
@@ -37,7 +23,7 @@ const KEYS: Record<string, string> = {
 export default function Game({ t }: { t: Dict['play'] }) {
   // Fixed opening pieces so the server render matches the client; later pieces are random.
   const [state, dispatch] = useReducer(reducer, null, () => initialState('T', 'I'))
-  const saved = useSyncExternalStore(subscribe, readBest, () => 0)
+  const saved = useSyncExternalStore(bestScore.subscribe, bestScore.read, () => 0)
   const best = Math.max(saved, state.score)
   const act = (type: string) => dispatch({ type, next: randomType(), first: randomType() })
   const level = levelOf(state.lines)
@@ -56,7 +42,7 @@ export default function Game({ t }: { t: Dict['play'] }) {
   useEffect(() => release, [])
 
   useEffect(() => {
-    if (state.score > saved) saveBest(state.score)
+    if (state.score > saved) bestScore.set(() => state.score)
   }, [state.score, saved])
 
   useEffect(() => {

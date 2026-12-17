@@ -1,0 +1,42 @@
+import Image from 'next/image'
+import type { Piece } from '@/lib/content'
+import { PIECES } from '@/lib/tetris.mjs'
+import ClearLink from './ClearLink'
+import PieceIcon from './PieceIcon'
+
+type Props = { id: string; href: string; image: string; piece: Piece; title: string; meta: string; summary: string }
+
+// The board's card, shared by Work and Lab: a grey preview that lights up in its piece's colour on hover,
+// or at the centre of a touch screen (data-active, set by CenterActive).
+export default function Card({ id, href, image, piece, title, meta, summary }: Props) {
+  return (
+    <li id={id} className="reveal scroll-mt-24">
+      <ClearLink
+        href={href}
+        data-card
+        style={{ '--c': PIECES[piece].color } as React.CSSProperties}
+        className="group relative block h-full overflow-hidden rounded-md border-2 border-[var(--c)]/40 bg-panel transition hover:-translate-y-1 hover:border-[var(--c)] hover:shadow-[0_0_28px_-4px_var(--c)] data-active:-translate-y-1 data-active:border-[var(--c)] data-active:shadow-[0_0_28px_-4px_var(--c)] motion-reduce:transition-none"
+      >
+        <Image
+          src={image}
+          alt=""
+          width={720}
+          height={378}
+          sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+          className="aspect-[720/378] w-full object-cover opacity-60 grayscale transition duration-500 group-hover:opacity-100 group-hover:grayscale-0 group-data-active:opacity-100 group-data-active:grayscale-0 motion-reduce:transition-none"
+        />
+        <div className="space-y-1 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-semibold">{title}</span>
+            <PieceIcon piece={piece} size={6} />
+          </div>
+          <p className="font-mono text-xs text-muted">{meta}</p>
+          <p className="text-sm text-muted">{summary}</p>
+        </div>
+      </ClearLink>
+    </li>
+  )
+}
+
+// The grid both boards lay their cards in.
+export const cardGrid = 'grid gap-6 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3'

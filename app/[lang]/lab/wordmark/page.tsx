@@ -1,23 +1,16 @@
-import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
 import BackLink from '@/components/BackLink'
 import Replay from '@/components/Replay'
 import StackName, { type Variant } from '@/components/StackName'
-import { getDict, hasLocale } from '@/lib/content'
+import { getDict, labMetadata, pageLocale } from '@/lib/content'
 
 const VARIANTS: Variant[] = ['mono', 'grey', 'ghost', 'lean']
 const CHOSEN: Variant = 'lean'
 
-export async function generateMetadata({ params }: PageProps<'/[lang]/lab/wordmark'>): Promise<Metadata> {
-  const { lang } = await params
-  if (!hasLocale(lang)) return {}
-  const t = getDict(lang).lab
-  return { title: t.items.wordmark.title, description: t.wordmark.metaDescription }
-}
+export const generateMetadata = ({ params }: PageProps<'/[lang]/lab/wordmark'>) =>
+  labMetadata(params, d => ({ title: d.lab.items.wordmark.title, metaDescription: d.lab.wordmark.metaDescription }))
 
 export default async function Wordmark({ params }: PageProps<'/[lang]/lab/wordmark'>) {
-  const { lang } = await params
-  if (!hasLocale(lang)) notFound()
+  const lang = await pageLocale(params)
   const t = getDict(lang).lab
   const w = t.wordmark
   return (

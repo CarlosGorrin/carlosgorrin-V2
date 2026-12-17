@@ -1,6 +1,7 @@
 'use client'
 
 import { AnimatePresence, LazyMotion, MotionConfig, domMax, m } from 'motion/react'
+import { EASE, SPRING } from '@/components/ui/motion'
 import { useEffect, useMemo, useState } from 'react'
 import { Skeleton } from '@/components/ui/Skeleton'
 import type { Locale } from '@/lib/content'
@@ -74,7 +75,7 @@ export default function Pitstop({ t, lang }: { t: PitstopDict; lang: Locale }) {
                   {garage.vehicles.map(v => (
                     <button key={v.id} type="button" role="tab" aria-selected={v.id === vehicle.id} onClick={() => { setPicked(v.id); setFocus(null) }}
                       className="relative flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition active:scale-[0.97] aria-selected:text-white">
-                      {v.id === vehicle.id && <m.span layoutId="vehicle-tab" aria-hidden className="absolute inset-0 rounded-full bg-(--ps-fg)" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
+                      {v.id === vehicle.id && <m.span layoutId="vehicle-tab" aria-hidden className="absolute inset-0 rounded-full bg-(--ps-fg)" transition={SPRING} />}
                       <KindIcon kind={v.kind} className="relative size-4" />
                       <span className="relative">{v.name}</span>
                     </button>
@@ -96,7 +97,7 @@ export default function Pitstop({ t, lang }: { t: PitstopDict; lang: Locale }) {
               <AnimatePresence mode="popLayout" initial={false}>
                 <m.div key={vehicle.id} role="tabpanel" aria-label={vehicle.name}
                   initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -8, filter: 'blur(4px)' }}
-                  transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+                  transition={{ duration: 0.35, ease: EASE }}
                   className="space-y-14 pt-4">
                   <VehicleHero vehicle={vehicle} items={items} t={t} f={f} focus={focus} onFocus={setFocus}
                     onKm={km => save(g => ({ ...g, vehicles: g.vehicles.map(v => (v.id === vehicle.id ? { ...v, km } : v)) }))} />

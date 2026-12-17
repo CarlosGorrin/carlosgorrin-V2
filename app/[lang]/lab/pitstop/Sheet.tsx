@@ -2,6 +2,7 @@
 
 import { AnimatePresence, m } from 'motion/react'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { SPRING } from '@/components/ui/motion'
 import { CloseIcon } from './icons'
 
 // A native <dialog> for focus trapping, Esc and the top layer; Motion only animates what's inside,
@@ -87,7 +88,7 @@ export function Chips<T extends string>({ name, legend, options, value, onChange
         {options.map(o => (
           <label key={o.id} className="relative cursor-pointer">
             <input type="radio" name={name} value={o.id} checked={o.id === value} onChange={() => onChange(o.id)} className="peer sr-only" />
-            {o.id === value && <m.span layoutId={`${name}-chip`} aria-hidden className="absolute inset-0 rounded-full bg-(--ps-fg)" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
+            {o.id === value && <m.span layoutId={`${name}-chip`} aria-hidden className="absolute inset-0 rounded-full bg-(--ps-fg)" transition={SPRING} />}
             <span className="relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium shadow-[0_0_0_1px_var(--ps-line)] transition peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-(--ps-accent-ring-strong)">
               {o.icon}
               {o.label}

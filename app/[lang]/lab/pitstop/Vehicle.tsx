@@ -1,6 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'motion/react'
+import { EASE } from '@/components/ui/motion'
 import { useEffect } from 'react'
 import type { formatters, PitstopDict } from './format'
 import type { Item, Kind, ServiceType } from './store'
@@ -61,7 +62,6 @@ const ART: Record<Kind, Art> = {
   }
 }
 
-const EASE = [0.2, 0.8, 0.2, 1] as const
 const VIEW = { x: 8, y: 18, w: 384, h: 172 }
 const pct = (x: number, y: number) => ({ left: `${((x - VIEW.x) / VIEW.w) * 100}%`, top: `${((y - VIEW.y) / VIEW.h) * 100}%` })
 

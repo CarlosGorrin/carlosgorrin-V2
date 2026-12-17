@@ -1,13 +1,13 @@
 'use client'
 
 import { AnimatePresence, m, useReducedMotion } from 'motion/react'
+import { EASE } from '@/components/ui/motion'
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Locale } from '@/lib/content'
 import { fill } from '@/lib/fill'
 import type { AnatomyDict } from './Anatomy'
 import { ANSWER, BRANDS, CITED, INTENTS, KEYWORDS, QUESTION, SOURCES, brandReport, type Source } from './data'
 
-const EASE = [0.2, 0.8, 0.2, 1] as const
 type P = { step: number; t: AnatomyDict; lang: Locale }
 
 // Steps that share a scene morph in place (the question grows intents, the wall gets cut); new scenes cross-fade.

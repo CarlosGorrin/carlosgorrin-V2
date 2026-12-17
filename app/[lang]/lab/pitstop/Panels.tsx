@@ -1,6 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'motion/react'
+import { EASE } from '@/components/ui/motion'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { fill } from '@/lib/fill'
 import type { formatters, PitstopDict } from './format'
@@ -11,7 +12,6 @@ import { Odometer, VehicleArt, ZONE, type Focus } from './Vehicle'
 
 type F = ReturnType<typeof formatters>
 const SPRING = { type: 'spring', stiffness: 380, damping: 34 } as const
-const EASE = [0.2, 0.8, 0.2, 1] as const
 const RING = { ok: 'var(--ps-ok)', soon: 'var(--ps-soon)', overdue: 'var(--ps-late)' }
 const TEXT = { ok: 'text-(--ps-ok-text)', soon: 'text-(--ps-soon-text)', overdue: 'text-(--ps-late-text)' }
 const TINT = { ok: 'bg-(--ps-ok-tint)', soon: 'bg-(--ps-soon-tint)', overdue: 'bg-(--ps-late-tint)' }
