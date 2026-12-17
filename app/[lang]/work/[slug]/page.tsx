@@ -112,6 +112,7 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
   if (!hasLocale(lang)) notFound()
   const t = getDict(lang).work
   const back = getDict(lang).nav.work
+  const labTitle = getDict(lang).groups.lab
   const all = getProjects(lang)
   const projects = getBoardProjects(lang)
   const own = all.find(p => p.slug === slug)
@@ -122,7 +123,8 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
   const i = projects.indexOf(projects.find(p => p.slug === slug)!)
   const p = projects[i]
   const prev = projects[(i - 1 + projects.length) % projects.length]
-  const next = projects[(i + 1) % projects.length]
+  // The last scene hands off to the Lab instead of looping back to the first.
+  const next = i === projects.length - 1 ? { href: `/${lang}#lab`, title: labTitle } : { href: `/${lang}/work/${projects[i + 1].slug}`, title: projects[i + 1].title }
   const color = PIECES[p.piece].color
 
   return (
@@ -204,7 +206,7 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
             <span className="text-muted">{t.prev}</span>
             <span className="mt-1 block text-fg">{prev.title}</span>
           </Link>
-          <Link href={`/${lang}/work/${next.slug}`} className="rounded border border-line p-4 text-right hover:border-accent">
+          <Link href={next.href} className="rounded border border-line p-4 text-right hover:border-accent">
             <span className="text-muted">{t.next}</span>
             <span className="mt-1 block text-fg">{next.title}</span>
           </Link>

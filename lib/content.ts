@@ -74,7 +74,7 @@ const base: ProjectBase[] = [
     piece: 'T',
     website: 'https://hb.hipotecario.com.ar/hb/',
     platform: 'Web',
-    stack: 'Angular, TypeScript, JavaScript, RxJS, HTML, CSS, SCSS, Material, REST APIs, Bootstrap, Spring Boot',
+    stack: 'Angular, TypeScript, JavaScript, RxJS, HTML, CSS, SCSS, Material, REST APIs, Bootstrap, Java, Spring Boot',
     reel: [
       img('homebanking_01', 2880, 1578),
       img('homebanking_06', 1524, 873),

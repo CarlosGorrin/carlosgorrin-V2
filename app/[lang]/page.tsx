@@ -47,7 +47,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <p className="mt-2 mb-8 text-muted">{t.home.boardNote}</p>
         <WorkBoard lang={lang} groups={groups.map(g => ({ ...g, title: t.groups[g.id] }))} projects={board} />
         {/* Lab is Work's third group; same heading as the board's groups. */}
-        <section aria-labelledby="group-lab" className="mt-12">
+        <section id="lab" aria-labelledby="group-lab" className="mt-12 scroll-mt-20">
           <h3 id="group-lab" className="mb-4 font-mono text-sm text-fg">
             {t.groups.lab}
           </h3>
