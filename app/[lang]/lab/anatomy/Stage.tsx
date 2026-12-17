@@ -3,7 +3,7 @@
 import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { EASE } from '@/components/ui/motion'
 import { useEffect, useState, type ReactNode } from 'react'
-import type { Locale } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
 import { fill } from '@/lib/fill'
 import type { AnatomyDict } from './Anatomy'
 import { ANSWER, BRANDS, CITED, INTENTS, KEYWORDS, QUESTION, SOURCES, brandReport, type Source } from './data'

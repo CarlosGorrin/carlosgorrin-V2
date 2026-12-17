@@ -1,6 +1,7 @@
 import { Instrument_Serif, Newsreader } from 'next/font/google'
 import Link from 'next/link'
-import { getDict, labMetadata, pageLocale } from '@/lib/content'
+import { getDict, pageLocale } from '@/lib/i18n'
+import { labMetadata } from '@/components/LabShell'
 import Anatomy from './Anatomy'
 import './anatomy.css'
 

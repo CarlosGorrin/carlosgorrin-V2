@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { lang as getLang } from 'next/root-params'
-import { getDict, hasLocale, locales } from '@/lib/content'
+import { getDict, hasLocale, locales } from '@/lib/i18n'
 
 export default async function NotFound() {
   const raw = await getLang()

@@ -1,5 +1,6 @@
+import type { Metadata } from 'next'
 import BackLink from './BackLink'
-import { getDict, type Locale } from '@/lib/content'
+import { getDict, hasLocale, type Dict, type Locale } from '@/lib/i18n'
 
 type Props = { lang: Locale; id: string; t: { title: string; intro: string; badge: string }; children: React.ReactNode }
 
@@ -18,4 +19,13 @@ export default function LabShell({ lang, id, t, children }: Props) {
       {children}
     </div>
   )
+}
+
+// Lab pages are titled "<experiment> · Lab" in the reader's language.
+export async function labMetadata(params: Promise<{ lang: string }>, pick: (d: Dict) => { title: string; metaDescription: string }): Promise<Metadata> {
+  const { lang } = await params
+  if (!hasLocale(lang)) return {}
+  const d = getDict(lang)
+  const t = pick(d)
+  return { title: `${t.title} · ${d.groups.lab}`, description: t.metaDescription }
 }

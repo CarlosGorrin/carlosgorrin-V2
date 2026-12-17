@@ -1,7 +1,8 @@
 import BackLink from '@/components/BackLink'
 import Replay from '@/components/Replay'
 import StackName, { type Variant } from '@/components/StackName'
-import { getDict, labMetadata, pageLocale } from '@/lib/content'
+import { getDict, pageLocale } from '@/lib/i18n'
+import { labMetadata } from '@/components/LabShell'
 
 const VARIANTS: Variant[] = ['mono', 'grey', 'ghost', 'lean']
 const CHOSEN: Variant = 'lean'

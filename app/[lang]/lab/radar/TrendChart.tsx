@@ -4,7 +4,7 @@ import { AnimatePresence, m } from 'motion/react'
 import { useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { EASE, SPRING } from '@/components/ui/motion'
 import { BRANDS, WEEKS, type BrandId } from './data'
-import type { Locale } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
 import { percent, weekLabel, type RadarDict } from './format'
 import { LAST, spreadLabels, visibility, type Filter } from './metrics'
 

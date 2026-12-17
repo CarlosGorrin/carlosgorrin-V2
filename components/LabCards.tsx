@@ -1,4 +1,5 @@
-import { labItems, type Dict, type Locale } from '@/lib/content'
+import type { Dict, Locale } from '@/lib/i18n'
+import { labItems } from '@/lib/projects'
 import Card, { cardGrid } from './Card'
 
 // Same card as the work board, so Lab reads as part of the same system.

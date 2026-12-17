@@ -1,4 +1,4 @@
-import type { Project } from '@/lib/content'
+import type { Project } from '@/lib/projects'
 import Card, { cardGrid } from './Card'
 
 type Props = {

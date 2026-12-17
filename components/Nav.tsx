@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import type { Dict, Locale } from '@/lib/content'
+import type { Dict, Locale } from '@/lib/i18n'
 import { PIECES, TYPES } from '@/lib/tetris.mjs'
 
 const BOX = 43 // fits the 4-cell I piece: 10-unit cells on an 11-unit pitch, same as app/icon.svg

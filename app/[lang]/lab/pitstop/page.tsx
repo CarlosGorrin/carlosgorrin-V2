@@ -1,5 +1,5 @@
-import LabShell from '@/components/LabShell'
-import { getDict, labMetadata, pageLocale } from '@/lib/content'
+import LabShell, { labMetadata } from '@/components/LabShell'
+import { getDict, pageLocale } from '@/lib/i18n'
 import Pitstop from './Pitstop'
 
 export const generateMetadata = ({ params }: PageProps<'/[lang]/lab/pitstop'>) => labMetadata(params, d => d.pitstop)

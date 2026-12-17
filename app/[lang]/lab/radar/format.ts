@@ -1,4 +1,4 @@
-import type { Dict, Locale } from '@/lib/content'
+import type { Dict, Locale } from '@/lib/i18n'
 
 export type RadarDict = Dict['radar']
 

@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
 
 // Simulated end to end: the brands, sites and answer are invented, so nothing here claims what a real AI said.
 type L = Record<Locale, string>

@@ -1,40 +1,15 @@
-import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import en from '@/content/en.json'
-import es from '@/content/es.json'
-import { compilations, locales, type Locale } from './site'
+// Every project and Lab experiment, with what doesn't change between languages; the copy is merged in from the dictionaries.
+import { getDict, type Dict, type Locale } from './i18n'
+import { compilations } from './site'
+import type { PIECES } from './tetris.mjs'
 
-export { locales, type Locale }
-
-// All copy lives in content/<locale>.json; this file holds what doesn't change between languages.
-export type Dict = typeof en
-const dicts: Record<Locale, Dict> = { en, es }
-export const hasLocale = (l: string): l is Locale => (locales as readonly string[]).includes(l)
-export const getDict = (l: Locale): Dict => dicts[l]
-
-// For pages under /[lang]: the validated locale, or a 404.
-export async function pageLocale(params: Promise<{ lang: string }>): Promise<Locale> {
-  const { lang } = await params
-  if (!hasLocale(lang)) notFound()
-  return lang
-}
-
-// Lab pages are titled "<experiment> · Lab" in the reader's language.
-export async function labMetadata(params: Promise<{ lang: string }>, pick: (d: Dict) => { title: string; metaDescription: string }): Promise<Metadata> {
-  const { lang } = await params
-  if (!hasLocale(lang)) return {}
-  const d = getDict(lang)
-  const t = pick(d)
-  return { title: `${t.title} · ${d.groups.lab}`, description: t.metaDescription }
-}
-
-export type Piece = 'I' | 'O' | 'T' | 'S' | 'Z' | 'J' | 'L'
+export type Piece = keyof typeof PIECES
 export type Img = { src: string; w: number; h: number }
 // A frame is one wide shot, or a pair of mobile shots shown side by side.
 export type Frame = Img | [Img, Img]
 
 type ProjectBase = {
-  slug: string
+  slug: keyof Dict['projects']
   title: string
   group: 'jobs' | 'solo' | 'old'
   piece: Piece
@@ -55,10 +30,7 @@ export type Project = ProjectBase & {
 const img = (name: string, w: number, h: number): Img => ({ src: `/images/work/${name}.png`, w, h })
 
 // 'old' projects aren't on the board; they live inside the 'beginnings' compilation.
-export const groups = [
-  { id: 'jobs' },
-  { id: 'solo' }
-] as const
+export const groups = ['jobs', 'solo'] as const
 
 // Lab items: copy lives in content/<locale>.json under lab.items; the preview is /images/lab/<id>_preview.png.
 export const labItems: { id: keyof Dict['lab']['items']; path: string; piece: Piece }[] = [
@@ -69,8 +41,7 @@ export const labItems: { id: keyof Dict['lab']['items']; path: string; piece: Pi
   { id: 'play', path: '/play', piece: 'I' }
 ]
 
-export const getProjects = (l: Locale): Project[] =>
-  base.map(p => ({ ...p, ...getDict(l).projects[p.slug as keyof Dict['projects']] }))
+export const getProjects = (l: Locale): Project[] => base.map(p => ({ ...p, ...getDict(l).projects[p.slug] }))
 
 // What the board, the scene counter and prev/next walk through.
 export const getBoardProjects = (l: Locale) => getProjects(l).filter(p => p.group !== 'old')
@@ -126,12 +97,7 @@ const base: ProjectBase[] = [
     piece: 'I',
     website: 'https://www.lenovo.com/us/en/',
     stack: 'React, JavaScript, HTML, CSS, Hybris, Tealium, Blue Triangle, Adobe Test & Target',
-    reel: [
-      img('lenovo_01', 2848, 1589),
-      img('lenovo_02', 2848, 1577),
-      img('lenovo_03', 2843, 1405),
-      img('lenovo_04', 2836, 1385)
-    ]
+    reel: [img('lenovo_01', 2848, 1589), img('lenovo_02', 2848, 1577), img('lenovo_03', 2843, 1405), img('lenovo_04', 2836, 1385)]
   },
   {
     slug: 'ford',
@@ -181,12 +147,7 @@ const base: ProjectBase[] = [
     website: 'https://sklz.com/',
     platform: 'Web',
     stack: 'HTML, CSS, SCSS, JavaScript, jQuery, Bootstrap, Webpack, Sitecore, .NET',
-    reel: [
-      img('sklz_02', 2843, 1584),
-      img('sklz_03', 2848, 1574),
-      img('sklz_04', 2851, 1580),
-      img('sklz_05', 2849, 1574)
-    ]
+    reel: [img('sklz_02', 2843, 1584), img('sklz_03', 2848, 1574), img('sklz_04', 2851, 1580), img('sklz_05', 2849, 1574)]
   },
   {
     slug: 'dabliu',
@@ -196,11 +157,7 @@ const base: ProjectBase[] = [
     website: 'https://carlosgorrin.github.io/Dabliu/',
     platform: 'Web',
     stack: 'HTML, CSS, Sass, JavaScript, Bootstrap',
-    reel: [
-      img('dabliu_01', 2849, 1580),
-      [img('dabliu_03', 798, 1578), img('dabliu_04', 795, 1576)],
-      img('dabliu_02', 2853, 1573)
-    ]
+    reel: [img('dabliu_01', 2849, 1580), [img('dabliu_03', 798, 1578), img('dabliu_04', 795, 1576)], img('dabliu_02', 2853, 1573)]
   },
   {
     slug: 'coolroboten',
@@ -264,8 +221,10 @@ const base: ProjectBase[] = [
   }
 ]
 
+// Slugs that have a case study page; proxy.ts 404s the rest before the page starts streaming.
+export const caseSlugs = new Set<string>(base.filter(p => p.group !== 'old').map(p => p.slug))
+
 export const links = [
   { label: 'GitHub', handle: '@CarlosGorrin', href: 'https://github.com/CarlosGorrin' },
   { label: 'LinkedIn', handle: '@carlosgorrin', href: 'https://www.linkedin.com/in/carlosgorrin/' }
 ]
-

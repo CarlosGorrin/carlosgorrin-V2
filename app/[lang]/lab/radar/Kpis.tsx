@@ -7,7 +7,7 @@ import { labelClass } from '@/components/ui/Panel'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Sparkline } from '@/components/ui/Sparkline'
 import { EASE } from '@/components/ui/motion'
-import type { Locale } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
 import { decimal, percent, type RadarDict } from './format'
 import { LAST, citations, position, share, visibility, type Filter } from './metrics'
 

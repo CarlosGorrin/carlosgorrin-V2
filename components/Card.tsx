@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import type { Piece } from '@/lib/content'
+import type { Piece } from '@/lib/projects'
 import { PIECES } from '@/lib/tetris.mjs'
 import ClearLink from './ClearLink'
 import PieceIcon from './PieceIcon'

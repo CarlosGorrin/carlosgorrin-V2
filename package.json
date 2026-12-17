@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test lib/"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test lib/",
+    "check": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
     "motion": "^15.0.3",

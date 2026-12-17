@@ -2,7 +2,7 @@
 
 import { LazyMotion, MotionConfig, domMax } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import type { Dict, Locale } from '@/lib/content'
+import type { Dict, Locale } from '@/lib/i18n'
 import { Stage } from './Stage'
 
 export type AnatomyDict = Dict['anatomy']

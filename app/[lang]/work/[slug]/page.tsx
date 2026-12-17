@@ -1,10 +1,13 @@
-import Image from 'next/image'
-import Link from 'next/link'
-import { Suspense } from 'react'
-import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
+import Details from '@/components/case/Details'
+import Prose from '@/components/case/Prose'
+import Reel, { pad } from '@/components/case/Reel'
 import PieceIcon from '@/components/PieceIcon'
-import { getBoardProjects, getDict, getProjects, hasLocale, locales, type Dict, type Img, type Project } from '@/lib/content'
+import { getDict, hasLocale, locales } from '@/lib/i18n'
+import { getBoardProjects, getProjects } from '@/lib/projects'
 import { PIECES } from '@/lib/tetris.mjs'
 
 export function generateStaticParams() {
@@ -15,88 +18,6 @@ export async function generateMetadata(props: PageProps<'/[lang]/work/[slug]'>):
   const { lang, slug } = await props.params
   const p = hasLocale(lang) && getProjects(lang).find(p => p.slug === slug)
   return p ? { title: p.title, description: p.summary } : {}
-}
-
-const pad = (n: number) => String(n).padStart(2, '0')
-
-function Shot({ img, alt, sizes }: { img: Img; alt: string; sizes: string }) {
-  return (
-    <Image
-      src={img.src}
-      width={img.w}
-      height={img.h}
-      alt={alt}
-      sizes={sizes}
-      className="h-auto w-full rounded border border-line bg-panel"
-    />
-  )
-}
-
-type T = Dict['work']
-
-function Details({ p, t }: { p: Project; t: T }) {
-  return (
-    <section className="reveal grid gap-8 md:grid-cols-[1fr_18rem]">
-      <div className="space-y-4 text-base leading-relaxed sm:text-lg">
-        {p.body.map(t => (
-          <p key={t}>{t}</p>
-        ))}
-      </div>
-      <dl className="space-y-4 border-l border-line pl-6 font-mono text-sm">
-        {p.role && (
-          <div>
-            <dt className="text-xs tracking-widest text-muted uppercase">{t.role}</dt>
-            <dd className="leading-relaxed">{p.role}</dd>
-          </div>
-        )}
-        {p.platform && (
-          <div>
-            <dt className="text-xs tracking-widest text-muted uppercase">{t.platform}</dt>
-            <dd>{p.platform}</dd>
-          </div>
-        )}
-        {p.stack && (
-          <div>
-            <dt className="text-xs tracking-widest text-muted uppercase">{t.stack}</dt>
-            <dd className="leading-relaxed">{p.stack}</dd>
-          </div>
-        )}
-        {p.website && (
-          <div>
-            <dt className="text-xs tracking-widest text-muted uppercase">{t.website}</dt>
-            <dd>
-              <a href={p.website} target="_blank" rel="noreferrer" className="break-all text-accent hover:underline">
-                {p.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗
-              </a>
-            </dd>
-          </div>
-        )}
-      </dl>
-    </section>
-  )
-}
-
-function Reel({ p, t }: { p: Project; t: T }) {
-  return (
-    <section aria-label={t.screenshots} className="space-y-10">
-      {p.reel.map((frame, n) => (
-        <figure key={n} className="reveal">
-          {Array.isArray(frame) ? (
-            <div className="mx-auto grid max-w-2xl grid-cols-2 gap-4">
-              {frame.map(img => (
-                <Shot key={img.src} img={img} alt={`${p.title} ${t.onMobile}`} sizes="(min-width: 672px) 336px, 50vw" />
-              ))}
-            </div>
-          ) : (
-            <Shot img={frame} alt={`${p.title} ${t.screenshot}`} sizes="(min-width: 1024px) 992px, 100vw" />
-          )}
-          <figcaption className="mt-2 font-mono text-xs text-muted">
-            {t.frame} {pad(n + 1)}
-          </figcaption>
-        </figure>
-      ))}
-    </section>
-  )
 }
 
 export default function CaseStudy(props: PageProps<'/[lang]/work/[slug]'>) {
@@ -110,9 +31,8 @@ export default function CaseStudy(props: PageProps<'/[lang]/work/[slug]'>) {
 async function Scene({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { lang, slug } = await params
   if (!hasLocale(lang)) notFound()
-  const t = getDict(lang).work
-  const back = getDict(lang).nav.work
-  const labTitle = getDict(lang).groups.lab
+  const d = getDict(lang)
+  const t = d.work
   const all = getProjects(lang)
   const projects = getBoardProjects(lang)
   // Only board projects have a page; folded-in ones are redirected to their compilation by next.config.ts.
@@ -121,8 +41,10 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
   const p = projects[i]
   const prev = projects[(i - 1 + projects.length) % projects.length]
   // The last scene hands off to the Lab instead of looping back to the first.
-  const next = i === projects.length - 1 ? { href: `/${lang}#lab`, title: labTitle } : { href: `/${lang}/work/${projects[i + 1].slug}`, title: projects[i + 1].title }
+  const next = i === projects.length - 1 ? { href: `/${lang}#lab`, title: d.groups.lab } : { href: `/${lang}/work/${projects[i + 1].slug}`, title: projects[i + 1].title }
   const color = PIECES[p.piece].color
+  // A compilation's projects, in the order it lists them.
+  const parts = (p.parts ?? []).flatMap(slug => all.filter(x => x.slug === slug))
 
   return (
     <article className="grain">
@@ -132,7 +54,7 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
             {/* Back to this project's card on the board; the label only shows as a tooltip. */}
             <Link
               href={`/${lang}#work-${p.slug}`}
-              aria-label={back}
+              aria-label={d.nav.work}
               className="group/back relative -m-2 p-2 tracking-normal text-muted transition-colors hover:text-fg focus-visible:text-fg"
             >
               <span aria-hidden className="inline-block transition-transform duration-200 group-hover/back:-translate-x-0.5 motion-reduce:transition-none">
@@ -142,7 +64,7 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
                 aria-hidden
                 className="pointer-events-none absolute top-full left-0 mt-1 rounded border border-line bg-panel px-2 py-1 whitespace-nowrap normal-case text-fg opacity-0 transition-opacity group-hover/back:opacity-100 group-focus-visible/back:opacity-100"
               >
-                {back}
+                {d.nav.work}
               </span>
             </Link>
             <PieceIcon piece={p.piece} size={6} />
@@ -157,14 +79,10 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
       </header>
 
       <div className="mx-auto max-w-5xl space-y-16 px-4 pt-8 pb-16 sm:py-16">
-        {p.parts ? (
+        {parts.length ? (
           <>
-            <div className="reveal space-y-4 text-base leading-relaxed sm:text-lg">
-              {p.body.map(b => (
-                <p key={b}>{b}</p>
-              ))}
-            </div>
-            {p.parts.map(slug => all.find(x => x.slug === slug)!).map(part => (
+            <Prose text={p.body} className="reveal" />
+            {parts.map(part => (
               <section key={part.slug} id={part.slug} aria-labelledby={`${part.slug}-title`} className="scroll-mt-20 space-y-10 border-t border-line pt-12">
                 <div className="reveal">
                   <h2 id={`${part.slug}-title`} className="flex items-center gap-3 text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: PIECES[part.piece].color }}>
@@ -174,27 +92,23 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
                   <p className="mt-2 font-mono text-sm text-muted">{part.year}</p>
                   <p className="mt-4 max-w-2xl text-lg leading-relaxed text-fg/90 sm:text-xl">{part.summary}</p>
                 </div>
-                <Details p={part} t={t} />
-                <Reel p={part} t={t} />
+                <Details project={part} t={t} />
+                <Reel project={part} t={t} />
               </section>
             ))}
           </>
         ) : (
           <>
-            <Details p={p} t={t} />
+            <Details project={p} t={t} />
             {p.case?.map(c => (
               <section key={c.title} className="reveal grid gap-4 border-t border-line pt-10 md:grid-cols-[14rem_1fr] md:gap-8">
                 <h2 className="font-mono text-sm tracking-widest uppercase" style={{ color }}>
                   {c.title}
                 </h2>
-                <div className="space-y-4 text-base leading-relaxed sm:text-lg">
-                  {c.text.map(x => (
-                    <p key={x}>{x}</p>
-                  ))}
-                </div>
+                <Prose text={c.text} />
               </section>
             ))}
-            <Reel p={p} t={t} />
+            <Reel project={p} t={t} />
           </>
         )}
 

@@ -76,7 +76,8 @@ export function VehicleArt({ kind, items, focus, onFocus, t, f }: {
   const a = ART[kind]
   const inZone = (z: Zone) => items.filter(i => ZONE[i.type] === z).sort((x, y) => RANK[y.state] - RANK[x.state])
   const worst = (z: Zone) => inZone(z)[0]
-  const tone = (z: Zone) => COLOR[worst(z)?.state ?? 'ok']
+  const stateOf = (z: Zone) => worst(z)?.state ?? 'ok'
+  const tone = (z: Zone) => COLOR[stateOf(z)]
   const lit = (z: Zone) => focus?.zone === z
   const fade = (z: Zone) => ({ animate: { opacity: lit(z) ? 1 : 0 }, transition: { duration: 0.3, ease: EASE } })
   const zones = (Object.keys(a.spots) as Zone[]).filter(z => worst(z))
@@ -123,7 +124,7 @@ export function VehicleArt({ kind, items, focus, onFocus, t, f }: {
 
         {zones.map(z => {
           const [x, y] = a.spots[z]
-          const state = worst(z)!.state
+          const state = stateOf(z)
           return (
             <g key={z} data-zone={z} {...hover(z)} className="cursor-pointer">
               <circle cx={x} cy={y} r="16" fill="transparent" />
@@ -141,7 +142,7 @@ export function VehicleArt({ kind, items, focus, onFocus, t, f }: {
       {/* Hidden until reached with the keyboard: the mouse and touch way in is the dot itself. */}
       {zones.map(z => {
         const [lx, ly, side] = a.labels[z]
-        const state = worst(z)!.state
+        const state = stateOf(z)
         return (
           <button key={z} type="button" data-zone={z} onFocus={() => onFocus({ zone: z, from: 'art' })} onBlur={() => onFocus(null)}
             aria-expanded={open === z} aria-label={`${t.zones[z]}: ${t.states[state]}`}

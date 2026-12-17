@@ -4,7 +4,7 @@ import { AnimatePresence, LazyMotion, MotionConfig, domMax, m } from 'motion/rea
 import { EASE, SPRING } from '@/components/ui/motion'
 import { useEffect, useMemo, useState } from 'react'
 import { Skeleton } from '@/components/ui/Skeleton'
-import type { Locale } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
 import { sample } from '@/lib/pitstop.mjs'
 import { formatters, type PitstopDict } from './format'
 import { LogForm, VehicleForm } from './Forms'

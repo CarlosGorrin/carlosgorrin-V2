@@ -3,7 +3,7 @@
 import { m } from 'motion/react'
 import { EASE } from '@/components/ui/motion'
 import { BRANDS, MODELS, VISIBILITY, type BrandId } from './data'
-import type { Locale } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
 import { percent } from './format'
 import { LAST, sum, type Filter } from './metrics'
 

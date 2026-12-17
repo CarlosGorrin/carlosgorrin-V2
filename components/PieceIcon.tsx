@@ -1,5 +1,5 @@
 import { PIECES } from '@/lib/tetris.mjs'
-import type { Piece } from '@/lib/content'
+import type { Piece } from '@/lib/projects'
 
 export default function PieceIcon({ piece, size = 8 }: { piece: Piece; size?: number }) {
   const { shape, color } = PIECES[piece]

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Game from '@/components/Game'
-import { getDict, hasLocale } from '@/lib/content'
+import { getDict, hasLocale } from '@/lib/i18n'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/play'>): Promise<Metadata> {
   const { lang } = await params

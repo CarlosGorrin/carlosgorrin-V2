@@ -5,7 +5,8 @@ import CenterActive from '@/components/CenterActive'
 import LabCards from '@/components/LabCards'
 import StackName from '@/components/StackName'
 import WorkBoard from '@/components/WorkBoard'
-import { getBoardProjects, getDict, groups, hasLocale, links } from '@/lib/content'
+import { getDict, hasLocale } from '@/lib/i18n'
+import { getBoardProjects, groups, links } from '@/lib/projects'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params
@@ -45,7 +46,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           {t.home.boardTitle}
         </h2>
         <p className="mt-2 mb-8 text-muted">{t.home.boardNote}</p>
-        <WorkBoard lang={lang} groups={groups.map(g => ({ ...g, title: t.groups[g.id] }))} projects={board} />
+        <WorkBoard lang={lang} groups={groups.map(id => ({ id, title: t.groups[id] }))} projects={board} />
         {/* Lab is Work's third group; same heading as the board's groups. */}
         <section id="lab" aria-labelledby="group-lab" className="mt-12 scroll-mt-20">
           <h3 id="group-lab" className="mb-4 font-mono text-sm text-fg">

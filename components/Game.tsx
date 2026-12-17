@@ -4,7 +4,8 @@ import { useEffect, useReducer, useRef, useSyncExternalStore } from 'react'
 import { localStore } from '@/lib/localStore.mjs'
 import { PIECES, W, initialState, levelOf, randomType, reducer, speedOf } from '@/lib/tetris.mjs'
 import PieceIcon from './PieceIcon'
-import type { Dict, Piece } from '@/lib/content'
+import type { Dict } from '@/lib/i18n'
+import type { Piece } from '@/lib/projects'
 import { fill } from '@/lib/fill'
 
 // shortcut: best score lives in this browser only; a global leaderboard needs a backend (e.g. a DB + API route).

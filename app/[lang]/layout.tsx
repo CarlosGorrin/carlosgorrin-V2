@@ -3,7 +3,8 @@ import { JetBrains_Mono, Space_Grotesk } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Terminal from '@/components/Terminal'
-import { getDict, getProjects, groups, hasLocale, links, locales } from '@/lib/content'
+import { getDict, hasLocale, locales } from '@/lib/i18n'
+import { getProjects, groups, links } from '@/lib/projects'
 import '../globals.css'
 
 const display = Space_Grotesk({ variable: '--font-display', subsets: ['latin'] })
@@ -52,7 +53,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <footer className="mx-auto w-full max-w-5xl px-4 pt-10 pb-16 text-center font-mono text-xs text-muted">
           © <Year /> Carlos Gorrin · {t.nav.footerHint} <kbd className="text-accent">~</kbd>
         </footer>
-        <Terminal lang={lang} t={t.terminal} groups={groups.map(g => ({ id: g.id, title: t.groups[g.id] }))} projects={getProjects(lang).map(({ slug, group }) => ({ slug, group }))} stack={t.stack} links={links} />
+        <Terminal lang={lang} t={t.terminal} groups={groups.map(id => ({ id, title: t.groups[id] }))} projects={getProjects(lang).map(({ slug, group }) => ({ slug, group }))} stack={t.stack} links={links} />
       </body>
     </html>
   )

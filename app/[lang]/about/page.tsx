@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getDict, hasLocale, links } from '@/lib/content'
+import { getDict, hasLocale } from '@/lib/i18n'
+import { links } from '@/lib/projects'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/about'>): Promise<Metadata> {
   const { lang } = await params

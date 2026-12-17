@@ -1,4 +1,4 @@
-import type { Dict, Locale } from '@/lib/content'
+import type { Dict, Locale } from '@/lib/i18n'
 import { fill } from '@/lib/fill'
 import type { Item } from './store'
 

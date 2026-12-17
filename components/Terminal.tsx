@@ -2,7 +2,8 @@
 
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import type { Dict, Locale, Project } from '@/lib/content'
+import type { Dict, Locale } from '@/lib/i18n'
+import type { Project } from '@/lib/projects'
 import { fill } from '@/lib/fill'
 
 type Props = {
