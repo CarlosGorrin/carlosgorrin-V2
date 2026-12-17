@@ -22,9 +22,12 @@ function layout(LINES: string[]) {
   const pieces = LINES.flatMap((word, line) => {
     let x = 0
     return [...word].flatMap(ch => {
-      if (ch === ' ') return (x += WORD_GAP - LETTER_GAP), []
+      if (ch === ' ') return ((x += WORD_GAP - LETTER_GAP), [])
       const rows = FONT[ch as keyof typeof FONT]
-      const out = (tile(rows, seed++) as { type: string; cells: [number, number][] }[]).map(p => ({ type: p.type, cells: p.cells.map(([r, c]) => [r + line * (ROWS + LINE_GAP), c + x]) }))
+      const out = (tile(rows, seed++) as { type: string; cells: [number, number][] }[]).map(p => ({
+        type: p.type,
+        cells: p.cells.map(([r, c]) => [r + line * (ROWS + LINE_GAP), c + x])
+      }))
       x += rows[0].length + LETTER_GAP
       return out
     })
@@ -32,7 +35,7 @@ function layout(LINES: string[]) {
   const width = (ch: string) => (ch === ' ' ? WORD_GAP - LETTER_GAP : FONT[ch as keyof typeof FONT][0].length)
   const cols = Math.max(...LINES.map(w => [...w].reduce((s, ch) => s + width(ch), 0) + (w.length - 1) * LETTER_GAP))
   const rows = LINES.length * ROWS + (LINES.length - 1) * LINE_GAP
-  const rand = (i: number) => ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1
+  const rand = (i: number) => (((Math.sin(i * 12.9898) * 43758.5453) % 1) + 1) % 1
   const timed = pieces.map((p, i) => ({ ...p, d: (rows - Math.max(...p.cells.map(([r]) => r))) * STEP + rand(i) * 0.12 }))
   const end = Math.max(...timed.map(p => p.d)) + FALL + 0.1
   const filled = new Set(timed.flatMap(p => p.cells.map(([r, c]) => `${r},${c}`)))
@@ -59,7 +62,15 @@ export default function StackName({ variant, lines = 'stacked' }: { variant: Var
           <span
             key={i}
             className="stack-piece"
-            style={{ top: `calc(${r0} * var(--p))`, left: `calc(${c0} * var(--p))`, '--d': `${p.d.toFixed(3)}s`, '--fill': fill(p.type, i), '--c': PIECES[p.type as keyof typeof PIECES].color } as React.CSSProperties}
+            style={
+              {
+                top: `calc(${r0} * var(--p))`,
+                left: `calc(${c0} * var(--p))`,
+                '--d': `${p.d.toFixed(3)}s`,
+                '--fill': fill(p.type, i),
+                '--c': PIECES[p.type as keyof typeof PIECES].color
+              } as React.CSSProperties
+            }
           >
             {p.cells.map(([r, c]) => {
               // Inset only the sides that face another piece, so each piece reads as one solid shape;
@@ -71,14 +82,16 @@ export default function StackName({ variant, lines = 'stacked' }: { variant: Var
                 <span
                   key={`${r}-${c}`}
                   className="stack-cell"
-                  style={{
-                    top: `calc(${r - r0} * var(--p) + ${t} * var(--g))`,
-                    left: `calc(${c - c0} * var(--p) + ${l} * var(--g))`,
-                    width: `calc(var(--p) - ${l + rt} * var(--g))`,
-                    height: `calc(var(--p) - ${t + b} * var(--g))`,
-                    borderWidth: `${t}px ${rt}px ${b}px ${l}px`,
-                    '--x': c
-                  } as React.CSSProperties}
+                  style={
+                    {
+                      top: `calc(${r - r0} * var(--p) + ${t} * var(--g))`,
+                      left: `calc(${c - c0} * var(--p) + ${l} * var(--g))`,
+                      width: `calc(var(--p) - ${l + rt} * var(--g))`,
+                      height: `calc(var(--p) - ${t + b} * var(--g))`,
+                      borderWidth: `${t}px ${rt}px ${b}px ${l}px`,
+                      '--x': c
+                    } as React.CSSProperties
+                  }
                 />
               )
             })}

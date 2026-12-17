@@ -78,7 +78,12 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
           <ul className="flex flex-wrap gap-3">
             {links.map(l => (
               <li key={l.href}>
-                <a href={l.href} target="_blank" rel="noreferrer" className="inline-flex gap-2 rounded border border-line px-4 py-2 transition hover:border-accent hover:text-accent">
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex gap-2 rounded border border-line px-4 py-2 transition hover:border-accent hover:text-accent"
+                >
                   <span className="text-muted">{l.label}</span> {l.handle}
                 </a>
               </li>

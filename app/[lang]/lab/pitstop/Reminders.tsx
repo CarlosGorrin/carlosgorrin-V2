@@ -12,7 +12,11 @@ const noop = () => () => {}
 // shortcut: notifications fire while Pitstop is open in a tab; reminders with the page closed need a service worker and push, add them if this becomes an installed app.
 export function Reminders({ garage, t }: { garage: Garage; t: PitstopDict }) {
   // The browser's answer on load (null while server rendering), then whatever the user chose here.
-  const initial = useSyncExternalStore(noop, () => ('Notification' in window ? Notification.permission : 'unsupported') as Permission, () => null)
+  const initial = useSyncExternalStore(
+    noop,
+    () => ('Notification' in window ? Notification.permission : 'unsupported') as Permission,
+    () => null
+  )
   const [chosen, setPermission] = useState<Permission | null>(null)
   const permission = chosen ?? initial
 

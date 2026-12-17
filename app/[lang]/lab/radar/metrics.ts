@@ -21,6 +21,8 @@ export const share = (f: Filter) => {
 // Pushes labels down until each sits at least `gap` below the one above, so close lines stay readable.
 export function spreadLabels(ys: { id: string; y: number }[], gap: number) {
   const sorted = [...ys].sort((a, b) => a.y - b.y)
-  sorted.forEach((e, i) => { if (i && e.y - sorted[i - 1].y < gap) e.y = sorted[i - 1].y + gap })
+  sorted.forEach((e, i) => {
+    if (i && e.y - sorted[i - 1].y < gap) e.y = sorted[i - 1].y + gap
+  })
   return Object.fromEntries(sorted.map(e => [e.id, e.y]))
 }

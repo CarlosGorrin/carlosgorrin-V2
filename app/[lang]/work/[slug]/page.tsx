@@ -41,7 +41,10 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
   const p = projects[i]
   const prev = projects[(i - 1 + projects.length) % projects.length]
   // The last scene hands off to the Lab instead of looping back to the first.
-  const next = i === projects.length - 1 ? { href: `/${lang}#lab`, title: d.groups.lab } : { href: `/${lang}/work/${projects[i + 1].slug}`, title: projects[i + 1].title }
+  const next =
+    i === projects.length - 1
+      ? { href: `/${lang}#lab`, title: d.groups.lab }
+      : { href: `/${lang}/work/${projects[i + 1].slug}`, title: projects[i + 1].title }
   const color = PIECES[p.piece].color
   // A compilation's projects, in the order it lists them.
   const parts = (p.parts ?? []).flatMap(slug => all.filter(x => x.slug === slug))
@@ -57,12 +60,15 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
               aria-label={d.nav.work}
               className="group/back relative -m-2 p-2 tracking-normal text-muted transition-colors hover:text-fg focus-visible:text-fg"
             >
-              <span aria-hidden className="inline-block transition-transform duration-200 group-hover/back:-translate-x-0.5 motion-reduce:transition-none">
+              <span
+                aria-hidden
+                className="inline-block transition-transform duration-200 group-hover/back:-translate-x-0.5 motion-reduce:transition-none"
+              >
                 ←
               </span>
               <span
                 aria-hidden
-                className="pointer-events-none absolute top-full left-0 mt-1 rounded border border-line bg-panel px-2 py-1 whitespace-nowrap normal-case text-fg opacity-0 transition-opacity group-hover/back:opacity-100 group-focus-visible/back:opacity-100"
+                className="pointer-events-none absolute top-full left-0 mt-1 rounded border border-line bg-panel px-2 py-1 whitespace-nowrap text-fg normal-case opacity-0 transition-opacity group-hover/back:opacity-100 group-focus-visible/back:opacity-100"
               >
                 {d.nav.work}
               </span>
@@ -83,9 +89,18 @@ async function Scene({ params }: { params: Promise<{ lang: string; slug: string 
           <>
             <Prose text={p.body} className="reveal" />
             {parts.map(part => (
-              <section key={part.slug} id={part.slug} aria-labelledby={`${part.slug}-title`} className="scroll-mt-20 space-y-10 border-t border-line pt-12">
+              <section
+                key={part.slug}
+                id={part.slug}
+                aria-labelledby={`${part.slug}-title`}
+                className="scroll-mt-20 space-y-10 border-t border-line pt-12"
+              >
                 <div className="reveal">
-                  <h2 id={`${part.slug}-title`} className="flex items-center gap-3 text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: PIECES[part.piece].color }}>
+                  <h2
+                    id={`${part.slug}-title`}
+                    className="flex items-center gap-3 text-3xl font-bold tracking-tight sm:text-4xl"
+                    style={{ color: PIECES[part.piece].color }}
+                  >
                     <PieceIcon piece={part.piece} size={6} />
                     {part.title}
                   </h2>

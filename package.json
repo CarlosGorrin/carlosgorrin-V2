@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test lib/",
-    "check": "npm run typecheck && npm run lint && npm test"
+    "format": "prettier --write .",
+    "check": "prettier --check . && npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
     "motion": "^15.0.3",
@@ -24,6 +25,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "^16.5.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-tailwindcss": "0.8.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

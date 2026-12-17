@@ -11,7 +11,13 @@ export type Zone = 'engine' | 'wheels' | 'brakes' | 'battery'
 /** Where the hover came from: the list lights one row, the drawing lights every row of its zone. */
 export type Focus = { zone: Zone; from: 'list' | 'art' } | null
 export const ZONE: Record<ServiceType, Zone> = {
-  oil: 'engine', tune: 'engine', tires: 'wheels', rotation: 'wheels', alignment: 'wheels', brakes: 'brakes', battery: 'battery'
+  oil: 'engine',
+  tune: 'engine',
+  tires: 'wheels',
+  rotation: 'wheels',
+  alignment: 'wheels',
+  brakes: 'brakes',
+  battery: 'battery'
 }
 const COLOR = { ok: 'var(--ps-ok)', soon: 'var(--ps-soon)', overdue: 'var(--ps-late)' }
 const RANK = { ok: 0, soon: 1, overdue: 2 }
@@ -32,7 +38,10 @@ const ART: Record<Kind, Art> = {
   car: {
     body: 'M28 128H62A33 33 0 0 1 128 128H272A33 33 0 0 1 338 128H378V106Q378 92 362 89L318 82L282 52Q270 42 255 42H175Q160 42 150 50L110 80L44 86Q28 88 28 104Z',
     detail: 'M122 80L155 55H207V80ZM217 55H252Q262 55 269 61L290 80H217ZM212 84V124M234 92H248M28 108H40M366 100H378',
-    wheels: [[95, 128], [305, 128]],
+    wheels: [
+      [95, 128],
+      [305, 128]
+    ],
     r: 25,
     // The long hood is on the left: that's the front.
     engine: 'M28 104Q28 88 44 86L104 81V114H28Z',
@@ -43,7 +52,10 @@ const ART: Record<Kind, Art> = {
   moto: {
     body: 'M196 82Q200 62 230 60L262 66L258 84Q232 90 200 88ZM120 78Q124 70 140 70H198L196 84H128Q120 84 120 78ZM170 98H226Q232 98 232 104V126Q232 132 226 132H176Q170 132 170 126ZM92 128L178 116M262 62L196 84M262 62L236 104M308 128L264 56M277 72A7 7 0 1 0 291 72A7 7 0 1 0 277 72Z',
     detail: 'M256 52L276 48M150 84L132 118M200 132H140Q126 132 120 122M282 104Q300 92 326 102M64 106Q84 94 112 100M120 78L104 74',
-    wheels: [[92, 128], [308, 128]],
+    wheels: [
+      [92, 128],
+      [308, 128]
+    ],
     r: 28,
     engine: 'M166 94H236V136H166Z',
     battery: [142, 86],
@@ -53,7 +65,11 @@ const ART: Record<Kind, Art> = {
   truck: {
     body: 'M20 36H232V122H20ZM240 122V60Q240 52 248 52H298L332 84H366Q378 84 378 96V122Z',
     detail: 'M252 62H294L318 84H252ZM20 122H378M366 100H378M286 92V118M120 36V122',
-    wheels: [[86, 134], [150, 134], [318, 134]],
+    wheels: [
+      [86, 134],
+      [150, 134],
+      [318, 134]
+    ],
     r: 22,
     engine: 'M332 86H366Q376 86 376 96V120H332Z',
     battery: [272, 98],
@@ -65,7 +81,14 @@ const ART: Record<Kind, Art> = {
 const VIEW = { x: 8, y: 18, w: 384, h: 172 }
 const pct = (x: number, y: number) => ({ left: `${((x - VIEW.x) / VIEW.w) * 100}%`, top: `${((y - VIEW.y) / VIEW.h) * 100}%` })
 
-export function VehicleArt({ kind, items, focus, onFocus, t, f }: {
+export function VehicleArt({
+  kind,
+  items,
+  focus,
+  onFocus,
+  t,
+  f
+}: {
   kind: Kind
   items: Item[]
   focus: Focus
@@ -84,13 +107,19 @@ export function VehicleArt({ kind, items, focus, onFocus, t, f }: {
   const open = focus?.from === 'art' ? focus.zone : null
   // Mouse hovers; touch taps, and a tap anywhere else closes it.
   const hover = (z: Zone) => ({
-    onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') onFocus({ zone: z, from: 'art' }) },
-    onPointerLeave: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') onFocus(null) },
+    onPointerEnter: (e: React.PointerEvent) => {
+      if (e.pointerType === 'mouse') onFocus({ zone: z, from: 'art' })
+    },
+    onPointerLeave: (e: React.PointerEvent) => {
+      if (e.pointerType === 'mouse') onFocus(null)
+    },
     onClick: () => onFocus({ zone: z, from: 'art' })
   })
   useEffect(() => {
     if (!open) return
-    const away = (e: PointerEvent) => { if (!(e.target as Element).closest('[data-zone]')) onFocus(null) }
+    const away = (e: PointerEvent) => {
+      if (!(e.target as Element).closest('[data-zone]')) onFocus(null)
+    }
     document.addEventListener('pointerdown', away)
     return () => document.removeEventListener('pointerdown', away)
   }, [open, onFocus])
@@ -107,7 +136,17 @@ export function VehicleArt({ kind, items, focus, onFocus, t, f }: {
         </g>
         <m.path d={a.engine} fill={tone('engine')} fillOpacity="0.18" stroke={tone('engine')} strokeWidth="1.5" {...fade('engine')} />
         <g>
-          <rect x={a.battery[0]} y={a.battery[1]} width="18" height="11" rx="2" fill="none" stroke="var(--ps-fg)" strokeOpacity="0.4" strokeWidth="1.25" />
+          <rect
+            x={a.battery[0]}
+            y={a.battery[1]}
+            width="18"
+            height="11"
+            rx="2"
+            fill="none"
+            stroke="var(--ps-fg)"
+            strokeOpacity="0.4"
+            strokeWidth="1.25"
+          />
           <m.rect x={a.battery[0]} y={a.battery[1]} width="18" height="11" rx="2" fill={tone('battery')} {...fade('battery')} />
         </g>
 
@@ -129,11 +168,27 @@ export function VehicleArt({ kind, items, focus, onFocus, t, f }: {
             <g key={z} data-zone={z} {...hover(z)} className="cursor-pointer">
               <circle cx={x} cy={y} r="16" fill="transparent" />
               {state === 'overdue' && (
-                <m.circle cx={x} cy={y} r="6" fill="none" stroke={COLOR[state]} strokeWidth="1.5"
-                  animate={{ r: [6, 15], opacity: [0.7, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }} />
+                <m.circle
+                  cx={x}
+                  cy={y}
+                  r="6"
+                  fill="none"
+                  stroke={COLOR[state]}
+                  strokeWidth="1.5"
+                  animate={{ r: [6, 15], opacity: [0.7, 0] }}
+                  transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }}
+                />
               )}
-              <m.circle cx={x} cy={y} fill={COLOR[state]} stroke="var(--ps-card)" strokeWidth="2.5"
-                initial={{ r: 0 }} animate={{ r: lit(z) ? 8 : 6 }} transition={{ type: 'spring', stiffness: 420, damping: 22 }} />
+              <m.circle
+                cx={x}
+                cy={y}
+                fill={COLOR[state]}
+                stroke="var(--ps-card)"
+                strokeWidth="2.5"
+                initial={{ r: 0 }}
+                animate={{ r: lit(z) ? 8 : 6 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+              />
             </g>
           )
         })}
@@ -144,10 +199,17 @@ export function VehicleArt({ kind, items, focus, onFocus, t, f }: {
         const [lx, ly, side] = a.labels[z]
         const state = stateOf(z)
         return (
-          <button key={z} type="button" data-zone={z} onFocus={() => onFocus({ zone: z, from: 'art' })} onBlur={() => onFocus(null)}
-            aria-expanded={open === z} aria-label={`${t.zones[z]}: ${t.states[state]}`}
+          <button
+            key={z}
+            type="button"
+            data-zone={z}
+            onFocus={() => onFocus({ zone: z, from: 'art' })}
+            onBlur={() => onFocus(null)}
+            aria-expanded={open === z}
+            aria-label={`${t.zones[z]}: ${t.states[state]}`}
             style={{ ...pct(lx, ly), translate: side === 'up' ? '-50% -100%' : '-50% 0' }}
-            className="pointer-events-none absolute flex items-center gap-1.5 rounded-full bg-(--ps-fg) px-2 py-1 text-xs font-semibold whitespace-nowrap text-white opacity-0 focus-visible:opacity-100">
+            className="pointer-events-none absolute flex items-center gap-1.5 rounded-full bg-(--ps-fg) px-2 py-1 text-xs font-semibold whitespace-nowrap text-white opacity-0 focus-visible:opacity-100"
+          >
             <span aria-hidden className="size-2 rounded-full" style={{ background: COLOR[state] }} />
             {t.zones[z]}
           </button>
@@ -156,26 +218,36 @@ export function VehicleArt({ kind, items, focus, onFocus, t, f }: {
 
       {/* Detail card for the zone you're on: everything in it, most urgent first. */}
       <AnimatePresence>
-        {open && (() => {
-          const [x, y] = a.spots[open]
-          const edge = x > 300 ? '-88%' : x < 110 ? '-12%' : '-50%'
-          return (
-            <m.div key={open} role="status" style={{ ...pct(x, y), translate: `${edge} calc(-100% - 18px)` }}
-              initial={{ opacity: 0, y: 6, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4, scale: 0.98 }}
-              transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-              className="pointer-events-none absolute z-10 w-60 rounded-2xl bg-[rgb(255_255_255/0.7)] p-3 text-(--ps-fg) shadow-[0_16px_40px_-12px_rgb(0_0_0/0.22),0_0_0_1px_rgb(0_0_0/0.06)] backdrop-blur-xl backdrop-saturate-150">
-              <p className="mb-1.5 text-xs font-semibold tracking-[0.14em] text-(--ps-muted) uppercase">{t.zones[open]}</p>
-              <ul className="space-y-1.5">
-                {inZone(open).map(i => (
-                  <li key={i.type} className="flex items-start gap-2 text-sm leading-snug">
-                    <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: COLOR[i.state] }} />
-                    <span><span className="font-medium">{t.types[i.type]}</span><span className="text-(--ps-muted)"> · {f.due(i)}</span></span>
-                  </li>
-                ))}
-              </ul>
-            </m.div>
-          )
-        })()}
+        {open &&
+          (() => {
+            const [x, y] = a.spots[open]
+            const edge = x > 300 ? '-88%' : x < 110 ? '-12%' : '-50%'
+            return (
+              <m.div
+                key={open}
+                role="status"
+                style={{ ...pct(x, y), translate: `${edge} calc(-100% - 18px)` }}
+                initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                transition={{ type: 'spring', stiffness: 460, damping: 32 }}
+                className="pointer-events-none absolute z-10 w-60 rounded-2xl bg-[rgb(255_255_255/0.7)] p-3 text-(--ps-fg) shadow-[0_16px_40px_-12px_rgb(0_0_0/0.22),0_0_0_1px_rgb(0_0_0/0.06)] backdrop-blur-xl backdrop-saturate-150"
+              >
+                <p className="mb-1.5 text-xs font-semibold tracking-[0.14em] text-(--ps-muted) uppercase">{t.zones[open]}</p>
+                <ul className="space-y-1.5">
+                  {inZone(open).map(i => (
+                    <li key={i.type} className="flex items-start gap-2 text-sm leading-snug">
+                      <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: COLOR[i.state] }} />
+                      <span>
+                        <span className="font-medium">{t.types[i.type]}</span>
+                        <span className="text-(--ps-muted)"> · {f.due(i)}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </m.div>
+            )
+          })()}
       </AnimatePresence>
     </div>
   )
@@ -193,9 +265,17 @@ export function Odometer({ value }: { value: string }) {
         const place = left--
         return (
           <span key={`d${place}`} className="relative inline-block h-[1em] overflow-hidden">
-            <m.span className="flex flex-col" initial={{ y: '0em' }} animate={{ y: `${-Number(c)}em` }}
-              transition={{ type: 'spring', stiffness: 70, damping: 16, mass: 1, delay: (digits - place) * 0.05 }}>
-              {'0123456789'.split('').map(n => <span key={n} className="h-[1em] leading-none">{n}</span>)}
+            <m.span
+              className="flex flex-col"
+              initial={{ y: '0em' }}
+              animate={{ y: `${-Number(c)}em` }}
+              transition={{ type: 'spring', stiffness: 70, damping: 16, mass: 1, delay: (digits - place) * 0.05 }}
+            >
+              {'0123456789'.split('').map(n => (
+                <span key={n} className="h-[1em] leading-none">
+                  {n}
+                </span>
+              ))}
             </m.span>
           </span>
         )

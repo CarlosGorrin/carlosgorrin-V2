@@ -33,10 +33,31 @@ export function Kpis({ filter, loading, t, lang }: { filter: Filter; loading: bo
   const pos = position(filter)
   const cites = citations(filter)
   const kpis: { name: string; hint: string; data: number[]; spark?: number[]; format: (n: number) => string; delta: React.ReactNode }[] = [
-    { ...t.kpis.visibility, data: vis, format: (n: number) => percent(lang, n), delta: <Delta locale={lang} value={vis[LAST] - vis[LAST - 1]} unit={t.pts} /> },
-    { ...t.kpis.share, data: sov, format: (n: number) => percent(lang, n), delta: <Delta locale={lang} value={sov[LAST] - sov[LAST - 1]} unit={t.pts} /> },
-    { ...t.kpis.position, data: pos, spark: pos.map(p => -p), format: (n: number) => `#${decimal(lang, n)}`, delta: <Delta locale={lang} value={pos[LAST] - pos[LAST - 1]} digits={1} lowerIsBetter /> },
-    { ...t.kpis.citations, data: cites, format: (n: number) => String(Math.round(n)), delta: <Delta locale={lang} value={cites[LAST] - cites[LAST - 1]} /> }
+    {
+      ...t.kpis.visibility,
+      data: vis,
+      format: (n: number) => percent(lang, n),
+      delta: <Delta locale={lang} value={vis[LAST] - vis[LAST - 1]} unit={t.pts} />
+    },
+    {
+      ...t.kpis.share,
+      data: sov,
+      format: (n: number) => percent(lang, n),
+      delta: <Delta locale={lang} value={sov[LAST] - sov[LAST - 1]} unit={t.pts} />
+    },
+    {
+      ...t.kpis.position,
+      data: pos,
+      spark: pos.map(p => -p),
+      format: (n: number) => `#${decimal(lang, n)}`,
+      delta: <Delta locale={lang} value={pos[LAST] - pos[LAST - 1]} digits={1} lowerIsBetter />
+    },
+    {
+      ...t.kpis.citations,
+      data: cites,
+      format: (n: number) => String(Math.round(n)),
+      delta: <Delta locale={lang} value={cites[LAST] - cites[LAST - 1]} />
+    }
   ]
 
   return (
@@ -51,10 +72,15 @@ export function Kpis({ filter, loading, t, lang }: { filter: Filter; loading: bo
         >
           <p className={labelClass}>{k.name}</p>
           <div className="flex items-end justify-between gap-3">
-            <p className="text-2xl font-semibold sm:text-3xl"><AnimatedNumber value={k.data[LAST]} format={k.format} /></p>
+            <p className="text-2xl font-semibold sm:text-3xl">
+              <AnimatedNumber value={k.data[LAST]} format={k.format} />
+            </p>
             <Sparkline key={filter} data={k.spark ?? k.data} className="hidden h-8 w-20 sm:block" />
           </div>
-          <p className="text-xs text-muted">{k.delta} {t.vsPrev}<span className="hidden sm:inline"> · {k.hint}</span></p>
+          <p className="text-xs text-muted">
+            {k.delta} {t.vsPrev}
+            <span className="hidden sm:inline"> · {k.hint}</span>
+          </p>
         </m.li>
       ))}
     </ul>

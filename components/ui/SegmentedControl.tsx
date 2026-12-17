@@ -4,7 +4,12 @@ import { m } from 'motion/react'
 import { useId } from 'react'
 import { SPRING } from './motion'
 
-export function SegmentedControl<T extends string>({ label, options, value, onChange }: {
+export function SegmentedControl<T extends string>({
+  label,
+  options,
+  value,
+  onChange
+}: {
   label: string
   options: { id: T; name: string }[]
   value: T
@@ -19,9 +24,11 @@ export function SegmentedControl<T extends string>({ label, options, value, onCh
           type="button"
           aria-pressed={o.id === value}
           onClick={() => onChange(o.id)}
-          className="relative rounded-md px-2.5 py-1.5 text-sm min-[400px]:px-3 text-muted transition-[color,scale] duration-150 hover:text-fg active:scale-[.97] aria-pressed:text-fg"
+          className="relative rounded-md px-2.5 py-1.5 text-sm text-muted transition-[color,scale] duration-150 hover:text-fg active:scale-[.97] aria-pressed:text-fg min-[400px]:px-3"
         >
-          {o.id === value && <m.span layoutId={indicator} aria-hidden className="absolute inset-0 rounded-md bg-line" transition={SPRING} />}
+          {o.id === value && (
+            <m.span layoutId={indicator} aria-hidden className="absolute inset-0 rounded-md bg-line" transition={SPRING} />
+          )}
           <span className="relative">{o.name}</span>
         </button>
       ))}

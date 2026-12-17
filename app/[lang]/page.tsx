@@ -33,7 +33,13 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           </span>
         </h1>
         <div className="flex items-start gap-5">
-          <Image src="/images/carlos-illustration.jpg" alt="" width={56} height={56} className="mt-1 hidden rounded-md border-2 border-line sm:block" />
+          <Image
+            src="/images/carlos-illustration.jpg"
+            alt=""
+            width={56}
+            height={56}
+            className="mt-1 hidden rounded-md border-2 border-line sm:block"
+          />
           <div className="space-y-4">
             <p className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{t.home.headline}</p>
             <p className="max-w-2xl text-base text-pretty text-muted sm:text-xl">{t.home.sub}</p>

@@ -15,9 +15,16 @@ export function ShareBars({ filter, highlight, lang }: { filter: Filter; highlig
         const pct = (i: number) => percent(lang, (vals[i] / sum(vals)) * 100)
         const off = filter !== 'all' && filter !== model.id
         return (
-          <div key={model.id} className={`grid grid-cols-[5.5rem_1fr] items-center gap-3 transition-opacity duration-300 sm:grid-cols-[6rem_1fr] ${off ? 'opacity-35' : ''}`}>
+          <div
+            key={model.id}
+            className={`grid grid-cols-[5.5rem_1fr] items-center gap-3 transition-opacity duration-300 sm:grid-cols-[6rem_1fr] ${off ? 'opacity-35' : ''}`}
+          >
             <span className="text-sm">{model.name}</span>
-            <div role="img" aria-label={`${model.name}: ${BRANDS.map((b, i) => `${b.name} ${pct(i)}`).join(', ')}`} className="flex h-7 overflow-hidden rounded-md">
+            <div
+              role="img"
+              aria-label={`${model.name}: ${BRANDS.map((b, i) => `${b.name} ${pct(i)}`).join(', ')}`}
+              className="flex h-7 overflow-hidden rounded-md"
+            >
               {BRANDS.map((b, i) => (
                 <m.div
                   key={b.id}
@@ -40,7 +47,13 @@ export function ShareBars({ filter, highlight, lang }: { filter: Filter; highlig
 }
 
 // Doubles as the chart legend and the control that spotlights one brand across every chart.
-export function BrandLegend({ pinned, onPin, onPreview, label, you }: {
+export function BrandLegend({
+  pinned,
+  onPin,
+  onPreview,
+  label,
+  you
+}: {
   label: string
   you: string
   pinned: BrandId | null
@@ -62,7 +75,8 @@ export function BrandLegend({ pinned, onPin, onPreview, label, you }: {
             className="flex items-center gap-2 rounded-md border border-transparent px-2 py-1 text-xs text-muted transition-colors hover:border-line hover:text-fg aria-pressed:border-line aria-pressed:bg-line/60 aria-pressed:text-fg"
           >
             <span aria-hidden className="size-2.5 rounded-sm" style={{ background: b.color }} />
-            {b.name}{b.ours && ` (${you})`}
+            {b.name}
+            {b.ours && ` (${you})`}
           </button>
         </li>
       ))}

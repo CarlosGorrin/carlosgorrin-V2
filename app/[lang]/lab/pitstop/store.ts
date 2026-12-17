@@ -7,7 +7,16 @@ import { sample, upcoming } from '@/lib/pitstop.mjs'
 export type Kind = 'car' | 'moto' | 'truck'
 export type ServiceType = 'oil' | 'rotation' | 'alignment' | 'brakes' | 'tires' | 'battery' | 'tune'
 export type Vehicle = { id: string; kind: Kind; name: string; plate: string; km: number; since: { date: string; km: number } }
-export type Service = { id: string; vehicleId: string; type: ServiceType; date: string; km: number; cost: number | null; shop: string; note: string }
+export type Service = {
+  id: string
+  vehicleId: string
+  type: ServiceType
+  date: string
+  km: number
+  cost: number | null
+  shop: string
+  note: string
+}
 export type Item = ReturnType<typeof upcoming>[number] & { type: ServiceType; state: 'ok' | 'soon' | 'overdue' }
 export type Garage = { vehicles: Vehicle[]; records: Service[]; sample: boolean; notified: Record<string, string> }
 

@@ -53,7 +53,14 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <footer className="mx-auto w-full max-w-5xl px-4 pt-10 pb-16 text-center font-mono text-xs text-muted">
           © <Year /> Carlos Gorrin · {t.nav.footerHint} <kbd className="text-accent">~</kbd>
         </footer>
-        <Terminal lang={lang} t={t.terminal} groups={groups.map(id => ({ id, title: t.groups[id] }))} projects={getProjects(lang).map(({ slug, group }) => ({ slug, group }))} stack={t.stack} links={links} />
+        <Terminal
+          lang={lang}
+          t={t.terminal}
+          groups={groups.map(id => ({ id, title: t.groups[id] }))}
+          projects={getProjects(lang).map(({ slug, group }) => ({ slug, group }))}
+          stack={t.stack}
+          links={links}
+        />
       </body>
     </html>
   )

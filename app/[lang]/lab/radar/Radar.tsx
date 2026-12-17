@@ -44,7 +44,15 @@ export default function Radar({ t, lang }: { t: RadarDict; lang: Locale }) {
                 aria-label={t.refresh}
                 className="grid size-8 place-items-center rounded-md border border-line transition-[color,border-color,scale] duration-150 hover:border-accent hover:text-accent active:scale-95 disabled:opacity-50"
               >
-                <svg aria-hidden viewBox="0 0 16 16" className={`size-3.5 ${loading ? 'motion-safe:animate-spin' : ''}`} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <svg
+                  aria-hidden
+                  viewBox="0 0 16 16"
+                  className={`size-3.5 ${loading ? 'motion-safe:animate-spin' : ''}`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                >
                   <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" />
                 </svg>
               </button>
@@ -54,8 +62,16 @@ export default function Radar({ t, lang }: { t: RadarDict; lang: Locale }) {
           <Kpis filter={filter} loading={loading} t={t} lang={lang} />
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_20rem]">
-            <Panel id="trend" title={t.trend.title} action={<BrandLegend label={t.trend.legend} you={t.trend.you} pinned={pinned} onPin={setPinned} onPreview={setPreview} />}>
-              {loading ? <Skeleton className="aspect-[640/260] w-full rounded-md" /> : <TrendChart filter={filter} highlight={highlight} t={t.trend} lang={lang} />}
+            <Panel
+              id="trend"
+              title={t.trend.title}
+              action={<BrandLegend label={t.trend.legend} you={t.trend.you} pinned={pinned} onPin={setPinned} onPreview={setPreview} />}
+            >
+              {loading ? (
+                <Skeleton className="aspect-[640/260] w-full rounded-md" />
+              ) : (
+                <TrendChart filter={filter} highlight={highlight} t={t.trend} lang={lang} />
+              )}
             </Panel>
             <Panel id="sources" title={t.sources.title}>
               {loading ? <ListSkeleton rows={6} /> : <Sources yours={t.sources.yours} />}

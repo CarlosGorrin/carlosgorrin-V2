@@ -17,7 +17,7 @@
 }
 /* Paper grain: a fixed noise tile, faint enough to feel rather than see. */
 .anatomy::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -26,10 +26,20 @@
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.anatomy ::selection { background: var(--an-marker); }
-.anatomy :focus-visible { outline: 2px solid var(--an-red); outline-offset: 2px; }
-.an-serif { font-family: var(--font-an-serif), Georgia, serif; font-weight: 400; }
-.an-mono { font-family: var(--font-code), ui-monospace, monospace; }
+.anatomy ::selection {
+  background: var(--an-marker);
+}
+.anatomy :focus-visible {
+  outline: 2px solid var(--an-red);
+  outline-offset: 2px;
+}
+.an-serif {
+  font-family: var(--font-an-serif), Georgia, serif;
+  font-weight: 400;
+}
+.an-mono {
+  font-family: var(--font-code), ui-monospace, monospace;
+}
 
 /* Highlighter: a marker stroke that sweeps across when data-on flips. */
 .an-mark {
@@ -38,8 +48,12 @@
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-.an-mark[data-on="true"] { background-size: 100% 62%; }
+.an-mark[data-on='true'] {
+  background-size: 100% 62%;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .an-mark { transition: none; }
+  .an-mark {
+    transition: none;
+  }
 }

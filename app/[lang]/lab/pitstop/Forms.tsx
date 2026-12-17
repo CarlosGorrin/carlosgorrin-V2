@@ -9,7 +9,13 @@ import { newId, today, type Kind, type Service, type ServiceType, type Vehicle }
 
 const num = (s: string) => (s.trim() === '' ? null : Number(s))
 
-export function LogForm({ vehicle, preset, t, onSave, onCancel }: {
+export function LogForm({
+  vehicle,
+  preset,
+  t,
+  onSave,
+  onCancel
+}: {
   vehicle: Vehicle
   preset: ServiceType
   t: PitstopDict
@@ -37,18 +43,45 @@ export function LogForm({ vehicle, preset, t, onSave, onCancel }: {
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
-      <Chips name={`${id}-type`} legend={t.log.type} value={type} onChange={setType}
-        options={types.map(x => ({ id: x, label: t.types[x], icon: <TypeIcon type={x} className="size-4" /> }))} />
+      <Chips
+        name={`${id}-type`}
+        legend={t.log.type}
+        value={type}
+        onChange={setType}
+        options={types.map(x => ({ id: x, label: t.types[x], icon: <TypeIcon type={x} className="size-4" /> }))}
+      />
       <div className="grid grid-cols-2 gap-3">
         <Field id={`${id}-date`} label={t.log.date} error={tried ? errors.date : ''}>
-          <input id={`${id}-date`} type="date" value={date} max={today()} onChange={e => setDate(e.target.value)} className={fieldClass} aria-invalid={tried && !!errors.date} />
+          <input
+            id={`${id}-date`}
+            type="date"
+            value={date}
+            max={today()}
+            onChange={e => setDate(e.target.value)}
+            className={fieldClass}
+            aria-invalid={tried && !!errors.date}
+          />
         </Field>
         <Field id={`${id}-km`} label={t.log.km} error={tried ? errors.km : ''}>
-          <input id={`${id}-km`} inputMode="numeric" value={km} onChange={e => setKm(e.target.value.replace(/\D/g, ''))} className={fieldClass}
-            aria-invalid={tried && !!errors.km} aria-describedby={tried && errors.km ? `${id}-km-error` : undefined} />
+          <input
+            id={`${id}-km`}
+            inputMode="numeric"
+            value={km}
+            onChange={e => setKm(e.target.value.replace(/\D/g, ''))}
+            className={fieldClass}
+            aria-invalid={tried && !!errors.km}
+            aria-describedby={tried && errors.km ? `${id}-km-error` : undefined}
+          />
         </Field>
         <Field id={`${id}-cost`} label={t.log.cost}>
-          <input id={`${id}-cost`} inputMode="decimal" value={cost} onChange={e => setCost(e.target.value.replace(/[^\d.]/g, ''))} placeholder="$" className={fieldClass} />
+          <input
+            id={`${id}-cost`}
+            inputMode="decimal"
+            value={cost}
+            onChange={e => setCost(e.target.value.replace(/[^\d.]/g, ''))}
+            placeholder="$"
+            className={fieldClass}
+          />
         </Field>
         <Field id={`${id}-shop`} label={t.log.shop}>
           <input id={`${id}-shop`} value={shop} onChange={e => setShop(e.target.value)} className={fieldClass} />
@@ -58,8 +91,12 @@ export function LogForm({ vehicle, preset, t, onSave, onCancel }: {
         <textarea id={`${id}-note`} rows={2} value={note} onChange={e => setNote(e.target.value)} className={`${fieldClass} resize-none`} />
       </Field>
       <div className="flex justify-end gap-2 pt-2">
-        <button type="button" onClick={onCancel} className={secondaryButton}>{t.log.cancel}</button>
-        <button type="submit" className={primaryButton}>{t.log.save}</button>
+        <button type="button" onClick={onCancel} className={secondaryButton}>
+          {t.log.cancel}
+        </button>
+        <button type="submit" className={primaryButton}>
+          {t.log.save}
+        </button>
       </div>
     </form>
   )
@@ -79,29 +116,60 @@ export function VehicleForm({ t, onSave, onCancel }: { t: PitstopDict; onSave: (
     e.preventDefault()
     setTried(true)
     if (errors.name || errors.km) return
-    onSave({ id: newId(), kind, name: name.trim(), plate: plate.trim().toUpperCase(), km: kmValue!, since: { date: today(), km: kmValue! } })
+    onSave({
+      id: newId(),
+      kind,
+      name: name.trim(),
+      plate: plate.trim().toUpperCase(),
+      km: kmValue!,
+      since: { date: today(), km: kmValue! }
+    })
   }
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
-      <Chips name={`${id}-kind`} legend={t.vehicle.kind} value={kind} onChange={setKind}
-        options={(KINDS as Kind[]).map(k => ({ id: k, label: t.kinds[k], icon: <KindIcon kind={k} className="size-4" /> }))} />
+      <Chips
+        name={`${id}-kind`}
+        legend={t.vehicle.kind}
+        value={kind}
+        onChange={setKind}
+        options={(KINDS as Kind[]).map(k => ({ id: k, label: t.kinds[k], icon: <KindIcon kind={k} className="size-4" /> }))}
+      />
       <Field id={`${id}-name`} label={t.vehicle.name} error={tried ? errors.name : ''}>
-        <input id={`${id}-name`} value={name} onChange={e => setName(e.target.value)} placeholder={t.vehicle.namePlaceholder} className={fieldClass} autoFocus
-          aria-invalid={tried && !!errors.name} aria-describedby={tried && errors.name ? `${id}-name-error` : undefined} />
+        <input
+          id={`${id}-name`}
+          value={name}
+          onChange={e => setName(e.target.value)}
+          placeholder={t.vehicle.namePlaceholder}
+          className={fieldClass}
+          autoFocus
+          aria-invalid={tried && !!errors.name}
+          aria-describedby={tried && errors.name ? `${id}-name-error` : undefined}
+        />
       </Field>
       <div className="grid grid-cols-2 gap-3">
         <Field id={`${id}-plate`} label={t.vehicle.plate}>
           <input id={`${id}-plate`} value={plate} onChange={e => setPlate(e.target.value)} className={`${fieldClass} uppercase`} />
         </Field>
         <Field id={`${id}-km`} label={t.vehicle.km} error={tried ? errors.km : ''}>
-          <input id={`${id}-km`} inputMode="numeric" value={km} onChange={e => setKm(e.target.value.replace(/\D/g, ''))} className={fieldClass}
-            aria-invalid={tried && !!errors.km} aria-describedby={tried && errors.km ? `${id}-km-error` : undefined} />
+          <input
+            id={`${id}-km`}
+            inputMode="numeric"
+            value={km}
+            onChange={e => setKm(e.target.value.replace(/\D/g, ''))}
+            className={fieldClass}
+            aria-invalid={tried && !!errors.km}
+            aria-describedby={tried && errors.km ? `${id}-km-error` : undefined}
+          />
         </Field>
       </div>
       <div className="flex justify-end gap-2 pt-2">
-        <button type="button" onClick={onCancel} className={secondaryButton}>{t.log.cancel}</button>
-        <button type="submit" className={primaryButton}>{t.vehicle.save}</button>
+        <button type="button" onClick={onCancel} className={secondaryButton}>
+          {t.log.cancel}
+        </button>
+        <button type="submit" className={primaryButton}>
+          {t.vehicle.save}
+        </button>
       </div>
     </form>
   )

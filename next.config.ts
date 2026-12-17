@@ -1,7 +1,7 @@
-import type { NextConfig } from "next";
-import { compilations, locales } from "./lib/site";
+import type { NextConfig } from 'next'
+import { compilations, locales } from './lib/site'
 
-const lang = `:lang(${locales.join("|")})`;
+const lang = `:lang(${locales.join('|')})`
 
 const nextConfig: NextConfig = {
   // Keep links to the old site's routes working.
@@ -14,18 +14,18 @@ const nextConfig: NextConfig = {
       ...Object.entries(compilations).flatMap(([page, slugs]) =>
         slugs.map(slug => ({ source: `/${lang}/work/${slug}`, destination: `/:lang/work/${page}#${slug}`, permanent: true }))
       )
-    ];
+    ]
   },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
-};
+      '*.css': {
+        loaders: ['@tailwindcss/turbopack'],
+        as: '*.css'
+      }
+    }
+  }
+}
 
-export default nextConfig;
+export default nextConfig

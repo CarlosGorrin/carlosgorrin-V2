@@ -10,7 +10,12 @@ import type { RadarDict } from './format'
 import { Rank } from './Prompts'
 
 // shortcut: simulated run over stored answers; becomes a streamed call to an API route once keys are set.
-export function AgentPanel({ prompt, text, t, missing }: {
+export function AgentPanel({
+  prompt,
+  text,
+  t,
+  missing
+}: {
   prompt: Prompt
   text: { q: string; answer: string }
   t: RadarDict['agent']
@@ -27,10 +32,17 @@ export function AgentPanel({ prompt, text, t, missing }: {
       return () => clearTimeout(timer)
     }
     if (step === STREAM) {
-      const timer = setInterval(() => setChars(c => {
-        if (c >= text.answer.length) { setStep(DONE); return c }
-        return c + 3
-      }), 16)
+      const timer = setInterval(
+        () =>
+          setChars(c => {
+            if (c >= text.answer.length) {
+              setStep(DONE)
+              return c
+            }
+            return c + 3
+          }),
+        16
+      )
       return () => clearInterval(timer)
     }
   }, [step, STREAM, DONE, text.answer.length])
@@ -40,7 +52,10 @@ export function AgentPanel({ prompt, text, t, missing }: {
     setChars(0)
     setStep(0)
   }
-  const stop = () => { setChars(text.answer.length); setStep(DONE) }
+  const stop = () => {
+    setChars(text.answer.length)
+    setStep(DONE)
+  }
   const busy = step < DONE
 
   return (
@@ -59,7 +74,13 @@ export function AgentPanel({ prompt, text, t, missing }: {
         </button>
       }
     >
-      <m.div key={prompt.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: EASE }} className="space-y-4">
+      <m.div
+        key={prompt.id}
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: EASE }}
+        className="space-y-4"
+      >
         <p className="text-lg leading-snug text-balance">“{text.q}”</p>
 
         <AnimatePresence initial={false}>
@@ -72,11 +93,18 @@ export function AgentPanel({ prompt, text, t, missing }: {
               transition={{ duration: 0.25, ease: EASE }}
             >
               {t.steps.map((s, i) => (
-                <li key={s} className={`flex items-center gap-2 transition-colors duration-300 ${i < step ? 'text-muted' : i === step ? 'text-fg' : 'text-line'}`}>
+                <li
+                  key={s}
+                  className={`flex items-center gap-2 transition-colors duration-300 ${i < step ? 'text-muted' : i === step ? 'text-fg' : 'text-line'}`}
+                >
                   <span aria-hidden className="grid size-3 place-items-center">
-                    {i < step
-                      ? <m.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="text-accent">✓</m.span>
-                      : <span className={`size-1.5 rounded-full ${i === step ? 'animate-pulse bg-accent' : 'bg-line'}`} />}
+                    {i < step ? (
+                      <m.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="text-accent">
+                        ✓
+                      </m.span>
+                    ) : (
+                      <span className={`size-1.5 rounded-full ${i === step ? 'animate-pulse bg-accent' : 'bg-line'}`} />
+                    )}
                   </span>
                   {s}
                 </li>
@@ -84,7 +112,9 @@ export function AgentPanel({ prompt, text, t, missing }: {
             </m.ol>
           )}
         </AnimatePresence>
-        <p className="sr-only" aria-live="polite">{busy ? (t.steps[step] ?? t.writing) : t.done}</p>
+        <p className="sr-only" aria-live="polite">
+          {busy ? (t.steps[step] ?? t.writing) : t.done}
+        </p>
 
         {step < STREAM ? (
           <div aria-hidden className="space-y-2 pt-1">
@@ -104,9 +134,17 @@ export function AgentPanel({ prompt, text, t, missing }: {
             <div key={model.id} className="space-y-1">
               <dt className="text-xs text-muted">{model.name}</dt>
               <dd className="grid h-7 place-items-center text-xl font-semibold">
-                {busy
-                  ? <Skeleton className="h-6 w-10" />
-                  : <m.span initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3, ease: EASE, delay: i * 0.06 }}><Rank n={prompt.rank[model.id]} missing={missing} /></m.span>}
+                {busy ? (
+                  <Skeleton className="h-6 w-10" />
+                ) : (
+                  <m.span
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.3, ease: EASE, delay: i * 0.06 }}
+                  >
+                    <Rank n={prompt.rank[model.id]} missing={missing} />
+                  </m.span>
+                )}
               </dd>
             </div>
           ))}
@@ -125,6 +163,10 @@ function Highlight({ text }: { text: string }) {
   return text.split(NAMES).map((part, i) => {
     const b = BRANDS.find(b => b.name === part)
     if (!b) return part
-    return <mark key={i} className={b.ours ? 'rounded-sm bg-accent/15 px-0.5 text-accent' : 'bg-transparent text-fg'}>{part}</mark>
+    return (
+      <mark key={i} className={b.ours ? 'rounded-sm bg-accent/15 px-0.5 text-accent' : 'bg-transparent text-fg'}>
+        {part}
+      </mark>
+    )
   })
 }

@@ -3,7 +3,16 @@ import type { Kind, ServiceType } from './store'
 // One stroke style for every icon: 24 grid, 1.75 stroke, round caps, like SF Symbols at regular weight.
 function Icon({ d, className = 'size-5' }: { d: string; className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
       <path d={d} />
     </svg>
   )
@@ -28,5 +37,7 @@ const TYPE: Record<ServiceType, string> = {
 export const KindIcon = ({ kind, className }: { kind: Kind; className?: string }) => <Icon d={KIND[kind]} className={className} />
 export const TypeIcon = ({ type, className }: { type: ServiceType; className?: string }) => <Icon d={TYPE[type]} className={className} />
 export const PlusIcon = ({ className }: { className?: string }) => <Icon d="M12 5v14M5 12h14" className={className} />
-export const BellIcon = ({ className }: { className?: string }) => <Icon d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Zm4 10.5a2 2 0 0 0 4 0" className={className} />
+export const BellIcon = ({ className }: { className?: string }) => (
+  <Icon d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Zm4 10.5a2 2 0 0 0 4 0" className={className} />
+)
 export const CloseIcon = ({ className }: { className?: string }) => <Icon d="M6 6l12 12M18 6 6 18" className={className} />

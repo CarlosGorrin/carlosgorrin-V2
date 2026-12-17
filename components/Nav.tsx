@@ -9,7 +9,14 @@ import { PIECES, TYPES } from '@/lib/tetris.mjs'
 const BOX = 43 // fits the 4-cell I piece: 10-unit cells on an 11-unit pitch, same as app/icon.svg
 const PITCH = 11
 // Brand T first (it matches the favicon), then the other pieces, each centred in the box.
-const SHAPES = [[[0, 1], [1, 1], [0, 1]], ...TYPES.filter(t => t !== 'T').map(t => PIECES[t as keyof typeof PIECES].shape)].map(shape => {
+const SHAPES = [
+  [
+    [0, 1],
+    [1, 1],
+    [0, 1]
+  ],
+  ...TYPES.filter(t => t !== 'T').map(t => PIECES[t as keyof typeof PIECES].shape)
+].map(shape => {
   const ox = (BOX - (shape[0].length * PITCH - 1)) / 2
   const oy = (BOX - (shape.length * PITCH - 1)) / 2
   return shape.flatMap((row, r) => row.flatMap((v, c) => (v ? [[ox + c * PITCH, oy + r * PITCH]] : [])))
@@ -26,7 +33,13 @@ function Mark() {
   return (
     <svg viewBox={`0 0 ${BOX} ${BOX}`} width={24} height={24} aria-hidden className="fill-fg transition duration-200 group-hover:rotate-90">
       {SHAPES[i].map(([x, y], k) => (
-        <rect key={k} width={10} height={10} style={{ transform: `translate(${x}px, ${y}px)` }} className="transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)]" />
+        <rect
+          key={k}
+          width={10}
+          height={10}
+          style={{ transform: `translate(${x}px, ${y}px)` }}
+          className="transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)]"
+        />
       ))}
     </svg>
   )
@@ -40,7 +53,11 @@ export default function Nav({ lang, locales, t }: { lang: Locale; locales: reado
   const inWork = useInView(home && 'work', '-50% 0px -50% 0px', false)
   // 'page' for a case study, 'location' for the section in view on the home.
   const items = [
-    { href: `/${lang}#work`, label: t.work, current: rest.startsWith('/work') || rest.startsWith('/lab') ? 'page' : home && inWork ? 'location' : undefined },
+    {
+      href: `/${lang}#work`,
+      label: t.work,
+      current: rest.startsWith('/work') || rest.startsWith('/lab') ? 'page' : home && inWork ? 'location' : undefined
+    },
     { href: `/${lang}/about`, label: t.about, current: rest === '/about' ? 'page' : undefined }
   ] as const
   const [atTop, setAtTop] = useState(true)
@@ -73,7 +90,11 @@ export default function Nav({ lang, locales, t }: { lang: Locale; locales: reado
         <Link href={`/${lang}`} onClick={toTop} className="group relative flex items-center gap-2 font-semibold tracking-tight">
           <Mark />
           {/* Faded, not removed, so screen readers always get the link's name; at 410px and below only the mark fits next to the links. */}
-          <span className={`transition-opacity duration-300 motion-reduce:transition-none max-[420px]:sr-only ${showName ? '' : 'opacity-0'}`}>Carlos Gorrin</span>
+          <span
+            className={`transition-opacity duration-300 motion-reduce:transition-none max-[420px]:sr-only ${showName ? '' : 'opacity-0'}`}
+          >
+            Carlos Gorrin
+          </span>
           {tip && (
             <span
               aria-hidden
@@ -92,7 +113,7 @@ export default function Nav({ lang, locales, t }: { lang: Locale; locales: reado
                   onClick={toHash}
                   aria-current={i.current}
                   data-current={i.current ? '' : undefined}
-                  className="rounded px-2 py-1.5 whitespace-nowrap text-muted transition min-[420px]:px-3 hover:text-fg data-current:bg-accent data-current:text-black"
+                  className="rounded px-2 py-1.5 whitespace-nowrap text-muted transition hover:text-fg data-current:bg-accent data-current:text-black min-[420px]:px-3"
                 >
                   {i.label}
                 </Link>
@@ -108,7 +129,7 @@ export default function Nav({ lang, locales, t }: { lang: Locale; locales: reado
                   lang={l}
                   aria-current={l === lang ? 'true' : undefined}
                   onClick={() => (document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax`)}
-                  className="block px-2 py-1 uppercase text-muted transition hover:text-fg aria-[current=true]:text-accent"
+                  className="block px-2 py-1 text-muted uppercase transition hover:text-fg aria-[current=true]:text-accent"
                 >
                   {l}
                 </Link>

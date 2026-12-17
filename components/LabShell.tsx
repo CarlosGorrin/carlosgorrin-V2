@@ -22,7 +22,10 @@ export default function LabShell({ lang, id, t, children }: Props) {
 }
 
 // Lab pages are titled "<experiment> · Lab" in the reader's language.
-export async function labMetadata(params: Promise<{ lang: string }>, pick: (d: Dict) => { title: string; metaDescription: string }): Promise<Metadata> {
+export async function labMetadata(
+  params: Promise<{ lang: string }>,
+  pick: (d: Dict) => { title: string; metaDescription: string }
+): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
   const d = getDict(lang)

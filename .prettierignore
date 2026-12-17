@@ -1,0 +1,5 @@
+.claude/
+content/
+public/
+AGENTS.md
+package-lock.json

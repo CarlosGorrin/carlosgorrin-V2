@@ -9,7 +9,11 @@ import type { Piece } from '@/lib/projects'
 import { fill } from '@/lib/fill'
 
 // shortcut: best score lives in this browser only; a global leaderboard needs a backend (e.g. a DB + API route).
-const bestScore = localStore<number>('cg-tetris-best', () => 0, v => typeof v === 'number')
+const bestScore = localStore<number>(
+  'cg-tetris-best',
+  () => 0,
+  v => typeof v === 'number'
+)
 
 const KEYS: Record<string, string> = {
   ArrowLeft: 'left',
@@ -38,7 +42,8 @@ export default function Game({ t }: { t: Dict['play'] }) {
   const press = (type: string) => {
     release()
     act(type)
-    if (type === 'left' || type === 'right' || type === 'down') hold.current = setTimeout(() => (hold.current = setInterval(() => act(type), 50)), 170)
+    if (type === 'left' || type === 'right' || type === 'down')
+      hold.current = setTimeout(() => (hold.current = setInterval(() => act(type), 50)), 170)
   }
   useEffect(() => release, [])
 
@@ -82,11 +87,7 @@ export default function Game({ t }: { t: Dict['play'] }) {
           aria-label={fill(t.board, { score: state.score, level })}
         >
           {cells.flat().map((t, i) => (
-            <span
-              key={i}
-              className="size-[var(--sq)] rounded-[2px]"
-              style={{ background: t ? PIECES[t as Piece].color : '#0f0f14' }}
-            />
+            <span key={i} className="size-[var(--sq)] rounded-[2px]" style={{ background: t ? PIECES[t as Piece].color : '#0f0f14' }} />
           ))}
         </div>
         {(state.over || state.paused) && (

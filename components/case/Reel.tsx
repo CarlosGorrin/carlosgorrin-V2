@@ -5,7 +5,16 @@ import type { Img, Project } from '@/lib/projects'
 export const pad = (n: number) => String(n).padStart(2, '0')
 
 function Shot({ img, alt, sizes }: { img: Img; alt: string; sizes: string }) {
-  return <Image src={img.src} width={img.w} height={img.h} alt={alt} sizes={sizes} className="h-auto w-full rounded border border-line bg-panel" />
+  return (
+    <Image
+      src={img.src}
+      width={img.w}
+      height={img.h}
+      alt={alt}
+      sizes={sizes}
+      className="h-auto w-full rounded border border-line bg-panel"
+    />
+  )
 }
 
 // The screenshots, numbered like film frames; a pair is two phone shots side by side.

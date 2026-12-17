@@ -80,7 +80,13 @@ export default function Terminal({ lang, t, groups, projects, stack, links }: Pr
       case 'ls':
         return out(
           groups
-            .map(g => `${g.title.toLowerCase()}/\n  ${projects.filter(p => p.group === g.id).map(p => p.slug).join('  ')}`)
+            .map(
+              g =>
+                `${g.title.toLowerCase()}/\n  ${projects
+                  .filter(p => p.group === g.id)
+                  .map(p => p.slug)
+                  .join('  ')}`
+            )
             .join('\n')
         )
       case 'open':
@@ -127,7 +133,7 @@ export default function Terminal({ lang, t, groups, projects, stack, links }: Pr
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="flex h-[60dvh] max-h-full w-full max-w-2xl sm:h-[70dvh] flex-col overflow-hidden rounded-lg border border-line bg-[#07070a] font-mono text-sm shadow-2xl"
+            className="flex h-[60dvh] max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-line bg-[#07070a] font-mono text-sm shadow-2xl sm:h-[70dvh]"
           >
             <div className="flex items-center justify-between border-b border-line px-3 py-2 text-xs text-muted">
               <span>guest@carlosgorrin: ~</span>
@@ -137,7 +143,7 @@ export default function Terminal({ lang, t, groups, projects, stack, links }: Pr
             </div>
             <div className="flex-1 overflow-y-auto p-3 whitespace-pre-wrap text-accent" aria-live="polite">
               {lines.map((l, i) => (
-                <div key={i} className={l.startsWith('$ ') ? 'text-fg' : undefined}>
+                <div key={i} className={l.startsWith('$') ? 'text-fg' : undefined}>
                   {l}
                 </div>
               ))}

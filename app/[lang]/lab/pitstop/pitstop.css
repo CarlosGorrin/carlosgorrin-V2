@@ -21,8 +21,14 @@
   --ps-accent-ring: rgb(0 113 227 / 0.18);
   --ps-accent-ring-strong: rgb(0 113 227 / 0.32);
   color-scheme: light;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-.pitstop :focus-visible { outline-color: var(--ps-accent); }
-.pitstop dialog::backdrop { background: rgb(0 0 0 / 0.28); backdrop-filter: blur(6px); animation: appear 0.25s var(--ease-soft); }
+.pitstop :focus-visible {
+  outline-color: var(--ps-accent);
+}
+.pitstop dialog::backdrop {
+  background: rgb(0 0 0 / 0.28);
+  backdrop-filter: blur(6px);
+  animation: appear 0.25s var(--ease-soft);
+}

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme inline {
   --color-bg: #0b0b0f;
@@ -29,8 +29,14 @@ body {
 }
 
 /* Titles split into even lines and paragraphs avoid a lone last word, in every language. */
-h1, h2, h3 { text-wrap: balance; }
-p { text-wrap: pretty; }
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
@@ -50,7 +56,7 @@ p { text-wrap: pretty; }
   height: calc(var(--rows) * var(--p));
 }
 .stack::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: calc(var(--p) * -3);
   pointer-events: none; /* it bleeds past the name and would swallow clicks below it */
@@ -65,17 +71,23 @@ p { text-wrap: pretty; }
     appear 0.12s linear var(--d) both;
   transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.stack-piece:hover { translate: 0 calc(var(--p) * -0.25); }
+.stack-piece:hover {
+  translate: 0 calc(var(--p) * -0.25);
+}
 .stack-cell {
   position: absolute;
   border: 0 solid transparent;
   background: var(--fill);
   pointer-events: auto;
-  transition: background-color 0.2s, box-shadow 0.2s;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
 }
-.stack-piece:hover .stack-cell { background: var(--c); }
+.stack-piece:hover .stack-cell {
+  background: var(--c);
+}
 .stack-cell::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -85,35 +97,54 @@ p { text-wrap: pretty; }
     flash 0.3s ease-out calc(var(--d) + var(--fall)),
     sweep 0.6s ease-in-out calc(var(--end) + var(--x) * 12ms);
 }
-[data-variant="ghost"] .stack-cell {
+[data-variant='ghost'] .stack-cell {
   background: rgb(160 160 162 / 0.1); /* the ghost fill at 10% */
   border-color: var(--fill);
 }
-[data-variant="ghost"] .stack-piece:hover .stack-cell {
+[data-variant='ghost'] .stack-piece:hover .stack-cell {
   background: var(--c);
   border-color: var(--c);
 }
 /* Lean: one hairline per letter, short soft settle, no lock flash; pieces only show on hover. */
-[data-variant="lean"] .stack-piece {
+[data-variant='lean'] .stack-piece {
   --from: calc(var(--p) * -1.5);
   animation-duration: 0.7s, 0.5s;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease-out;
 }
-[data-variant="lean"] .stack-cell {
+[data-variant='lean'] .stack-cell {
   background: transparent;
   border-color: var(--fill);
 }
-[data-variant="lean"] .stack-piece:hover .stack-cell {
+[data-variant='lean'] .stack-piece:hover .stack-cell {
   background: var(--c);
   border-color: var(--c);
 }
-[data-variant="lean"] .stack-cell::after {
+[data-variant='lean'] .stack-cell::after {
   animation: sweep 0.6s ease-in-out calc(var(--end) + var(--x) * 12ms);
 }
-@keyframes fall { from { transform: translateY(var(--from, -70vh)); } }
-@keyframes appear { from { opacity: 0; } }
-@keyframes flash { from { opacity: 0.85; } to { opacity: 0; } }
-@keyframes sweep { 50% { opacity: 0.45; } }
+@keyframes fall {
+  from {
+    transform: translateY(var(--from, -70vh));
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes flash {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sweep {
+  50% {
+    opacity: 0.45;
+  }
+}
 
 /* Board tile line-clear flash before navigating. */
 .clearing {
@@ -121,7 +152,7 @@ p { text-wrap: pretty; }
 }
 /* The flash is an overlay, not the card's background: the preview image would cover the background and only the text half would flash. */
 .clearing::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background: #fff;
@@ -130,16 +161,21 @@ p { text-wrap: pretty; }
   animation: clear-flash 0.3s ease-in forwards;
 }
 @keyframes clear {
-  to { transform: scaleY(0); opacity: 0; }
+  to {
+    transform: scaleY(0);
+    opacity: 0;
+  }
 }
 @keyframes clear-flash {
-  40% { opacity: 0.9; }
+  40% {
+    opacity: 0.9;
+  }
 }
 
 /* Director's Cut: letterbox bars close in on the title card. */
 .letterbox::before,
 .letterbox::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
@@ -148,15 +184,23 @@ p { text-wrap: pretty; }
   animation: bars 0.9s ease-out both;
   z-index: 1;
 }
-.letterbox::before { top: 0; transform-origin: top; }
-.letterbox::after { bottom: 0; transform-origin: bottom; }
+.letterbox::before {
+  top: 0;
+  transform-origin: top;
+}
+.letterbox::after {
+  bottom: 0;
+  transform-origin: bottom;
+}
 @keyframes bars {
-  from { transform: scaleY(0); }
+  from {
+    transform: scaleY(0);
+  }
 }
 
 /* Film grain over case studies and the about page. */
 .grain::after {
-  content: "";
+  content: '';
   position: fixed;
   inset: -50%;
   pointer-events: none;
@@ -166,9 +210,15 @@ p { text-wrap: pretty; }
   animation: grain 0.8s steps(4) infinite;
 }
 @keyframes grain {
-  25% { transform: translate(-3%, 2%); }
-  50% { transform: translate(2%, -3%); }
-  75% { transform: translate(-2%, -2%); }
+  25% {
+    transform: translate(-3%, 2%);
+  }
+  50% {
+    transform: translate(2%, -3%);
+  }
+  75% {
+    transform: translate(-2%, -2%);
+  }
 }
 
 /* End credits roll on the about page. */
@@ -177,7 +227,9 @@ p { text-wrap: pretty; }
   animation: roll 30s linear infinite;
 }
 @keyframes roll {
-  to { transform: translateY(-100%); }
+  to {
+    transform: translateY(-100%);
+  }
 }
 
 /* Scroll-driven reveal; browsers without support just show the content. */
@@ -189,7 +241,10 @@ p { text-wrap: pretty; }
   }
 }
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(48px) scale(0.97); }
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.97);
+  }
 }
 
 /* Reveals a small chart left to right once on mount. A clip, not a stroke dash: Chrome misdraws dashed strokes on stretched (preserveAspectRatio="none") SVGs. */
@@ -197,7 +252,9 @@ p { text-wrap: pretty; }
   animation: wipe 1.2s var(--ease-soft) both;
 }
 @keyframes wipe {
-  from { clip-path: inset(0 100% 0 0); }
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
 }
 
 /* Loading placeholder: a highlight band sweeps across, tinted from the tokens. */
@@ -208,18 +265,38 @@ p { text-wrap: pretty; }
   animation: shimmer 1.4s linear infinite;
 }
 @keyframes shimmer {
-  from { background-position: 100% 0, 0 0; }
-  to { background-position: 0 0, 0 0; }
+  from {
+    background-position:
+      100% 0,
+      0 0;
+  }
+  to {
+    background-position:
+      0 0,
+      0 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wipe-in, .skeleton, .clearing, .letterbox::before, .letterbox::after, .grain::after, .reveal, .stack-piece, .stack-cell::after {
+  .wipe-in,
+  .skeleton,
+  .clearing,
+  .letterbox::before,
+  .letterbox::after,
+  .grain::after,
+  .reveal,
+  .stack-piece,
+  .stack-cell::after {
     animation: none;
   }
-  .stack-piece { transition: none; }
+  .stack-piece {
+    transition: none;
+  }
   .credits {
     animation: none;
     padding-top: 0;
   }
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 }

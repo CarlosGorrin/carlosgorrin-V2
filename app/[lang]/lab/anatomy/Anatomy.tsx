@@ -34,9 +34,17 @@ export default function Anatomy({ t, lang }: { t: AnatomyDict; lang: Locale }) {
           </div>
           <div className="lg:col-start-1 lg:row-start-1">
             {t.chapters.map((c, i) => (
-              <article key={c.title} ref={el => { refs.current[i] = el }} data-step={i}
-                className={`flex min-h-[62dvh] flex-col justify-center py-12 transition-opacity duration-500 lg:min-h-[92dvh] ${step === i ? '' : 'opacity-30'}`}>
-                <p className="an-mono text-xs tracking-wider text-(--an-red-text)">{String(i + 1).padStart(2, '0')} / {String(t.chapters.length).padStart(2, '0')}</p>
+              <article
+                key={c.title}
+                ref={el => {
+                  refs.current[i] = el
+                }}
+                data-step={i}
+                className={`flex min-h-[62dvh] flex-col justify-center py-12 transition-opacity duration-500 lg:min-h-[92dvh] ${step === i ? '' : 'opacity-30'}`}
+              >
+                <p className="an-mono text-xs tracking-wider text-(--an-red-text)">
+                  {String(i + 1).padStart(2, '0')} / {String(t.chapters.length).padStart(2, '0')}
+                </p>
                 <h2 className="an-serif mt-3 text-4xl leading-none sm:text-5xl">{c.title}</h2>
                 <p className="mt-5 text-lg leading-relaxed sm:text-xl">{c.text}</p>
               </article>

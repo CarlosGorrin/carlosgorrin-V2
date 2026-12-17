@@ -8,17 +8,33 @@ import type { Locale } from '@/lib/i18n'
 import { percent, weekLabel, type RadarDict } from './format'
 import { LAST, spreadLabels, visibility, type Filter } from './metrics'
 
-const W = 640, H = 260, PAD = { l: 36, r: 92, t: 12, b: 28 }, MAX = 70
+const W = 640,
+  H = 260,
+  PAD = { l: 36, r: 92, t: 12, b: 28 },
+  MAX = 70
 const x = (i: number) => PAD.l + (i * (W - PAD.l - PAD.r)) / LAST
 const y = (v: number) => PAD.t + (1 - v / MAX) * (H - PAD.t - PAD.b)
 const pathOf = (data: number[]) => data.map((v, i) => `${i ? 'L' : 'M'}${x(i)},${y(v)}`).join('')
 const clamp = (i: number) => Math.max(0, Math.min(LAST, i))
 
-export function TrendChart({ filter, highlight, t, lang }: { filter: Filter; highlight: BrandId | null; t: RadarDict['trend']; lang: Locale }) {
+export function TrendChart({
+  filter,
+  highlight,
+  t,
+  lang
+}: {
+  filter: Filter
+  highlight: BrandId | null
+  t: RadarDict['trend']
+  lang: Locale
+}) {
   const weeks = WEEKS.map(w => weekLabel(lang, w))
   const [week, setWeek] = useState<number | null>(null)
   const lines = BRANDS.map(b => ({ ...b, data: visibility(b.id, filter) }))
-  const endY = spreadLabels(lines.map(l => ({ id: l.id, y: y(l.data[LAST]) })), 20)
+  const endY = spreadLabels(
+    lines.map(l => ({ id: l.id, y: y(l.data[LAST]) })),
+    20
+  )
   const dim = (id: BrandId) => highlight !== null && highlight !== id
 
   const onMove = (e: PointerEvent<SVGSVGElement>) => {
@@ -48,15 +64,31 @@ export function TrendChart({ filter, highlight, t, lang }: { filter: Filter; hig
         aria-describedby="trend-table"
         className="rounded-md"
       >
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full touch-none select-none" aria-hidden onPointerMove={onMove} onPointerLeave={() => setWeek(null)}>
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="w-full touch-none select-none"
+          aria-hidden
+          onPointerMove={onMove}
+          onPointerLeave={() => setWeek(null)}
+        >
           {[0, 20, 40, 60].map(v => (
             <g key={v}>
               <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} stroke="var(--color-line)" />
-              <text x={PAD.l - 8} y={y(v) + 4} textAnchor="end" className="fill-muted font-mono text-[10px] max-sm:text-[17px]">{v}%</text>
+              <text x={PAD.l - 8} y={y(v) + 4} textAnchor="end" className="fill-muted font-mono text-[10px] max-sm:text-[17px]">
+                {v}%
+              </text>
             </g>
           ))}
           {weeks.map((w, i) => (
-            <text key={w} x={x(i)} y={H - 8} textAnchor="middle" className={`font-mono text-[10px] transition-colors max-sm:text-[17px] ${week === i ? 'fill-fg' : 'fill-muted'}`}>{w}</text>
+            <text
+              key={w}
+              x={x(i)}
+              y={H - 8}
+              textAnchor="middle"
+              className={`font-mono text-[10px] transition-colors max-sm:text-[17px] ${week === i ? 'fill-fg' : 'fill-muted'}`}
+            >
+              {w}
+            </text>
           ))}
 
           <AnimatePresence>
@@ -87,7 +119,15 @@ export function TrendChart({ filter, highlight, t, lang }: { filter: Filter; hig
                 transition={{ pathLength: { duration: 1.2, ease: EASE }, d: { duration: 0.5, ease: EASE } }}
               />
               {week !== null && (
-                <m.circle r={l.ours ? 4 : 3} fill={l.color} stroke="var(--color-panel)" strokeWidth={2} initial={false} animate={{ cx: x(week), cy: y(l.data[week]) }} transition={SPRING} />
+                <m.circle
+                  r={l.ours ? 4 : 3}
+                  fill={l.color}
+                  stroke="var(--color-panel)"
+                  strokeWidth={2}
+                  initial={false}
+                  animate={{ cx: x(week), cy: y(l.data[week]) }}
+                  transition={SPRING}
+                />
               )}
               <m.text
                 x={W - PAD.r + 10}
@@ -97,7 +137,8 @@ export function TrendChart({ filter, highlight, t, lang }: { filter: Filter; hig
                 className={`text-[11px] max-sm:text-[20px] ${l.ours ? 'fill-accent font-semibold' : 'fill-muted'}`}
               >
                 {/* the legend names the lines on small screens, where only the value fits */}
-                <tspan className="max-sm:hidden">{l.name} </tspan>{percent(lang, l.data[LAST])}
+                <tspan className="max-sm:hidden">{l.name} </tspan>
+                {percent(lang, l.data[LAST])}
               </m.text>
             </g>
           ))}
@@ -133,15 +174,29 @@ export function TrendChart({ filter, highlight, t, lang }: { filter: Filter; hig
       </p>
       {/* sr-only goes on a wrapper: tables ignore the 1px width and would widen the page on small screens. */}
       <div id="trend-table" className="sr-only">
-      <table>
-        <caption>{t.caption}</caption>
-        <thead><tr><th scope="col">{t.brand}</th>{weeks.map(w => <th key={w} scope="col">{w}</th>)}</tr></thead>
-        <tbody>
-          {lines.map(l => (
-            <tr key={l.id}><th scope="row">{l.name}</th>{l.data.map((v, i) => <td key={i}>{percent(lang, v)}</td>)}</tr>
-          ))}
-        </tbody>
-      </table>
+        <table>
+          <caption>{t.caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t.brand}</th>
+              {weeks.map(w => (
+                <th key={w} scope="col">
+                  {w}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {lines.map(l => (
+              <tr key={l.id}>
+                <th scope="row">{l.name}</th>
+                {l.data.map((v, i) => (
+                  <td key={i}>{percent(lang, v)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   )
